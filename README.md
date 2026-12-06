@@ -37,11 +37,10 @@ mirazhossain-site/
 │   ├── miraz_cv_one_page.pdf
 │   ├── advanced-english-writing-feature-layout.pdf
 │   ├── algorithmic-news-feeds.pdf
-│   ├── writing-without-writing-v6.pdf
 │   ├── team-data-decoder.pdf
 │   ├── campus-leader-english-olympiad.pdf
 │   ├── comm-research-paper.docx
-│   └── writing-without-writing-research-proposal.docx
+│   └── the-vanishing-struggle-proposal.pdf
 ```
 
 ## How to update content

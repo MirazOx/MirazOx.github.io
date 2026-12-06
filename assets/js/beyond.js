@@ -100,7 +100,7 @@
     if (window.__reInitReveal) window.__reInitReveal();
   }
 
-  fetch('/content/beyond.json?v=5')
+  fetch('/content/beyond.json?v=6')
     .then((response) => response.json())
     .then(render)
     .catch(() => {
