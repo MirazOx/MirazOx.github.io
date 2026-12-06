@@ -1,607 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <script>
-    document.documentElement.setAttribute('data-theme', localStorage.getItem('miraz-theme') || 'dark');
-  </script>
-  <title>The Polymath Project — Twenty disciplines for a broad education</title>
-  <meta name="description" content="A free, public map of twenty disciplines for building broad knowledge, sound reasoning, cultural literacy, and interdisciplinary understanding.">
-  <link rel="canonical" href="https://mirazhossain.com/projects/polymath/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Miraz Hossain">
-  <meta property="og:title" content="The Polymath Project">
-  <meta property="og:description" content="Twenty disciplines for a broad, connected education — open to every curious learner.">
-  <meta property="og:url" content="https://mirazhossain.com/projects/polymath/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="The Polymath Project">
-  <meta name="twitter:description" content="Twenty disciplines for a broad, connected education — open to every curious learner.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,500;1,7..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    * { margin: 0; }
-
-    :root {
-      --paper: #f4f1ea;
-      --paper-raised: #fbf9f4;
-      --ink: #17191d;
-      --ink-soft: #50555e;
-      --line: #d8d2c6;
-      --navy: #1e3a5f;
-      --navy-deep: #13263f;
-      --blue-soft: #dfe8f2;
-      --gold: #b38332;
-      --gold-soft: #efe2c6;
-      --serif: 'Literata', Georgia, serif;
-      --sans: 'Public Sans', system-ui, -apple-system, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, monospace;
-      --shadow: 0 24px 80px rgba(28, 35, 45, .09);
-    }
-
-    :root[data-theme="dark"] {
-      --paper: #0b0f14;
-      --paper-raised: #111720;
-      --ink: #e8edf2;
-      --ink-soft: #9ca8b8;
-      --line: rgba(154, 178, 207, .16);
-      --navy: #8ab4f8;
-      --navy-deep: #d7e7ff;
-      --blue-soft: rgba(94, 145, 207, .13);
-      --gold: #d7ad67;
-      --gold-soft: rgba(215, 173, 103, .13);
-      --shadow: 0 24px 80px rgba(0, 0, 0, .25);
-    }
-
-    html { scroll-behavior: smooth; }
-    body {
-      min-width: 320px;
-      background:
-        radial-gradient(circle at 10% 0%, var(--blue-soft), transparent 32rem),
-        var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; }
-    button { font: inherit; }
-    .shell { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
-    .reading { width: min(760px, 100%); }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      border-bottom: 1px solid var(--line);
-      background: color-mix(in srgb, var(--paper) 88%, transparent);
-      backdrop-filter: blur(18px);
-    }
-
-    .topbar-inner {
-      min-height: 66px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: .7rem;
-      color: var(--ink);
-      text-decoration: none;
-      font-family: var(--mono);
-      font-size: .72rem;
-      font-weight: 600;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    .brand-mark {
-      width: 31px;
-      height: 31px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      color: var(--navy);
-      font-family: var(--serif);
-      font-size: 1.05rem;
-    }
-
-    .top-actions { display: flex; align-items: center; gap: .45rem; }
-    .back-link, .theme-toggle {
-      min-height: 38px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--paper-raised);
-      color: var(--ink-soft);
-      text-decoration: none;
-      font-size: .78rem;
-      font-weight: 600;
-      transition: border-color .2s ease, color .2s ease, transform .2s ease;
-    }
-    .back-link { display: inline-flex; align-items: center; padding: .45rem .8rem; }
-    .theme-toggle { width: 38px; cursor: pointer; }
-    .back-link:hover, .theme-toggle:hover { color: var(--navy); border-color: var(--navy); transform: translateY(-1px); }
-
-    .hero { padding: clamp(4.5rem, 10vw, 8.5rem) 0 clamp(3.5rem, 7vw, 6.5rem); }
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      color: var(--navy);
-      font-family: var(--mono);
-      font-size: .72rem;
-      font-weight: 600;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-    .eyebrow::before { content: ''; width: 34px; height: 1px; background: var(--gold); }
-
-    h1 {
-      max-width: 920px;
-      font-family: var(--serif);
-      font-size: clamp(3.2rem, 9vw, 7.25rem);
-      font-weight: 600;
-      letter-spacing: -.055em;
-      line-height: .96;
-    }
-    h1 em { color: var(--navy); font-weight: 500; }
-
-    .hero-lead {
-      max-width: 760px;
-      margin-top: 2rem;
-      color: var(--ink-soft);
-      font-family: var(--serif);
-      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
-      line-height: 1.5;
-    }
-
-    .hero-note {
-      max-width: 690px;
-      margin-top: 1.4rem;
-      color: var(--ink-soft);
-      font-size: .95rem;
-    }
-
-    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: .65rem 1rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: .88rem;
-      font-weight: 700;
-    }
-    .button.primary { background: var(--navy-deep); border-color: var(--navy-deep); color: var(--paper); }
-    :root[data-theme="dark"] .button.primary { background: var(--navy); border-color: var(--navy); color: #07111f; }
-    .button.secondary { background: var(--paper-raised); color: var(--ink); }
-
-    .index-strip { border-block: 1px solid var(--line); }
-    .index-inner {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .index-stat { padding: 1.25rem 0; }
-    .index-stat + .index-stat { border-left: 1px solid var(--line); padding-left: 2rem; }
-    .index-stat strong { display: block; color: var(--navy); font-family: var(--serif); font-size: 1.7rem; line-height: 1.1; }
-    .index-stat span { display: block; margin-top: .25rem; color: var(--ink-soft); font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; }
-
-    .intro { padding: clamp(4rem, 8vw, 7rem) 0; }
-    .section-label { color: var(--gold); font-family: var(--mono); font-size: .7rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
-    .intro h2, .domain-head h2 {
-      margin-top: .6rem;
-      font-family: var(--serif);
-      font-weight: 600;
-      letter-spacing: -.035em;
-      line-height: 1.08;
-    }
-    .intro h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
-    .intro p { margin-top: 1.25rem; color: var(--ink-soft); font-size: 1.04rem; }
-    .intro strong { color: var(--ink); }
-
-    .route {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      margin-top: 2.25rem;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      overflow: hidden;
-      background: var(--paper-raised);
-      box-shadow: var(--shadow);
-    }
-    .route a { padding: 1rem; text-decoration: none; }
-    .route a + a { border-left: 1px solid var(--line); }
-    .route b { display: block; color: var(--navy); font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; }
-    .route span { display: block; margin-top: .3rem; font-family: var(--serif); font-size: 1rem; font-weight: 600; }
-
-    .domain { padding: clamp(4rem, 8vw, 7rem) 0; border-top: 1px solid var(--line); scroll-margin-top: 66px; }
-    .domain-head {
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 1.5rem;
-      align-items: start;
-      margin-bottom: 2.5rem;
-    }
-    .domain-number { color: var(--gold); font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
-    .domain-head h2 { font-size: clamp(2.1rem, 5vw, 4rem); }
-    .domain-head p { max-width: 680px; margin-top: .85rem; color: var(--ink-soft); }
-
-    .discipline-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .discipline {
-      position: relative;
-      min-height: 315px;
-      display: flex;
-      flex-direction: column;
-      padding: clamp(1.4rem, 3vw, 2rem);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--paper-raised);
-      overflow: hidden;
-      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-    }
-    .discipline:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--navy) 48%, var(--line)); box-shadow: var(--shadow); }
-    .discipline::after {
-      content: attr(data-number);
-      position: absolute;
-      right: -5px;
-      bottom: -30px;
-      color: var(--blue-soft);
-      font-family: var(--serif);
-      font-size: 9rem;
-      font-weight: 600;
-      line-height: 1;
-      pointer-events: none;
-    }
-    .discipline-meta { position: relative; z-index: 1; color: var(--gold); font-family: var(--mono); font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; }
-    .discipline h3 { position: relative; z-index: 1; margin-top: .65rem; font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.15; letter-spacing: -.025em; }
-    .discipline p { position: relative; z-index: 1; margin-top: .75rem; color: var(--ink-soft); font-size: .93rem; }
-    .topics { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .45rem; margin-top: auto; padding-top: 1.4rem; list-style: none; }
-    .topics li { padding: .32rem .55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); font-family: var(--mono); font-size: .61rem; }
-
-    .method { padding: clamp(4rem, 8vw, 7rem) 0; border-top: 1px solid var(--line); }
-    .method-panel {
-      display: grid;
-      grid-template-columns: .9fr 1.1fr;
-      gap: clamp(2rem, 6vw, 5rem);
-      padding: clamp(2rem, 5vw, 4.5rem);
-      border-radius: 22px;
-      background: var(--navy-deep);
-      color: #f4f7fb;
-      box-shadow: var(--shadow);
-    }
-    :root[data-theme="dark"] .method-panel { background: #101f32; }
-    .method-panel h2 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.7rem); line-height: 1.05; letter-spacing: -.04em; }
-    .method-panel > div > p { margin-top: 1rem; color: rgba(244, 247, 251, .7); }
-    .method-list { display: grid; gap: .75rem; list-style: none; counter-reset: method; }
-    .method-list li { counter-increment: method; display: grid; grid-template-columns: 34px 1fr; gap: .75rem; align-items: start; color: rgba(244, 247, 251, .82); }
-    .method-list li::before { content: counter(method, decimal-leading-zero); color: #e0b972; font-family: var(--mono); font-size: .7rem; padding-top: .12rem; }
-    .method-list strong { color: #fff; }
-
-    footer { padding: 3rem 0; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 2rem; align-items: flex-end; }
-    footer p { max-width: 610px; color: var(--ink-soft); font-size: .82rem; }
-    footer a { color: var(--navy); text-underline-offset: 3px; }
-
-    @media (max-width: 780px) {
-      .discipline-grid, .method-panel { grid-template-columns: 1fr; }
-      .route { grid-template-columns: repeat(2, 1fr); }
-      .route a:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
-      .route a:nth-child(4) { border-top: 1px solid var(--line); }
-      .domain-head { grid-template-columns: 1fr; gap: .5rem; }
-      .index-stat + .index-stat { padding-left: 1rem; }
-    }
-
-    @media (max-width: 540px) {
-      .shell { width: min(100% - 24px, 1160px); }
-      .brand span:last-child { display: none; }
-      .back-link { font-size: 0; width: 38px; padding: 0; justify-content: center; }
-      .back-link::after { content: '←'; font-size: 1rem; }
-      .index-inner { grid-template-columns: 1fr; }
-      .index-stat + .index-stat { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
-      .route { grid-template-columns: 1fr; }
-      .route a + a, .route a:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
-      .discipline { min-height: 0; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>document.documentElement.dataset.theme=localStorage.getItem('miraz-theme')||'dark'</script>
+<title>The Polymath Project — Learn, test and track twenty disciplines</title>
+<meta name="description" content="A free detailed learning map across twenty disciplines, with private browser progress tracking, mastery levels and self-tests.">
+<link rel="canonical" href="https://mirazhossain.com/projects/polymath/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Miraz Hossain">
+<meta property="og:title" content="The Polymath Project"><meta property="og:description" content="Learn, test and track your progress across twenty pillars of a broad intellectual education.">
+<meta property="og:url" content="https://mirazhossain.com/projects/polymath/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}*{margin:0}
+:root{--paper:#f3f1eb;--card:#fbfaf6;--soft:#efede6;--ink:#16191d;--muted:#555d67;--line:#d6d1c6;--blue:#1d416c;--deep:#102842;--blue-soft:#e0e9f3;--gold:#a97828;--green:#2e6a53;--red:#9b3d3d;--serif:'Literata',Georgia,serif;--sans:'Public Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--shadow:0 24px 80px rgba(28,35,45,.09)}
+:root[data-theme=dark]{--paper:#090d12;--card:#101720;--soft:#151d27;--ink:#e8edf2;--muted:#9ba8b8;--line:rgba(154,178,207,.17);--blue:#8ab4f8;--deep:#d7e7ff;--blue-soft:rgba(94,145,207,.13);--gold:#d5aa63;--green:#72c49f;--red:#ef9999;--shadow:0 24px 80px rgba(0,0,0,.28)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}body{min-width:320px;background:radial-gradient(circle at 12% 0,var(--blue-soft),transparent 32rem),var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}a{color:inherit}button,input,select{font:inherit}button{color:inherit}.shell{width:min(1180px,calc(100% - 40px));margin:auto}.label{color:var(--gold);font:600 .69rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase}.title{margin-top:.7rem;font:600 clamp(2.2rem,5vw,4.3rem)/1.04 var(--serif);letter-spacing:-.045em}.dek{max-width:740px;margin-top:1rem;color:var(--muted)}
+.top{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(18px)}.topin{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:600 .72rem/1 var(--mono);letter-spacing:.13em;text-transform:uppercase}.mark{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--blue);font:600 1.05rem/1 var(--serif)}.actions{display:flex;align-items:center;gap:.45rem}.navprog{display:flex;align-items:center;gap:.55rem;color:var(--muted);font-size:.72rem}.track{width:76px;height:5px;overflow:hidden;border-radius:99px;background:var(--soft)}.fill{width:0;height:100%;background:var(--blue);transition:width .25s}.pill,.theme{min-height:38px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:.76rem;font-weight:600;cursor:pointer}.pill{display:inline-flex;align-items:center;padding:.45rem .8rem;text-decoration:none}.theme{width:38px}.pill:hover,.theme:hover{color:var(--blue);border-color:var(--blue)}
+.hero{padding:clamp(4.5rem,10vw,8rem) 0 clamp(3.5rem,7vw,5.5rem)}.eyebrow{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}.eyebrow::before{content:'';width:34px;height:1px;background:var(--gold)}h1{max-width:1020px;font:600 clamp(3.2rem,8.7vw,7rem)/.96 var(--serif);letter-spacing:-.055em}h1 em{color:var(--blue);font-weight:500}.lead{max-width:820px;margin-top:2rem;color:var(--muted);font:400 clamp(1.18rem,2.5vw,1.62rem)/1.5 var(--serif)}.note{max-width:740px;margin-top:1.3rem;color:var(--muted);font-size:.92rem}.hero-buttons{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}.button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;font-size:.86rem;font-weight:700;cursor:pointer}.button.primary{background:var(--deep);border-color:var(--deep);color:var(--paper)}:root[data-theme=dark] .button.primary{background:var(--blue);border-color:var(--blue);color:#07111f}
+.dashboard{padding-bottom:clamp(4rem,8vw,7rem)}.dashcard{display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:var(--shadow)}.dashmain,.dashside{padding:clamp(1.5rem,4vw,3rem)}.dashtop{display:flex;justify-content:space-between;gap:1rem}.dashmain h2{margin-top:.65rem;font:600 clamp(2rem,4vw,3.2rem)/1.05 var(--serif);letter-spacing:-.035em}.privacy{max-width:500px;margin-top:.85rem;color:var(--muted);font-size:.86rem}.ring{--p:0;width:116px;aspect-ratio:1;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--blue) calc(var(--p)*1%),var(--soft) 0);position:relative}.ring::before{content:'';position:absolute;inset:9px;border-radius:50%;background:var(--card)}.ring div{z-index:1;text-align:center}.ring strong{display:block;color:var(--blue);font:600 1.55rem/1 var(--serif)}.ring span{display:block;margin-top:.25rem;color:var(--muted);font:500 .52rem/1 var(--mono);text-transform:uppercase}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2rem;border-top:1px solid var(--line)}.stat{padding-top:1.2rem}.stat+.stat{border-left:1px solid var(--line);padding-left:1.2rem}.stat strong{display:block;color:var(--blue);font:600 1.4rem/1 var(--serif)}.stat span{display:block;margin-top:.3rem;color:var(--muted);font:500 .57rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}.dashside{display:flex;flex-direction:column;justify-content:center;background:var(--deep);color:var(--paper)}:root[data-theme=dark] .dashside{background:#10243d;color:#f3f6fa}.dashside h3{font:600 1.45rem/1.2 var(--serif)}.dashside p{margin-top:.65rem;color:rgba(243,246,250,.7);font-size:.86rem}.data-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}.data-actions button{border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.07);color:#f3f6fa;padding:.5rem .7rem;font-size:.7rem;font-weight:600;cursor:pointer}.data-actions .danger{color:#ffd2d2}
+.how,.mastery{padding:clamp(4rem,8vw,6.5rem) 0;border-block:1px solid var(--line)}.howgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}.howcard{padding:1.35rem;border:1px solid var(--line);border-radius:16px;background:var(--card)}.howcard b{color:var(--gold);font:600 .63rem/1 var(--mono);text-transform:uppercase}.howcard h3{margin-top:.65rem;font:600 1.25rem/1.2 var(--serif)}.howcard p{margin-top:.55rem;color:var(--muted);font-size:.85rem}
+.curriculum,.toolkit,.diagnostic{padding:clamp(4rem,8vw,7rem) 0}.currhead{display:flex;justify-content:space-between;align-items:end;gap:2rem}.tools{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}.search,.filter{min-height:42px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:.55rem .85rem;font-size:.77rem}.search{width:min(240px,100%)}.list{display:grid;gap:1rem;margin-top:2.3rem}.discipline{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}.discipline.complete{border-color:var(--green)}.discipline[hidden]{display:none}.discipline>summary{list-style:none;cursor:pointer}.discipline>summary::-webkit-details-marker{display:none}.dsummary{display:grid;grid-template-columns:66px 1fr auto;gap:1.2rem;align-items:center;padding:1.25rem 1.4rem}.dnum{color:var(--gold);font:600 1rem/1 var(--mono)}.domain{color:var(--muted);font:500 .57rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}.discipline h3{margin-top:.2rem;font:600 clamp(1.35rem,3vw,2rem)/1.15 var(--serif);letter-spacing:-.025em}.dsummary p{max-width:780px;margin-top:.4rem;color:var(--muted);font-size:.85rem}.dstatus{min-width:118px;text-align:right}.dstatus strong{display:block;color:var(--blue);font:600 1rem/1 var(--serif)}.minitrack{width:118px;height:6px;margin-top:.5rem;overflow:hidden;border-radius:99px;background:var(--soft)}.minifill{height:100%;background:var(--blue)}.hint{display:block;margin-top:.45rem;color:var(--muted);font:500 .56rem/1 var(--mono);text-transform:uppercase}.discipline[open] .hint::before{content:'Close plan'}.discipline:not([open]) .hint::before{content:'Open plan'}.dbody{padding:0 1.4rem 1.5rem 6.7rem;border-top:1px solid var(--line)}.plangrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:2rem;padding-top:1.5rem}.planhead{font:600 .64rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem .7rem;margin-top:1rem;list-style:none}.checklist label{height:100%;display:flex;align-items:flex-start;gap:.6rem;padding:.7rem;border:1px solid var(--line);border-radius:11px;color:var(--muted);font-size:.8rem;cursor:pointer}.checklist input{width:17px;height:17px;flex:0 0 auto;margin-top:.1rem;accent-color:var(--blue)}.checklist input:checked+span{text-decoration:line-through;color:var(--ink)}.side{display:grid;align-content:start;gap:.8rem}.sidecard{padding:1rem;border:1px solid var(--line);border-radius:13px;background:var(--soft)}.sidecard h4{font:600 .62rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}.canon{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem;list-style:none}.canon li{padding:.28rem .48rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font:500 .58rem/1.3 var(--mono)}.mastery-select{width:100%;margin-top:.7rem;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:.6rem;font-size:.76rem}.sidecard p{margin-top:.5rem;color:var(--muted);font-size:.76rem}.selftest{margin-top:1.3rem;padding-top:1.3rem;border-top:1px solid var(--line)}.testintro{margin-top:.5rem;color:var(--muted);font-size:.8rem}.prompts{display:grid;gap:.55rem;margin-top:1rem}.prompt{border:1px solid var(--line);border-radius:12px;background:var(--soft);overflow:hidden}.prompt summary{display:flex;gap:.6rem;padding:.75rem;cursor:pointer;font-size:.8rem;font-weight:600}.prompt summary::before{content:'?';width:21px;height:21px;display:grid;place-items:center;flex:0 0 auto;border-radius:50%;background:var(--blue-soft);color:var(--blue);font:600 .68rem/1 var(--mono)}.answer{padding:0 .8rem .8rem 2.1rem;color:var(--muted);font-size:.76rem}.answer label{display:flex;gap:.5rem;align-items:center;margin-top:.6rem;color:var(--ink);cursor:pointer}.answer input{accent-color:var(--blue)}.empty{padding:3rem;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center}
+.mastergrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,5rem)}.levels{display:grid;gap:.6rem}.level{display:grid;grid-template-columns:46px 1fr;gap:.8rem;padding:.85rem;border:1px solid var(--line);border-radius:12px;background:var(--card)}.level b{color:var(--blue);font:600 1.05rem/1 var(--serif)}.level strong{display:block;font-size:.84rem}.level span{display:block;margin-top:.2rem;color:var(--muted);font-size:.74rem}.models{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:2rem}.model{padding:1rem;border:1px solid var(--line);border-radius:13px;background:var(--card)}.model h3{font:600 1rem/1.25 var(--serif)}.model p{margin-top:.4rem;color:var(--muted);font-size:.74rem}
+.diagnostic{border-top:1px solid var(--line)}.quizbox{margin-top:2rem;padding:clamp(1.2rem,4vw,2.5rem);border:1px solid var(--line);border-radius:20px;background:var(--card)}.quiztop{display:flex;justify-content:space-between;gap:1rem}.quiztop h3{font:600 clamp(1.5rem,3vw,2.2rem)/1.15 var(--serif)}.quiztop p{max-width:620px;margin-top:.5rem;color:var(--muted);font-size:.83rem}.best{height:max-content;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;color:var(--muted);font:500 .62rem/1.4 var(--mono);text-transform:uppercase}.quizlist{display:grid;gap:1rem;margin-top:1.5rem}.question{border:1px solid var(--line);border-radius:13px;padding:1rem}.question legend{padding:0 .2rem;font-size:.85rem;font-weight:700}.options{display:grid;gap:.4rem;margin-top:.75rem}.option{display:flex;align-items:flex-start;gap:.5rem;color:var(--muted);font-size:.78rem;cursor:pointer}.option input{margin-top:.22rem;accent-color:var(--blue)}.question.correct{border-color:var(--green)}.question.incorrect{border-color:var(--red)}.explain{display:none;margin-top:.75rem;padding-top:.7rem;border-top:1px solid var(--line);color:var(--muted);font-size:.74rem}.question.graded .explain{display:block}.quizactions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}.result{color:var(--blue);font:600 1rem/1.4 var(--serif)}
+footer{padding:3rem 0;border-top:1px solid var(--line)}.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}footer p{max-width:680px;color:var(--muted);font-size:.78rem}footer a{color:var(--blue)}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.dashcard,.mastergrid{grid-template-columns:1fr}.howgrid{grid-template-columns:1fr}.models{grid-template-columns:repeat(2,1fr)}.currhead{align-items:start;flex-direction:column}.tools{justify-content:flex-start}.plangrid{grid-template-columns:1fr}}
+@media(max-width:680px){.shell{width:min(100% - 24px,1180px)}.brand span:last-child,.navprog,.back{display:none}.dsummary{grid-template-columns:42px 1fr;gap:.8rem}.dstatus{grid-column:2;text-align:left}.minitrack{width:100%;max-width:180px}.dbody{padding:0 1rem 1.2rem}.checklist{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:1rem;margin-top:1rem}.dashtop{flex-direction:column-reverse}.ring{width:96px}.models{grid-template-columns:1fr}.quiztop,.foot{align-items:flex-start;flex-direction:column}.search{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
 </head>
 <body>
-  <nav class="topbar" aria-label="Project navigation">
-    <div class="shell topbar-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">P</span>
-        <span>The Polymath Project</span>
-      </a>
-      <div class="top-actions">
-        <a class="back-link" href="/interventions/#projects">All projects</a>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">◐</button>
-      </div>
-    </div>
-  </nav>
-
-  <header class="hero shell">
-    <p class="eyebrow">An open map of human knowledge</p>
-    <h1>Learn widely.<br><em>Think in connections.</em></h1>
-    <p class="hero-lead">Twenty disciplines for building broad knowledge, sound judgment, cultural literacy, and the ability to see one problem through many intellectual lenses.</p>
-    <p class="hero-note">This is not a promise of mastery, a substitute for specialist education, or a checklist for appearing intelligent. It is a starting map for serious, lifelong learning.</p>
-    <div class="hero-actions">
-      <a class="button primary" href="#disciplines">Explore the 20 disciplines ↓</a>
-      <a class="button secondary" href="#method">How to use the map</a>
-    </div>
-  </header>
-
-  <div class="index-strip">
-    <div class="shell index-inner">
-      <div class="index-stat"><strong>20</strong><span>disciplines</span></div>
-      <div class="index-stat"><strong>4</strong><span>knowledge domains</span></div>
-      <div class="index-stat"><strong>Free</strong><span>open public overview</span></div>
-    </div>
-  </div>
-
-  <main id="disciplines">
-    <section class="intro shell">
-      <div class="reading">
-        <p class="section-label">The premise</p>
-        <h2>A polymath is not someone who has memorised everything.</h2>
-        <p>A serious generalist understands the <strong>foundations, methods, major questions, and limits</strong> of several fields. More importantly, they can connect them: history with economics, biology with ethics, technology with power, and art with the society that produced it.</p>
-        <p>The map below distils a broader interdisciplinary curriculum into twenty public entry points. Each card names the essential territory to learn first. The subjects overlap by design; knowledge becomes useful when the borders between fields become permeable.</p>
-      </div>
-
-      <nav class="route" aria-label="Knowledge domains">
-        <a href="#foundations"><b>Domain I</b><span>History &amp; thought</span></a>
-        <a href="#society"><b>Domain II</b><span>Society &amp; power</span></a>
-        <a href="#science"><b>Domain III</b><span>Science &amp; reality</span></a>
-        <a href="#culture"><b>Domain IV</b><span>Culture &amp; synthesis</span></a>
-      </nav>
-    </section>
-
-    <section class="domain" id="foundations">
-      <div class="shell">
-        <header class="domain-head">
-          <p class="domain-number">Domain I · 01–04</p>
-          <div>
-            <h2>History &amp; ways of thinking</h2>
-            <p>Begin with how human societies formed and how people decide what is true, good, reasonable, and worth doing.</p>
-          </div>
-        </header>
-
-        <div class="discipline-grid">
-          <article class="discipline" data-number="01">
-            <p class="discipline-meta">Discipline 01</p>
-            <h3>World history &amp; civilisation</h3>
-            <p>Trace humanity from evolution and agriculture to cities, empires, religions, industrialisation, colonialism, world wars, decolonisation, and the modern international order.</p>
-            <ul class="topics"><li>Human origins</li><li>Ancient worlds</li><li>Empire</li><li>Modernity</li></ul>
-          </article>
-
-          <article class="discipline" data-number="02">
-            <p class="discipline-meta">Discipline 02</p>
-            <h3>Philosophy &amp; epistemology</h3>
-            <p>Study the enduring questions of reality, knowledge, mind, freedom, and meaning through classical, modern, and non-Western philosophical traditions.</p>
-            <ul class="topics"><li>Knowledge</li><li>Reality</li><li>Mind</li><li>Free will</li></ul>
-          </article>
-
-          <article class="discipline" data-number="03">
-            <p class="discipline-meta">Discipline 03</p>
-            <h3>Logic &amp; decision-making</h3>
-            <p>Learn how arguments work, how evidence changes belief, and how probability, cognitive bias, incentives, feedback, and uncertainty shape decisions.</p>
-            <ul class="topics"><li>Deduction</li><li>Induction</li><li>Fallacies</li><li>Mental models</li></ul>
-          </article>
-
-          <article class="discipline" data-number="04">
-            <p class="discipline-meta">Discipline 04</p>
-            <h3>Ethics &amp; moral philosophy</h3>
-            <p>Compare virtue, duty, consequences, justice, care, and moral pluralism, then apply them to difficult choices in public and private life.</p>
-            <ul class="topics"><li>Virtue</li><li>Duty</li><li>Consequences</li><li>Justice</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="domain" id="society">
-      <div class="shell">
-        <header class="domain-head">
-          <p class="domain-number">Domain II · 05–10</p>
-          <div>
-            <h2>Society, power &amp; human behaviour</h2>
-            <p>Understand how markets, institutions, law, states, groups, identities, and individual minds shape collective life.</p>
-          </div>
-        </header>
-
-        <div class="discipline-grid">
-          <article class="discipline" data-number="05">
-            <p class="discipline-meta">Discipline 05</p>
-            <h3>Economics &amp; political economy</h3>
-            <p>Build from scarcity and incentives to markets, growth, inflation, money, banking, inequality, development, trade, and rival economic traditions.</p>
-            <ul class="topics"><li>Markets</li><li>Money</li><li>Growth</li><li>Inequality</li></ul>
-          </article>
-
-          <article class="discipline" data-number="06">
-            <p class="discipline-meta">Discipline 06</p>
-            <h3>Politics &amp; government</h3>
-            <p>Examine legitimacy, authority, ideology, democracy, authoritarianism, elections, constitutions, public administration, and political accountability.</p>
-            <ul class="topics"><li>The state</li><li>Ideology</li><li>Democracy</li><li>Institutions</li></ul>
-          </article>
-
-          <article class="discipline" data-number="07">
-            <p class="discipline-meta">Discipline 07</p>
-            <h3>Law &amp; civic institutions</h3>
-            <p>Learn how rights, courts, legal traditions, procedure, evidence, regulation, and the rule of law organise conflict and constrain power.</p>
-            <ul class="topics"><li>Rights</li><li>Courts</li><li>Procedure</li><li>Rule of law</li></ul>
-          </article>
-
-          <article class="discipline" data-number="08">
-            <p class="discipline-meta">Discipline 08</p>
-            <h3>International relations &amp; geopolitics</h3>
-            <p>Study sovereignty, diplomacy, war and peace, alliances, international law, global institutions, trade, energy, geography, and competing theories of world order.</p>
-            <ul class="topics"><li>Diplomacy</li><li>Security</li><li>Global order</li><li>Geography</li></ul>
-          </article>
-
-          <article class="discipline" data-number="09">
-            <p class="discipline-meta">Discipline 09</p>
-            <h3>Psychology</h3>
-            <p>Understand learning, memory, perception, emotion, motivation, personality, development, relationships, social influence, and the limits of psychological evidence.</p>
-            <ul class="topics"><li>Cognition</li><li>Emotion</li><li>Personality</li><li>Social influence</li></ul>
-          </article>
-
-          <article class="discipline" data-number="10">
-            <p class="discipline-meta">Discipline 10</p>
-            <h3>Sociology &amp; anthropology</h3>
-            <p>Explore class, status, identity, institutions, kinship, culture, exchange, social change, ethnography, and the ethical comparison of human societies.</p>
-            <ul class="topics"><li>Class</li><li>Culture</li><li>Institutions</li><li>Ethnography</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="domain" id="science">
-      <div class="shell">
-        <header class="domain-head">
-          <p class="domain-number">Domain III · 11–15</p>
-          <div>
-            <h2>Science &amp; physical reality</h2>
-            <p>Learn the quantitative language, experimental habits, and core explanatory ideas used to understand nature and evaluate scientific claims.</p>
-          </div>
-        </header>
-
-        <div class="discipline-grid">
-          <article class="discipline" data-number="11">
-            <p class="discipline-meta">Discipline 11</p>
-            <h3>Mathematics, statistics &amp; research</h3>
-            <p>Develop numerical reasoning through functions, probability, descriptive and inferential statistics, measurement, sampling, causal inference, and research design.</p>
-            <ul class="topics"><li>Probability</li><li>Statistics</li><li>Causality</li><li>Research design</li></ul>
-          </article>
-
-          <article class="discipline" data-number="12">
-            <p class="discipline-meta">Discipline 12</p>
-            <h3>Physics &amp; astronomy</h3>
-            <p>Move from motion, force, energy, heat, electricity, and waves to relativity, quantum theory, stars, galaxies, cosmic expansion, and the evidence behind modern cosmology.</p>
-            <ul class="topics"><li>Energy</li><li>Relativity</li><li>Quantum theory</li><li>Cosmos</li></ul>
-          </article>
-
-          <article class="discipline" data-number="13">
-            <p class="discipline-meta">Discipline 13</p>
-            <h3>Chemistry &amp; materials</h3>
-            <p>Understand atoms, the periodic table, bonding, reactions, acids and bases, organic chemistry, materials, energy, medicines, and everyday chemical change.</p>
-            <ul class="topics"><li>Atoms</li><li>Bonding</li><li>Reactions</li><li>Materials</li></ul>
-          </article>
-
-          <article class="discipline" data-number="14">
-            <p class="discipline-meta">Discipline 14</p>
-            <h3>Biology, medicine &amp; neuroscience</h3>
-            <p>Study cells, genetics, evolution, ecosystems, microbes, immunity, body systems, disease, public health, brain function, biotechnology, and medical evidence.</p>
-            <ul class="topics"><li>Evolution</li><li>Genetics</li><li>Health</li><li>Brain</li></ul>
-          </article>
-
-          <article class="discipline" data-number="15">
-            <p class="discipline-meta">Discipline 15</p>
-            <h3>Earth, climate &amp; ecology</h3>
-            <p>Learn geological time, plate tectonics, climate systems, biodiversity, ecological change, human environmental impact, mitigation, adaptation, and environmental justice.</p>
-            <ul class="topics"><li>Geology</li><li>Climate</li><li>Ecology</li><li>Adaptation</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="domain" id="culture">
-      <div class="shell">
-        <header class="domain-head">
-          <p class="domain-number">Domain IV · 16–20</p>
-          <div>
-            <h2>Culture, technology &amp; synthesis</h2>
-            <p>Encounter humanity's stories and forms, understand the systems shaping the future, and learn to communicate ideas with clarity and force.</p>
-          </div>
-        </header>
-
-        <div class="discipline-grid">
-          <article class="discipline" data-number="16">
-            <p class="discipline-meta">Discipline 16</p>
-            <h3>Literature &amp; mythology</h3>
-            <p>Read epic, drama, poetry, fiction, and criticism across classical, European, American, Asian, African, Latin American, Bengali, and other traditions.</p>
-            <ul class="topics"><li>Epic</li><li>Poetry</li><li>Fiction</li><li>World traditions</li></ul>
-          </article>
-
-          <article class="discipline" data-number="17">
-            <p class="discipline-meta">Discipline 17</p>
-            <h3>Art, architecture &amp; aesthetics</h3>
-            <p>Learn to analyse images and buildings through composition, form, material, symbolism, style, patronage, urban context, artistic movements, and theories of beauty.</p>
-            <ul class="topics"><li>Visual analysis</li><li>Design</li><li>Movements</li><li>Aesthetics</li></ul>
-          </article>
-
-          <article class="discipline" data-number="18">
-            <p class="discipline-meta">Discipline 18</p>
-            <h3>Music, cinema &amp; visual culture</h3>
-            <p>Explore musical foundations, classical and popular traditions, film language, global cinema, visual storytelling, criticism, and the cultural industries behind them.</p>
-            <ul class="topics"><li>Music</li><li>Film language</li><li>World cinema</li><li>Criticism</li></ul>
-          </article>
-
-          <article class="discipline" data-number="19">
-            <p class="discipline-meta">Discipline 19</p>
-            <h3>Computing, AI &amp; information power</h3>
-            <p>Understand algorithms, hardware, networks, the web, artificial intelligence, digital security, platforms, propaganda, surveillance, media systems, and technology governance.</p>
-            <ul class="topics"><li>Computing</li><li>AI</li><li>Platforms</li><li>Media power</li></ul>
-          </article>
-
-          <article class="discipline" data-number="20">
-            <p class="discipline-meta">Discipline 20</p>
-            <h3>Rhetoric, writing &amp; synthesis</h3>
-            <p>Practise clear explanation, argument, evidence, analogy, narrative, persuasion, debate, negotiation, public speaking, intellectual humility, and original interdisciplinary work.</p>
-            <ul class="topics"><li>Writing</li><li>Rhetoric</li><li>Debate</li><li>Synthesis</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="method" id="method">
-      <div class="shell method-panel">
-        <div>
-          <p class="section-label">How to use this map</p>
-          <h2>Breadth needs method.</h2>
-          <p>Do not try to “finish” human knowledge. Build foundations, test understanding, and keep returning to connections between fields.</p>
-        </div>
-        <ol class="method-list">
-          <li><span><strong>Start with a map.</strong> Learn the major questions, vocabulary, chronology, and methods of one discipline before chasing advanced detail.</span></li>
-          <li><span><strong>Retrieve, do not only reread.</strong> Explain ideas from memory, answer questions, and apply concepts to unfamiliar examples.</span></li>
-          <li><span><strong>Read beyond summaries.</strong> Use reliable introductory texts, then encounter primary works, data, experiments, and serious disagreement.</span></li>
-          <li><span><strong>Make connections explicit.</strong> Ask how each subject changes your understanding of another: what economics adds to history, or ethics to technology.</span></li>
-          <li><span><strong>Produce something.</strong> Write an argument, teach a concept, analyse a case, build a project, or revise a belief in public.</span></li>
-          <li><span><strong>Stay intellectually humble.</strong> Breadth is not expertise. Know when a question requires a specialist and when the evidence remains uncertain.</span></li>
-        </ol>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="shell footer-inner">
-      <p><strong>The Polymath Project</strong> is a public curriculum overview by Miraz Hossain. It contains no personal learner records, assessment history, or private progress data.</p>
-      <a href="#disciplines">Back to the disciplines ↑</a>
-    </div>
-  </footer>
-
-  <script>
-    const themeToggle = document.getElementById('themeToggle');
-    themeToggle.addEventListener('click', () => {
-      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = nextTheme;
-      localStorage.setItem('miraz-theme', nextTheme);
-    });
-  </script>
-</body>
-</html>
+<nav class="top"><div class="shell topin"><a class="brand" href="/"><span class="mark">P</span><span>The Polymath Project</span></a><div class="actions"><div class="navprog"><span id="navpct">0%</span><span class="track"><span class="fill" id="navfill"></span></span></div><a class="pill back" href="/interventions/#projects">All projects</a><button class="theme" id="theme" aria-label="Toggle colour theme">◐</button></div></div></nav>
+<header class="hero shell"><p class="label eyebrow">A free, self-paced intellectual education</p><h1>Learn widely.<br><em>Prove what you understand.</em></h1><p class="lead">Twenty disciplines, detailed learning plans, private progress tracking and self-tests—built to develop real intellectual range rather than disconnected facts.</p><p class="note">No account is required. Progress stays in this browser unless you export it. This is an educational map, not a credential or a substitute for specialist training.</p><div class="hero-buttons"><a class="button primary" href="#curriculum">Begin the 20 disciplines ↓</a><a class="button" href="#diagnostic">Take the diagnostic</a></div></header>
+<section class="dashboard shell"><div class="dashcard"><div class="dashmain"><div class="dashtop"><div><p class="label">Your private learning dashboard</p><h2>Progress that belongs to you.</h2><p class="privacy">Check topics when you can explain them, set an honest mastery level, and mark self-tests only after answering without help. Everything is stored locally on this device.</p></div><div class="ring" id="ring"><div><strong id="overall">0%</strong><span>topics learned</span></div></div></div><div class="stats"><div class="stat"><strong id="topicstat">0 / 0</strong><span>topics checked</span></div><div class="stat"><strong id="discstat">0 / 20</strong><span>disciplines complete</span></div><div class="stat"><strong id="masterystat">0.0 / 5</strong><span>average mastery</span></div></div></div><aside class="dashside"><h3>Keep your progress portable.</h3><p>Export a JSON backup when changing browsers or devices. It contains only checks, mastery levels, self-test confirmations and your best diagnostic score.</p><div class="data-actions"><button id="export">Export progress</button><button id="import">Import progress</button><button class="danger" id="reset">Reset</button><input class="sr" id="file" type="file" accept="application/json,.json"></div></aside></div></section>
+<section class="how"><div class="shell"><p class="label">How the system works</p><h2 class="title">Recognition is not mastery.</h2><p class="dek">Coverage, depth and usable understanding are tracked separately. Work through the subjects, retrieve ideas without help and connect them across disciplines.</p><div class="howgrid"><article class="howcard"><b>01 · Learn</b><h3>Follow the foundations.</h3><p>Each discipline names the essential topics, figures, works and traditions needed for a defensible foundation.</p></article><article class="howcard"><b>02 · Retrieve</b><h3>Answer before revealing.</h3><p>Attempt each prompt closed-book. Reveal guidance only afterward, then mark it when you can answer clearly.</p></article><article class="howcard"><b>03 · Connect</b><h3>Move beyond isolated facts.</h3><p>Ask how history changes economics, how technology changes law, and how culture reflects power.</p></article></div></div></section>
+<main>
+<section class="curriculum shell" id="curriculum"><div class="currhead"><div><p class="label">The original twenty pillars</p><h2 class="title">What an educated generalist should learn.</h2><p class="dek">Open a discipline for its detailed checklist, core figures, mastery rating and closed-book self-tests.</p></div><div class="tools"><input class="search" id="search" type="search" placeholder="Search disciplines or topics…"><select class="filter" id="filter"><option value="all">All disciplines</option><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><button class="pill" id="expand">Expand all</button></div></div><div class="list" id="list"></div><p class="empty" id="empty" hidden>No discipline matches this search and filter.</p><noscript><p class="empty">JavaScript is needed to display the learning plans and save progress.</p></noscript></section>
+<section class="mastery"><div class="shell mastergrid"><div><p class="label">Five levels of mastery</p><h2 class="title">Rate evidence, not confidence.</h2><p class="dek">Choose Level 3 only when you can explain the subject without assistance. Reserve Level 5 for ideas you can connect, critique and teach.</p></div><div class="levels"><article class="level"><b>01</b><div><strong>Recognition</strong><span>I have encountered and can identify it.</span></div></article><article class="level"><b>02</b><div><strong>Recall</strong><span>I can define it without looking it up.</span></div></article><article class="level"><b>03</b><div><strong>Understanding</strong><span>I can explain how and why it works.</span></div></article><article class="level"><b>04</b><div><strong>Application</strong><span>I can use it on an unfamiliar problem.</span></div></article><article class="level"><b>05</b><div><strong>Synthesis</strong><span>I can connect, critique and teach it.</span></div></article></div></div></section>
+<section class="toolkit shell"><p class="label">The compulsory intellectual toolkit</p><h2 class="title">Mental models that travel between fields.</h2><p class="dek">Use these repeatedly to understand incentives, systems, evidence and unintended outcomes.</p><div class="models" id="models"></div></section>
+<section class="diagnostic" id="diagnostic"><div class="shell"><p class="label">Twenty-discipline diagnostic</p><h2 class="title">Test your starting map.</h2><p class="dek">One foundational question per discipline. This tests recognition and recall—not mastery. Results remain in your browser.</p><div class="quizbox"><div class="quiztop"><div><h3>Foundations across the twenty pillars</h3><p>Answer every question, score once, then study the explanations.</p></div><div class="best">Best: <span id="best">—</span></div></div><form id="quiz"><div class="quizlist" id="quizlist"></div><div class="quizactions"><button class="button primary" type="submit">Score my answers</button><button class="button" id="clear" type="button">Clear answers</button><p class="result" id="result"></p></div></form></div></div></section>
+</main>
+<footer><div class="shell foot"><p><strong>The Polymath Project</strong> is a free public learning map by Miraz Hossain. The website does not receive learner progress; browser storage and exported backups remain under the learner's control.</p><a href="#curriculum">Back to disciplines ↑</a></div></footer>
+<script>
+const D=[
+{id:'history',t:'World history',d:'Civilisation & context',s:'Build a mental timeline of human civilisation and understand how one development produced another.',x:['Human evolution, agriculture and the first cities','Mesopotamia, Egypt and the Indus Valley','Ancient Greece and Rome','Persian, Chinese and Indian civilisations','The rise of Christianity and Islam','The Islamic Golden Age and global knowledge exchange','The Renaissance and Reformation','The Enlightenment and political revolutions','The Industrial Revolution','Colonialism and imperialism','The First and Second World Wars','The Cold War','Decolonisation and the modern world order'],c:['Herodotus','Ibn Khaldun','E. H. Carr','Eric Hobsbawm','Romila Thapar'],q:[['Why did agriculture transform power as well as food production?','Connect settled surplus to population, property, taxation, specialised labour, hierarchy, administration and states—while recognising costs such as disease and inequality.'],['How did industrialisation contribute to imperial expansion?','Connect productive capacity, military technology, raw-material demand, capital, transport and imperial ideology.'],['Compare decolonisation in two regions.','Identify colonial structures, local movements, international pressures, violence or negotiation, and different postcolonial consequences.']]},
+{id:'philosophy',t:'Philosophy',d:'Reason, meaning & ethics',s:'Engage with questions about knowledge, reality, morality, freedom, justice and a meaningful life.',x:['Socratic questioning and intellectual humility','Plato on justice, reality and idealism','Aristotle on logic, virtue and ethics','Confucius on social order and moral responsibility','Machiavelli on power and political realism','Descartes on doubt and rationalism','Locke on liberty and natural rights','Kant on duty, morality and reason','Nietzsche on morality, nihilism and values','Marx on class, capitalism and alienation','Sartre and existential freedom','Camus and absurdism','Foucault on power and knowledge','Rawls on justice and fairness','Simone de Beauvoir on freedom, gender and oppression'],c:['Socrates','Plato','Aristotle','Confucius','Kant','Nietzsche','de Beauvoir','Rawls'],q:[['Can morality be objective?','Define “objective,” compare moral realism with anti-realism or relativism, present serious arguments on both sides and say what could change your view.'],['Do human beings have free will?','Distinguish libertarian free will, determinism and compatibilism; explain why responsibility is at stake.'],['What makes a life meaningful?','Compare at least two approaches—virtue, duty, projects, relationships, flourishing, existential choice or religious purpose—and address an objection.']]},
+{id:'economics',t:'Economics',d:'Incentives, markets & development',s:'Understand how people, firms and governments allocate scarce resources—and where markets and policies fail.',x:['Scarcity and opportunity cost','Demand, supply and price formation','Inflation and deflation','GDP, productivity and economic growth','Monetary and fiscal policy','Interest rates and central banking','Foreign exchange and reserves','Public debt and fiscal sustainability','Capitalism, socialism and mixed economies','Comparative advantage and international trade','Market failures, public goods and externalities','Game theory and strategic behaviour','Behavioural economics','Development economics','Economic inequality and distribution'],c:['Adam Smith','Karl Marx','John Maynard Keynes','Friedrich Hayek','Milton Friedman','Joseph Stiglitz','Amartya Sen'],q:[['Why can inflation rise when an economy is weak?','Discuss demand, supply shocks, exchange rates, expectations and monetary conditions; do not assume every episode has one cause.'],['When should government intervene in a market?','Use externalities, public goods, information asymmetry and market power, then consider government failure and unintended consequences.'],['Why is GDP not the same as wellbeing?','Explain what GDP measures, then discuss distribution, unpaid work, environmental damage, health and capabilities.']]},
+{id:'politics',t:'Politics & political theory',d:'Power, institutions & legitimacy',s:'Study the mechanics and ideas of power rather than merely following political news.',x:['Liberalism and individual rights','Conservatism and tradition','Socialism and communism','Fascism and authoritarian ideology','Nationalism and nation-building','Populism','Anarchism','Democracy and authoritarianism','Constitutionalism and the rule of law','Separation of powers','Electoral systems and representation','Political legitimacy','State formation','Propaganda and political communication','Why democracies collapse and revolutions occur'],c:['Hobbes','Locke','Rousseau','Mill','Marx','Arendt','Du Bois','Ambedkar'],q:[['Why do democracies collapse?','Consider institutional erosion, polarisation, crisis, elite behaviour, military power, media systems and public trust.'],['What makes political authority legitimate?','Compare consent, law, performance, tradition, justice and democratic participation.'],['How do electoral systems shape politics?','Compare majoritarian and proportional systems through representation, parties, coalitions, accountability and minority inclusion.']]},
+{id:'geopolitics',t:'Geopolitics & international relations',d:'States, strategy & world order',s:'Explain why geography, resources, history, institutions and alliances influence state behaviour.',x:['Realism, liberalism and constructivism','American global influence','China’s rise','Russia and European security','Middle Eastern geopolitics','India–Pakistan relations','Bangladesh’s strategic position','The UN and multilateral institutions','NATO, BRICS, ASEAN and SAARC','Nuclear deterrence','Energy security','Maritime trade routes and chokepoints','Soft power and hard power','Sovereignty and international law','Diplomacy and negotiation'],c:['Thucydides','Hans Morgenthau','Kenneth Waltz','Hedley Bull','Joseph Nye','Cynthia Enloe'],q:[['Why do states cooperate despite rivalry?','Use institutions, repeated interaction, trade, shared threats, domestic interests and norms; contrast realist and liberal explanations.'],['Why do maritime chokepoints matter?','Connect geography to shipping time, energy, insurance, naval power, vulnerability and alternatives.'],['How can a smaller state exercise influence?','Discuss diplomacy, geography, coalitions, law, economic niches, peacekeeping, soft power and balancing.']]},
+{id:'bangladesh',t:'Bangladesh & Bengal',d:'Regional depth',s:'Develop a strong command of Bengal’s history and Bangladesh’s society, institutions, culture and world position.',x:['Ancient and medieval Bengal','The Bengal Sultanate','Mughal Bengal','The Battle of Plassey','The Permanent Settlement','The Bengal Renaissance','The 1905 Partition of Bengal','The 1947 Partition of India','The Language Movement','The Liberation War','Post-independence political history','The Constitution of Bangladesh','Banking and economic structure','Rivers, climate and water diplomacy','Ethnic and religious communities','Literary, artistic and intellectual movements','Bangladesh’s foreign policy','Social and demographic transformation'],c:['Bangabandhu Sheikh Mujibur Rahman','Begum Rokeya','Rabindranath Tagore','Kazi Nazrul Islam','Zainul Abedin','Rehman Sobhan'],q:[['How did language become political in East Bengal?','Connect state formation, identity, representation, cultural power and the events and legacy of the Language Movement.'],['Why is water diplomacy central to Bangladesh?','Discuss river geography, upstream relations, agriculture, salinity, flooding, dry-season flow, climate and negotiation.'],['How did colonial land policy reshape Bengal?','Explain revenue extraction, landlord–cultivator relations, agrarian incentives, inequality and long-run effects.']]},
+{id:'literature',t:'Literature',d:'Stories, language & the human condition',s:'Read literature as an exploration of morality, power, memory and identity—not as quotations.',x:['Epic and oral traditions','Greek and Roman classics','Shakespeare and drama','Dante and medieval imagination','Romanticism','Realism and the social novel','Modernism','Postmodernism','Magical realism','Russian literature','European and American traditions','Asian, African and Latin American literature','Bengali literature and intellectual history','Close reading and literary criticism','Narrative voice, form, symbolism and theme'],c:['Homer','Shakespeare','Dante','Tolstoy','Dostoevsky','Kafka','Virginia Woolf','Orwell','Tagore','Nazrul','Jibanananda Das','Syed Waliullah'],q:[['How does form change meaning?','Use voice, structure, chronology, genre, imagery or omission to explain an effect plot summary cannot capture.'],['Compare how two works represent power.','Make a claim, use textual evidence and distinguish political context from artistic method.'],['What makes an interpretation persuasive?','It should be arguable, textual, attentive to form and context, aware of alternatives and proportionate to evidence.']]},
+{id:'psychology',t:'Psychology',d:'Mind & behaviour',s:'Understand learning, thought, emotion, personality and social influence while recognising evidential limits.',x:['Learning and conditioning','Memory and perception','Cognitive biases','Cognitive dissonance','Attachment theory','Personality models','Motivation','Emotion and emotional intelligence','Social psychology','Groupthink and conformity','Obedience to authority','Persuasion','Decision-making under uncertainty','Development across the lifespan','Replication, measurement and research limitations'],c:['Freud','Jung','Pavlov','Skinner','Bandura','Kahneman','Tversky','Bowlby'],q:[['Why is bias not simply stupidity?','Explain adaptive shortcuts, limited information, time pressure, uncertainty and predictable error.'],['What can classic obedience studies establish—and not establish?','Discuss evidence, context, ethics, replication and the danger of universalising one setup.'],['How does memory differ from a recording?','Explain encoding, reconstruction, retrieval, schemas, suggestion and confidence–accuracy gaps.']]},
+{id:'society',t:'Sociology & anthropology',d:'Society, culture & identity',s:'Understand why societies organise life differently and why behaviour changes within institutions and groups.',x:['Social structure and agency','Social stratification','Class and status','Social and cultural capital','Collective identity','Social construction','Patriarchy and gender','Bureaucracy and institutions','Social mobility','Ethnography','Kinship and exchange','Cultural relativism','Colonial legacies','Orientalism and representation','Ethics of studying communities'],c:['Émile Durkheim','Max Weber','Karl Marx','Pierre Bourdieu','Erving Goffman','Edward Said'],q:[['How can institutions shape behaviour without coercion?','Use norms, roles, incentives, routines, classification, legitimacy and unequal resources.'],['What is cultural capital?','Explain valued knowledge, tastes and credentials and how they reproduce advantage without reducing everything to income.'],['What are the limits of cultural relativism?','Explain its value against ethnocentrism, then address harm, universal claims, internal dissent and power.']]},
+{id:'science',t:'Natural sciences',d:'Physical & living reality',s:'Gain a conceptually accurate scientific foundation without confusing broad literacy with expertise.',x:['Scientific explanation, models and evidence','Physics: motion, energy, gravity and thermodynamics','Relativity and spacetime','Quantum mechanics conceptually','Chemistry: atoms, molecules, elements and reactions','Biology: cells, inheritance and genetics','Evolution by natural selection','Astronomy: stars, galaxies and cosmic expansion','Geology: plate tectonics and geological time','Medicine: body systems and public health','Microbes, immunity, antibiotics and vaccines','Ecology, ecosystems and biodiversity','Climate systems and climate change','Uncertainty, peer review and scientific revision'],c:['Galileo','Newton','Darwin','Marie Curie','Einstein','Rosalind Franklin','Abdus Salam','Vera Rubin'],q:[['What did Einstein change about space and time?','Explain linked spacetime, relative measurements and gravity as curvature, while noting Newton remains an excellent ordinary approximation.'],['Why was natural selection revolutionary?','Explain variation, inheritance and differential reproductive success; evolution is not a ladder, plan or individual intention.'],['Why does antibiotic resistance evolve?','Connect variation, selection pressure, survival and reproduction; individuals do not become resistant because they try.']]},
+{id:'math',t:'Mathematics, statistics & logic',d:'Quantitative & valid reasoning',s:'Develop the numeracy needed to distinguish an impressive claim from a valid one.',x:['Proportions, rates and orders of magnitude','Functions and exponential growth','Probability and expected value','Conditional probability and Bayes’ theorem','Descriptive statistics and standard deviation','Sampling and sampling bias','Correlation versus causation','Regression conceptually','Statistical significance and uncertainty','Deductive and inductive reasoning','Necessary and sufficient conditions','Common logical fallacies','Falsifiability','Mathematical paradoxes','Reading charts, risk and numerical claims'],c:['Euclid','al-Khwarizmi','Bayes','Gauss','Florence Nightingale','Karl Popper','John Tukey'],q:[['Why does correlation not establish causation?','Explain reverse causation, confounding, coincidence, selection and measurement; say what stronger evidence would help.'],['How should Bayes change a medical-test interpretation?','Combine prior probability with sensitivity and specificity to explain false-positive probability.'],['Why is exponential growth hard to intuit?','Explain compounding and doubling time with an example, contrasted with linear change.']]},
+{id:'religion',t:'Religion & mythology',d:'Belief, tradition & sacred stories',s:'Study religion historically, philosophically, theologically and culturally, including internal diversity.',x:['Methods for studying religion','Islam: origins, texts, traditions and diversity','Christianity: origins, texts, traditions and diversity','Judaism: history, texts and traditions','Hindu traditions','Buddhist traditions','Sikhism','Taoism and Confucian traditions','Zoroastrianism','Ritual, law, ethics and community','Secularisation and modernity','Greek and Roman mythology','Norse and Egyptian mythology','Hindu mythology','Myth in literature, art, language and politics'],c:['The Qur’an','The Bible','The Torah','Bhagavad Gita','Buddhist sutras','Guru Granth Sahib','Epic of Gilgamesh'],q:[['How should religion be studied beyond belief?','Include ritual, community, law, institutions, material culture, experience, history and internal disagreement.'],['What is the difference between myth and falsehood?','Myth can be a meaningful narrative about origins, values or order rather than a modern empirical proposition.'],['Compare one theme across two traditions.','Represent each accurately, note internal diversity and avoid forcing equivalence.']]},
+{id:'art',t:'Art & aesthetics',d:'Seeing, interpretation & beauty',s:'Learn to look closely and understand art’s relationship to patronage, society, politics and beauty.',x:['Formal visual analysis','Composition, colour, line, texture and form','Symbolism and iconography','Patronage and institutions','Classical and religious art','Renaissance and Baroque','Romanticism and Realism','Impressionism','Modernism and abstraction','Cubism and Surrealism','Bengal modern art','Contemporary and conceptual art','Beauty and the sublime','Censorship and artistic freedom','Museums, markets and cultural power'],c:['Leonardo da Vinci','Caravaggio','Goya','Monet','Picasso','Frida Kahlo','Zainul Abedin','S. M. Sultan'],q:[['How do you support interpretation with visual evidence?','Move from observable composition, light, colour, gesture, scale and material to argued meaning; separate evidence from speculation.'],['Can art matter without being beautiful?','Compare pleasure with expression, concept, critique, ritual, skill or context; use an example.'],['How does patronage shape art?','Discuss who funds, commissions, displays and preserves work and how that affects subject, scale and access.']]},
+{id:'architecture',t:'Architecture',d:'Space, power & design',s:'Read buildings as expressions of technology, climate, religion, politics and everyday life.',x:['Reading plan, structure, material and space','Classical architecture','Gothic architecture','Islamic architecture','South Asian and Mughal architecture','Vernacular and climate-responsive traditions','Renaissance and Baroque architecture','Industrial materials and the modern city','Bauhaus and Modernism','Brutalism','Postmodern and contemporary architecture','Urban planning and public space','Housing, inequality and accessibility','Conservation and adaptive reuse','Bangladesh modernism and the National Parliament complex'],c:['Louis Kahn','Le Corbusier','Frank Lloyd Wright','Mies van der Rohe','Zaha Hadid','Muzharul Islam'],q:[['How can a building express political power?','Use scale, axial planning, visibility, access, monumentality, materials, symbolism and exclusion.'],['What did Modernism reject—and what problems did it create?','Explain functionalism, industrial materials and rejection of ornament, then context, standardisation and lived experience.'],['How should climate influence design?','Discuss orientation, shade, ventilation, thermal mass, rainfall, materials, water and local use.']]},
+{id:'technology',t:'Technology & computing',d:'Systems shaping the future',s:'Understand transformative technologies and their social, political and economic consequences.',x:['History of computing','Binary, hardware and software','Algorithms and computational thinking','Internet infrastructure and protocols','Data, databases and cloud systems','Artificial intelligence and machine learning','Generative AI, evaluation and limitations','Cryptography','Cybersecurity fundamentals','Semiconductors','Blockchain and distributed ledgers','Quantum computing conceptually','Biotechnology','Digital surveillance','Platform economics and network effects','Data privacy and governance','Technological determinism and social shaping'],c:['Ada Lovelace','Alan Turing','Claude Shannon','Grace Hopper','Tim Berners-Lee','Margaret Hamilton'],q:[['What is an algorithm—and why is it never just technical?','Define a procedure, then connect design choices, data, objectives, errors, institutions and unequal effects.'],['How does the internet differ from the web?','The internet is network infrastructure and protocols; the web is one service using URLs, HTTP and browsers.'],['Why can accurate AI still be harmful?','Discuss subgroup performance, false positives, stakes, feedback loops, data, context and accountability.']]},
+{id:'law',t:'Law & jurisprudence',d:'Rules, rights & justice',s:'Understand legal systems and the distinction between what is legal, moral and just.',x:['Constitutional law','Civil versus criminal law','Common-law and civil-law traditions','Courts, precedent and statutory interpretation','Due process','Burden and standards of proof','Rights and constitutional remedies','Human rights law','Administrative law and regulation','International law','Legal positivism','Natural-law theory','Jurisprudence and theories of justice','Landmark cases and legal reasoning','Access to justice and legal institutions'],c:['Hammurabi','A. V. Dicey','H. L. A. Hart','Lon Fuller','Ronald Dworkin','Ruth Bader Ginsburg'],q:[['What distinguishes legality, morality and justice?','Define each, show overlap or conflict and use a law or case without assuming the answer.'],['Why does the burden of proof matter?','Connect error costs, state power, presumption of innocence, fairness and differing civil and criminal standards.'],['What does rule of law require beyond laws?','Include publicity, consistency, independent adjudication, equality and constraints on arbitrary power.']]},
+{id:'business',t:'Business & finance',d:'Value, organisations & capital',s:'Understand how organisations create, finance, distribute and sometimes destroy value.',x:['Business models and value propositions','Revenue, costs and unit economics','Income statements','Balance sheets','Cash-flow statements','Debt and equity','Time value of money','Risk and return','Valuation fundamentals','Stocks and bonds','Venture capital and private equity','Competitive advantage','Economies of scale and network effects','Corporate governance','Market power and monopolies','Innovation, disruption and failure','Financial crises and systemic risk'],c:['Alfred Chandler','Peter Drucker','Warren Buffett','Michael Porter','Clayton Christensen','Elinor Ostrom'],q:[['Why can a profitable company run out of cash?','Distinguish accrual profit from cash flow; discuss receivables, inventory, debt, capital spending and timing.'],['What makes an advantage durable?','Consider switching costs, scale, networks, brand, intellectual property, capabilities and regulation.'],['How can corporate governance fail?','Discuss incentives, information asymmetry, boards, concentrated power, short-termism, auditing and accountability.']]},
+{id:'culture',t:'Cinema, music & popular culture',d:'Modern cultural literacy',s:'Understand audiovisual storytelling, musical traditions and how popular culture shapes society.',x:['Film language: shot, frame, movement and editing','Narrative, genre and visual storytelling','Montage and continuity editing','Documentary and ethics','World cinema movements','South Asian and Bengali cinema','Auteur theory and collaborative production','Rhythm, melody, harmony and timbre','Western classical traditions','South Asian classical and devotional traditions','Jazz','Folk and popular music','Recording technology and cultural industries','Celebrity, fandom and identity','Popular culture, ideology and social change'],c:['Satyajit Ray','Akira Kurosawa','Ingmar Bergman','Stanley Kubrick','Ritwik Ghatak','Tareque Masud','Bach','Beethoven','Miles Davis','Nusrat Fateh Ali Khan'],q:[['How does editing create meaning?','Explain selection, order, duration, juxtaposition, rhythm and point of view with evidence from a sequence.'],['How can popular culture reproduce or challenge power?','Discuss representation, ownership, genre, audiences, circulation and counterculture.'],['What should you hear in unfamiliar music?','Attend to rhythm, melody, harmony, timbre, texture, form, improvisation and cultural function.']]},
+{id:'rhetoric',t:'Rhetoric, language & communication',d:'Explanation, persuasion & dialogue',s:'Turn knowledge into clear explanation, fair argument, storytelling and intelligent conversation.',x:['Ethos, pathos and logos','Audience, purpose and register','Socratic questioning','Argument construction','Evidence and warrants','Analogies and metaphors','Steelmanning','Debate and rebuttal','Storytelling and narrative structure','Etymology and word choice','Public speaking','Voice, pacing and emphasis','Wit and humour without humiliation','Active listening and conversational pacing','Intellectual humility','Explaining one idea to different audiences'],c:['Aristotle','Cicero','Quintilian','Frederick Douglass','Martin Luther King Jr.','James Baldwin'],q:[['When is an analogy useful rather than misleading?','Map the relevant structure, identify where it breaks down and do not substitute resemblance for evidence.'],['How do you steelman an opposing argument?','State the strongest version its informed defender would accept, preserve its evidence and values, then respond.'],['Explain one idea to three audiences.','Adapt vocabulary, examples and assumed knowledge for a child, specialist and policymaker without changing the truth.']]},
+{id:'geography',t:'Geography & general knowledge',d:'The factual map of the world',s:'Build the geographical and factual repository that makes deeper connections and orientation possible.',x:['Countries, capitals, flags and currencies','Latitude, longitude and map projections','Continents, regions and boundaries','Rivers, mountains, seas and deserts','Climate zones and biomes','Population and urban geography','Resources, trade routes and chokepoints','International organisations','Major inventions and discoveries','Nobel laureates and intellectual figures','Chronology and historical figures','Scientific terminology','Cultural and architectural landmarks','Major sporting events and institutions','Bangladesh geography and administrative map','Fact verification and source quality','Spaced retrieval for durable recall'],c:['World atlas','Historical atlas','UN data','World Bank data','Encyclopaedias','National statistical sources'],q:[['Why do map projections matter?','A sphere cannot be flattened without distortion; projections alter area, shape, distance or direction.'],['How can facts support deeper reasoning?','Facts provide chronology, scale, comparison, examples and error detection, but require context.'],['How would you verify an unfamiliar claim?','Identify it, find primary or authoritative sources, check date and definitions, triangulate and record uncertainty.']]}
+];
+const M=[['First-principles thinking','Break a problem into fundamental claims and constraints.'],['Second-order thinking','Ask what follows after the immediate consequence.'],['Incentive structures','Examine what behaviour a system rewards or punishes.'],['Occam’s razor','Prefer adequate explanations with fewer unsupported assumptions.'],['Hanlon’s razor','Do not attribute to malice what error or incentives explain.'],['Bayesian thinking','Update confidence as new evidence arrives.'],['Pareto principle','Look for uneven distributions of causes and outcomes.'],['Systems thinking','Study interactions, delays, boundaries and emergence.'],['Feedback loops','Find processes that reinforce or counteract change.'],['Unintended consequences','Trace how interventions alter behaviour and incentives.'],['Prisoner’s dilemma','Analyse cooperation under conflicting incentives.'],['Tragedy of the commons','Understand depletion of shared rival resources.'],['Principal–agent problem','Examine conflicts between delegators and decision-makers.'],['Survivorship bias','Ask which failed or invisible cases are missing.'],['Path dependence','See how earlier choices constrain the present.'],['Falsifiability','Ask what evidence could show a claim is wrong.'],['Chesterton’s fence','Understand an institution before removing it.'],['Map–territory distinction','Remember that every model omits reality.'],['Epistemic humility','Calibrate confidence to evidence and expertise.'],['Dialectical thinking','Examine tensions without forcing false harmony.']];
+const Q=[
+['History','Which development enabled durable tax records in early states?',['Steam power','Writing systems','Universal suffrage','Pastoralism'],1,'Writing allowed laws, taxes and inventories to persist across time and distance.'],
+['Philosophy','Who is associated with the categorical imperative?',['Aristotle','Locke','Kant','Sartre'],2,'Kant used it to test universal maxims and treating persons as ends.'],
+['Economics','Opportunity cost is…',['Money already spent','The next-best alternative forgone','All possible costs','A market failure'],1,'It is the value of the best alternative given up.'],
+['Politics','Separation of powers primarily aims to…',['End elections','Concentrate sovereignty','Prevent unchecked authority','Replace constitutions'],2,'Checks among branches restrain arbitrary or concentrated power.'],
+['Geopolitics','Political realism emphasises…',['State power and security','The end of borders','Universal agreement','Domestic law only'],0,'Realism centres survival, power and security under international anarchy.'],
+['Bangladesh','The Language Movement is most associated with…',['1905','1947','1952','1971'],2,'Its defining events occurred in 1952, though the language question spans a longer history.'],
+['Literature','Magical realism presents extraordinary events as…',['Scientific mistakes','Ordinary lived reality','Stage directions','Documentary proof'],1,'It often narrates extraordinary events matter-of-factly within social reality.'],
+['Psychology','Cognitive dissonance is discomfort from…',['Perfect memory','Inconsistent beliefs or actions','Conditioning only','No emotion'],1,'Conflict among beliefs, attitudes or actions motivates reduction of inconsistency.'],
+['Sociology','Cultural capital is associated with…',['Bourdieu','Pavlov','Rawls','Shannon'],0,'Bourdieu used it for valued knowledge, tastes and credentials that reproduce advantage.'],
+['Science','Natural selection requires heritable variation and…',['Equal reproduction','Differential reproductive success','A goal','Intention'],1,'Heritable traits change in frequency through different reproductive outcomes.'],
+['Maths & logic','Correlation proves…',['Causation','Reverse causation','Association, not causation by itself','Experimental control'],2,'Causal inference must address confounding, selection and reverse causality.'],
+['Religion','Siddhartha Gautama is central to…',['Buddhism','Zoroastrianism','Sikhism','Taoism'],0,'He is the historical Buddha associated with Buddhism’s origins.'],
+['Art','Chiaroscuro means…',['Geometric abstraction','Strong light–dark contrast','Primary colours only','Found objects'],1,'It models form and drama through illumination and shadow.'],
+['Architecture','Bauhaus united art and design with…',['Industrial production and craft','Gothic revival','Imperial ritual','Mythology'],0,'It joined art, craft, architecture and industrial production.'],
+['Technology','Encryption makes data…',['Larger','Readable only to authorised parties','Impossible to copy','Always anonymous'],1,'Keys encode data against unauthorised reading; this does not guarantee anonymity.'],
+['Law','In criminal trials, proving guilt normally rests with…',['The accused','The prosecution','The jury','The press'],1,'The prosecution bears the burden under the presumption of innocence.'],
+['Business','A balance sheet reports…',['Revenue only','Assets, liabilities and equity at a point in time','Cash receipts only','Future prices'],1,'It is a dated snapshot of resources, obligations and residual equity.'],
+['Cinema & music','Film montage creates meaning through…',['Costume only','Shot juxtaposition and sequence','Ticket prices','Lens production'],1,'Editing uses order, duration and contrast to create ideas and rhythm.'],
+['Rhetoric','To steelman is to…',['Mock a weak version','State the strongest fair version','Avoid response','Use jargon'],1,'Represent the best defensible version before criticising it.'],
+['Geography','Latitude measures distance…',['East or west of Greenwich','North or south of the Equator','Above sea level','Between time zones'],1,'Latitude is angular distance north or south of the Equator.']
+];
+const KEY='polymath-public-progress-v2',blank=()=>({version:2,topics:{},mastery:{},tests:{},best:null});
+let P=(()=>{try{const x=JSON.parse(localStorage.getItem(KEY));return x&&x.version===2?{...blank(),...x}:blank()}catch{return blank()}})();
+const e=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+function render(){
+ document.getElementById('list').innerHTML=D.map((d,i)=>`<details class="discipline" data-id="${d.id}" data-search="${e([d.t,d.d,d.s,...d.x,...d.c].join(' ').toLowerCase())}"><summary class="dsummary"><span class="dnum">${String(i+1).padStart(2,'0')}</span><div><span class="domain">${e(d.d)}</span><h3>${e(d.t)}</h3><p>${e(d.s)}</p></div><div class="dstatus"><strong>0%</strong><div class="minitrack"><div class="minifill"></div></div><span class="hint"></span></div></summary><div class="dbody"><div class="plangrid"><div><h4 class="planhead">What to learn</h4><ul class="checklist">${d.x.map((x,j)=>{let k=`${d.id}:${j}`;return`<li><label><input type="checkbox" data-topic="${k}" ${P.topics[k]?'checked':''}><span>${e(x)}</span></label></li>`}).join('')}</ul></div><aside class="side"><div class="sidecard"><h4>Essential figures, works & sources</h4><ul class="canon">${d.c.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div><div class="sidecard"><h4>Your mastery level</h4><select class="mastery-select" data-mastery="${d.id}" aria-label="Mastery level for ${e(d.t)}"><option value="0">0 — Not assessed</option><option value="1">1 — Recognition</option><option value="2">2 — Recall</option><option value="3">3 — Understanding</option><option value="4">4 — Application</option><option value="5">5 — Synthesis</option></select><p>Use the self-tests before choosing Level 3 or above.</p></div></aside></div><div class="selftest"><h4 class="planhead">Closed-book self-test</h4><p class="testintro">Answer aloud or on paper before revealing guidance. Mark only when you can answer without help.</p><div class="prompts">${d.q.map((q,j)=>{let k=`${d.id}:${j}`;return`<details class="prompt"><summary>${e(q[0])}</summary><div class="answer"><p><strong>Strong-answer guidance:</strong> ${e(q[1])}</p><label><input type="checkbox" data-test="${k}" ${P.tests[k]?'checked':''}>I can answer this clearly without assistance</label></div></details>`}).join('')}</div></div></div></details>`).join('');
+ document.querySelectorAll('[data-mastery]').forEach(s=>s.value=String(P.mastery[s.dataset.mastery]||0));
+}
+function metrics(d){let td=d.x.filter((_,i)=>P.topics[`${d.id}:${i}`]).length,qd=d.q.filter((_,i)=>P.tests[`${d.id}:${i}`]).length,m=Number(P.mastery[d.id]||0),pct=Math.round((td+qd)/(d.x.length+d.q.length)*100),started=td+qd+m>0,complete=td===d.x.length&&qd===d.q.length&&m>=3;return{td,qd,m,pct,started,complete}}
+function save(){localStorage.setItem(KEY,JSON.stringify(P));update()}
+function update(){let total=D.reduce((n,d)=>n+d.x.length,0),done=D.reduce((n,d)=>n+metrics(d).td,0),pct=Math.round(done/total*100),complete=D.filter(d=>metrics(d).complete).length,ms=D.map(d=>Number(P.mastery[d.id]||0)).filter(Boolean),avg=ms.length?(ms.reduce((a,b)=>a+b,0)/ms.length).toFixed(1):'0.0';
+ document.getElementById('overall').textContent=pct+'%';document.getElementById('ring').style.setProperty('--p',pct);document.getElementById('navpct').textContent=pct+'%';document.getElementById('navfill').style.width=pct+'%';document.getElementById('topicstat').textContent=`${done} / ${total}`;document.getElementById('discstat').textContent=`${complete} / ${D.length}`;document.getElementById('masterystat').textContent=`${avg} / 5`;document.getElementById('best').textContent=P.best==null?'—':`${P.best} / ${Q.length}`;
+ D.forEach(d=>{let c=document.querySelector(`[data-id="${d.id}"]`),m=metrics(d);if(!c)return;c.querySelector('.dstatus strong').textContent=m.pct+'%';c.querySelector('.minifill').style.width=m.pct+'%';c.classList.toggle('complete',m.complete);c.dataset.status=m.complete?'complete':m.started?'in-progress':'not-started'});filter()}
+function filter(){let s=document.getElementById('search').value.toLowerCase().trim(),f=document.getElementById('filter').value,n=0;document.querySelectorAll('.discipline').forEach(c=>{let show=(!s||c.dataset.search.includes(s))&&(f==='all'||c.dataset.status===f);c.hidden=!show;if(show)n++});document.getElementById('empty').hidden=!!n}
+document.getElementById('list').addEventListener('change',ev=>{let t=ev.target;if(t.dataset.topic!==undefined){P.topics[t.dataset.topic]=t.checked;save()}if(t.dataset.test!==undefined){P.tests[t.dataset.test]=t.checked;save()}if(t.dataset.mastery!==undefined){P.mastery[t.dataset.mastery]=Number(t.value);save()}});
+document.getElementById('search').addEventListener('input',filter);document.getElementById('filter').addEventListener('change',filter);
+document.getElementById('expand').addEventListener('click',ev=>{let v=[...document.querySelectorAll('.discipline:not([hidden])')],open=v.some(x=>!x.open);v.forEach(x=>x.open=open);ev.target.textContent=open?'Collapse all':'Expand all'});
+document.getElementById('models').innerHTML=M.map(x=>`<article class="model"><h3>${e(x[0])}</h3><p>${e(x[1])}</p></article>`).join('');
+document.getElementById('quizlist').innerHTML=Q.map((q,i)=>`<fieldset class="question" data-q="${i}"><legend>${i+1}. <span style="font-family:var(--mono)">${e(q[0])}</span> — ${e(q[1])}</legend><div class="options">${q[2].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"><span>${e(o)}</span></label>`).join('')}</div><p class="explain"><strong>Answer:</strong> ${e(q[2][q[3]])}. ${e(q[4])}</p></fieldset>`).join('');
+document.getElementById('quiz').addEventListener('submit',ev=>{ev.preventDefault();let score=0,missing=0;Q.forEach((q,i)=>{let box=document.querySelector(`[data-q="${i}"]`),a=document.querySelector(`input[name="q${i}"]:checked`);box.classList.remove('correct','incorrect');box.classList.add('graded');if(!a){missing++;box.classList.add('incorrect')}else if(Number(a.value)===q[3]){score++;box.classList.add('correct')}else box.classList.add('incorrect')});P.best=Math.max(P.best||0,score);save();document.getElementById('result').textContent=`${score} / ${Q.length}${missing?` · ${missing} unanswered`:''}`});
+document.getElementById('clear').addEventListener('click',()=>{document.getElementById('quiz').reset();document.querySelectorAll('.question').forEach(x=>x.classList.remove('graded','correct','incorrect'));document.getElementById('result').textContent=''});
+document.getElementById('export').addEventListener('click',()=>{let blob=new Blob([JSON.stringify({...P,exportedAt:new Date().toISOString(),project:'The Polymath Project'},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`polymath-progress-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url)});
+document.getElementById('import').addEventListener('click',()=>document.getElementById('file').click());document.getElementById('file').addEventListener('change',async ev=>{let file=ev.target.files[0];if(!file)return;try{let x=JSON.parse(await file.text());if(x.version!==2||typeof x.topics!=='object'||typeof x.mastery!=='object'||typeof x.tests!=='object')throw Error();P={...blank(),...x};localStorage.setItem(KEY,JSON.stringify(P));render();update();alert('Progress imported successfully.')}catch{alert('This is not a valid Polymath Project progress file.')}ev.target.value=''});
+document.getElementById('reset').addEventListener('click',()=>{if(!confirm('Reset all topic checks, self-tests, mastery levels and diagnostic history on this device?'))return;P=blank();localStorage.removeItem(KEY);render();document.getElementById('quiz').reset();document.getElementById('result').textContent='';update()});
+document.getElementById('theme').addEventListener('click',()=>{let x=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=x;localStorage.setItem('miraz-theme',x)});
+render();update();
+</script>
+</body></html>
