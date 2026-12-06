@@ -1,0 +1,39 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" fill="#080D14"/>
+  <rect x="52" y="52" width="1496" height="796" rx="30" fill="url(#bg)" stroke="#3B342B"/>
+  <circle cx="168" cy="160" r="42" stroke="#D6A34B" stroke-width="2"/>
+  <text x="168" y="176" text-anchor="middle" fill="#D6A34B" font-family="Georgia, serif" font-size="48">D</text>
+  <text x="238" y="172" fill="#EAF0F7" font-family="monospace" font-size="22" font-weight="600" letter-spacing="7">DESIGN YOUR OWN DEGREE</text>
+  <text x="112" y="350" fill="#EAF0F7" font-family="Georgia, serif" font-size="108" font-weight="600">Design your</text>
+  <text x="112" y="458" fill="#D6A34B" font-family="Georgia, serif" font-size="108" font-style="italic">own degree.</text>
+  <text x="116" y="548" fill="#A9A397" font-family="monospace" font-size="22" letter-spacing="3">DIRECTION  ·  CURRICULUM  ·  EVIDENCE  ·  CAPSTONE</text>
+  <g transform="translate(116 670)">
+    <circle cx="0" cy="0" r="11" fill="#D6A34B"/>
+    <path d="M18 0H190" stroke="#5A5144" stroke-width="3"/>
+    <circle cx="208" cy="0" r="11" fill="#D6A34B"/>
+    <path d="M226 0H398" stroke="#5A5144" stroke-width="3"/>
+    <circle cx="416" cy="0" r="11" fill="#D6A34B"/>
+    <path d="M434 0H606" stroke="#5A5144" stroke-width="3"/>
+    <circle cx="624" cy="0" r="11" fill="#D6A34B"/>
+    <text x="0" y="48" fill="#8E98A5" font-family="monospace" font-size="16" letter-spacing="2">FOUNDATION</text>
+    <text x="208" y="48" fill="#8E98A5" font-family="monospace" font-size="16" letter-spacing="2">CORE</text>
+    <text x="416" y="48" fill="#8E98A5" font-family="monospace" font-size="16" letter-spacing="2">INTEGRATE</text>
+    <text x="624" y="48" fill="#8E98A5" font-family="monospace" font-size="16" letter-spacing="2">PROVE</text>
+  </g>
+  <g transform="translate(1110 448)">
+    <circle r="246" stroke="#D6A34B" stroke-opacity="0.13" stroke-width="86"/>
+    <circle r="154" stroke="#7EA9FF" stroke-opacity="0.16" stroke-width="42"/>
+    <path d="M-156 0H156" stroke="#D6A34B" stroke-opacity="0.72" stroke-width="3"/>
+    <circle cx="-156" r="16" fill="#D6A34B"/>
+    <circle cx="-52" r="16" fill="#D6A34B"/>
+    <circle cx="52" r="16" fill="#D6A34B"/>
+    <circle cx="156" r="22" fill="#7EA9FF"/>
+    <path d="M156 -34L188 0L156 34" stroke="#7EA9FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <defs>
+    <linearGradient id="bg" x1="70" y1="58" x2="1490" y2="846" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#171713"/>
+      <stop offset="1" stop-color="#080B10"/>
+    </linearGradient>
+  </defs>
+</svg>

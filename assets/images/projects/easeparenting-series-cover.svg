@@ -1,0 +1,32 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" fill="#080D14"/>
+  <rect x="52" y="52" width="1496" height="796" rx="30" fill="url(#bg)" stroke="#3B3132"/>
+  <circle cx="168" cy="160" r="42" stroke="#D4775E" stroke-width="2"/>
+  <text x="168" y="176" text-anchor="middle" fill="#D4775E" font-family="Georgia, serif" font-size="48">E</text>
+  <text x="238" y="172" fill="#EAF0F7" font-family="monospace" font-size="22" font-weight="600" letter-spacing="7">EASEPARENTING</text>
+  <text x="112" y="338" fill="#EAF0F7" font-family="Georgia, serif" font-size="70" font-weight="600">When screens become</text>
+  <text x="112" y="426" fill="#D4775E" font-family="Georgia, serif" font-size="70" font-style="italic">the easiest form of care.</text>
+  <text x="116" y="540" fill="#A9A0A3" font-family="monospace" font-size="22" letter-spacing="3">CARE  ·  SCREENS  ·  FATIGUE  ·  MODERN CHILDHOOD</text>
+  <g transform="translate(118 660)">
+    <circle cx="0" cy="0" r="11" fill="#D4775E"/><circle cx="42" cy="0" r="11" fill="#7FB6A0"/><circle cx="84" cy="0" r="11" fill="#D0A64E"/><circle cx="126" cy="0" r="11" fill="#7EA9FF"/>
+    <circle cx="0" cy="48" r="10" stroke="#4B5663" stroke-width="2"/><circle cx="42" cy="48" r="10" stroke="#4B5663" stroke-width="2"/><circle cx="84" cy="48" r="10" stroke="#4B5663" stroke-width="2"/><circle cx="126" cy="48" r="10" stroke="#4B5663" stroke-width="2"/>
+    <path d="M172 0H648" stroke="#3B4652" stroke-width="2" stroke-dasharray="5 10"/>
+  </g>
+  <g transform="translate(1110 448)">
+    <rect x="-146" y="-248" width="292" height="496" rx="54" fill="#111A24" stroke="#D4775E" stroke-opacity="0.62" stroke-width="3"/>
+    <rect x="-116" y="-192" width="232" height="318" rx="24" fill="#D4775E" fill-opacity="0.09" stroke="#394755" stroke-width="2"/>
+    <circle cy="184" r="20" fill="#D4775E" fill-opacity="0.85"/>
+    <circle cx="-52" cy="-30" r="46" fill="#7FB6A0" fill-opacity="0.2" stroke="#7FB6A0" stroke-width="2"/>
+    <circle cx="52" cy="-30" r="46" fill="#D4775E" fill-opacity="0.2" stroke="#D4775E" stroke-width="2"/>
+    <path d="M-21 -30H21" stroke="#EAF0F7" stroke-opacity="0.68" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-68 54C-34 28 34 28 68 54" stroke="#D0A64E" stroke-opacity="0.72" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-228 -124C-290 -62 -290 62 -228 124" stroke="#7FB6A0" stroke-opacity="0.28" stroke-width="50" stroke-linecap="round"/>
+    <path d="M228 -124C290 -62 290 62 228 124" stroke="#D4775E" stroke-opacity="0.24" stroke-width="50" stroke-linecap="round"/>
+  </g>
+  <defs>
+    <linearGradient id="bg" x1="70" y1="58" x2="1490" y2="846" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18161A"/>
+      <stop offset="1" stop-color="#080B10"/>
+    </linearGradient>
+  </defs>
+</svg>
