@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    document.documentElement.setAttribute('data-theme', localStorage.getItem('miraz-theme') || 'dark');
+  </script>
+  <title>The Polymath Project — Twenty disciplines for a broad education</title>
+  <meta name="description" content="A free, public map of twenty disciplines for building broad knowledge, sound reasoning, cultural literacy, and interdisciplinary understanding.">
+  <link rel="canonical" href="https://mirazhossain.com/projects/polymath/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Miraz Hossain">
+  <meta property="og:title" content="The Polymath Project">
+  <meta property="og:description" content="Twenty disciplines for a broad, connected education — open to every curious learner.">
+  <meta property="og:url" content="https://mirazhossain.com/projects/polymath/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Polymath Project">
+  <meta name="twitter:description" content="Twenty disciplines for a broad, connected education — open to every curious learner.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,500;1,7..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+
+    :root {
+      --paper: #f4f1ea;
+      --paper-raised: #fbf9f4;
+      --ink: #17191d;
+      --ink-soft: #50555e;
+      --line: #d8d2c6;
+      --navy: #1e3a5f;
+      --navy-deep: #13263f;
+      --blue-soft: #dfe8f2;
+      --gold: #b38332;
+      --gold-soft: #efe2c6;
+      --serif: 'Literata', Georgia, serif;
+      --sans: 'Public Sans', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --shadow: 0 24px 80px rgba(28, 35, 45, .09);
+    }
+
+    :root[data-theme="dark"] {
+      --paper: #0b0f14;
+      --paper-raised: #111720;
+      --ink: #e8edf2;
+      --ink-soft: #9ca8b8;
+      --line: rgba(154, 178, 207, .16);
+      --navy: #8ab4f8;
+      --navy-deep: #d7e7ff;
+      --blue-soft: rgba(94, 145, 207, .13);
+      --gold: #d7ad67;
+      --gold-soft: rgba(215, 173, 103, .13);
+      --shadow: 0 24px 80px rgba(0, 0, 0, .25);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 10% 0%, var(--blue-soft), transparent 32rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button { font: inherit; }
+    .shell { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .reading { width: min(760px, 100%); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-inner {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--navy);
+      font-family: var(--serif);
+      font-size: 1.05rem;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: .45rem; }
+    .back-link, .theme-toggle {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper-raised);
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: .78rem;
+      font-weight: 600;
+      transition: border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+    .back-link { display: inline-flex; align-items: center; padding: .45rem .8rem; }
+    .theme-toggle { width: 38px; cursor: pointer; }
+    .back-link:hover, .theme-toggle:hover { color: var(--navy); border-color: var(--navy); transform: translateY(-1px); }
+
+    .hero { padding: clamp(4.5rem, 10vw, 8.5rem) 0 clamp(3.5rem, 7vw, 6.5rem); }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      color: var(--navy);
+      font-family: var(--mono);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .eyebrow::before { content: ''; width: 34px; height: 1px; background: var(--gold); }
+
+    h1 {
+      max-width: 920px;
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 9vw, 7.25rem);
+      font-weight: 600;
+      letter-spacing: -.055em;
+      line-height: .96;
+    }
+    h1 em { color: var(--navy); font-weight: 500; }
+
+    .hero-lead {
+      max-width: 760px;
+      margin-top: 2rem;
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      line-height: 1.5;
+    }
+
+    .hero-note {
+      max-width: 690px;
+      margin-top: 1.4rem;
+      color: var(--ink-soft);
+      font-size: .95rem;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: .65rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 700;
+    }
+    .button.primary { background: var(--navy-deep); border-color: var(--navy-deep); color: var(--paper); }
+    :root[data-theme="dark"] .button.primary { background: var(--navy); border-color: var(--navy); color: #07111f; }
+    .button.secondary { background: var(--paper-raised); color: var(--ink); }
+
+    .index-strip { border-block: 1px solid var(--line); }
+    .index-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .index-stat { padding: 1.25rem 0; }
+    .index-stat + .index-stat { border-left: 1px solid var(--line); padding-left: 2rem; }
+    .index-stat strong { display: block; color: var(--navy); font-family: var(--serif); font-size: 1.7rem; line-height: 1.1; }
+    .index-stat span { display: block; margin-top: .25rem; color: var(--ink-soft); font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; }
+
+    .intro { padding: clamp(4rem, 8vw, 7rem) 0; }
+    .section-label { color: var(--gold); font-family: var(--mono); font-size: .7rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+    .intro h2, .domain-head h2 {
+      margin-top: .6rem;
+      font-family: var(--serif);
+      font-weight: 600;
+      letter-spacing: -.035em;
+      line-height: 1.08;
+    }
+    .intro h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+    .intro p { margin-top: 1.25rem; color: var(--ink-soft); font-size: 1.04rem; }
+    .intro strong { color: var(--ink); }
+
+    .route {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 2.25rem;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--paper-raised);
+      box-shadow: var(--shadow);
+    }
+    .route a { padding: 1rem; text-decoration: none; }
+    .route a + a { border-left: 1px solid var(--line); }
+    .route b { display: block; color: var(--navy); font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; }
+    .route span { display: block; margin-top: .3rem; font-family: var(--serif); font-size: 1rem; font-weight: 600; }
+
+    .domain { padding: clamp(4rem, 8vw, 7rem) 0; border-top: 1px solid var(--line); scroll-margin-top: 66px; }
+    .domain-head {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin-bottom: 2.5rem;
+    }
+    .domain-number { color: var(--gold); font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+    .domain-head h2 { font-size: clamp(2.1rem, 5vw, 4rem); }
+    .domain-head p { max-width: 680px; margin-top: .85rem; color: var(--ink-soft); }
+
+    .discipline-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .discipline {
+      position: relative;
+      min-height: 315px;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(1.4rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper-raised);
+      overflow: hidden;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .discipline:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--navy) 48%, var(--line)); box-shadow: var(--shadow); }
+    .discipline::after {
+      content: attr(data-number);
+      position: absolute;
+      right: -5px;
+      bottom: -30px;
+      color: var(--blue-soft);
+      font-family: var(--serif);
+      font-size: 9rem;
+      font-weight: 600;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .discipline-meta { position: relative; z-index: 1; color: var(--gold); font-family: var(--mono); font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; }
+    .discipline h3 { position: relative; z-index: 1; margin-top: .65rem; font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.15; letter-spacing: -.025em; }
+    .discipline p { position: relative; z-index: 1; margin-top: .75rem; color: var(--ink-soft); font-size: .93rem; }
+    .topics { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .45rem; margin-top: auto; padding-top: 1.4rem; list-style: none; }
+    .topics li { padding: .32rem .55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); font-family: var(--mono); font-size: .61rem; }
+
+    .method { padding: clamp(4rem, 8vw, 7rem) 0; border-top: 1px solid var(--line); }
+    .method-panel {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: clamp(2rem, 6vw, 5rem);
+      padding: clamp(2rem, 5vw, 4.5rem);
+      border-radius: 22px;
+      background: var(--navy-deep);
+      color: #f4f7fb;
+      box-shadow: var(--shadow);
+    }
+    :root[data-theme="dark"] .method-panel { background: #101f32; }
+    .method-panel h2 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.7rem); line-height: 1.05; letter-spacing: -.04em; }
+    .method-panel > div > p { margin-top: 1rem; color: rgba(244, 247, 251, .7); }
+    .method-list { display: grid; gap: .75rem; list-style: none; counter-reset: method; }
+    .method-list li { counter-increment: method; display: grid; grid-template-columns: 34px 1fr; gap: .75rem; align-items: start; color: rgba(244, 247, 251, .82); }
+    .method-list li::before { content: counter(method, decimal-leading-zero); color: #e0b972; font-family: var(--mono); font-size: .7rem; padding-top: .12rem; }
+    .method-list strong { color: #fff; }
+
+    footer { padding: 3rem 0; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 2rem; align-items: flex-end; }
+    footer p { max-width: 610px; color: var(--ink-soft); font-size: .82rem; }
+    footer a { color: var(--navy); text-underline-offset: 3px; }
+
+    @media (max-width: 780px) {
+      .discipline-grid, .method-panel { grid-template-columns: 1fr; }
+      .route { grid-template-columns: repeat(2, 1fr); }
+      .route a:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+      .route a:nth-child(4) { border-top: 1px solid var(--line); }
+      .domain-head { grid-template-columns: 1fr; gap: .5rem; }
+      .index-stat + .index-stat { padding-left: 1rem; }
+    }
+
+    @media (max-width: 540px) {
+      .shell { width: min(100% - 24px, 1160px); }
+      .brand span:last-child { display: none; }
+      .back-link { font-size: 0; width: 38px; padding: 0; justify-content: center; }
+      .back-link::after { content: '←'; font-size: 1rem; }
+      .index-inner { grid-template-columns: 1fr; }
+      .index-stat + .index-stat { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+      .route { grid-template-columns: 1fr; }
+      .route a + a, .route a:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+      .discipline { min-height: 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Project navigation">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>The Polymath Project</span>
+      </a>
+      <div class="top-actions">
+        <a class="back-link" href="/interventions/#projects">All projects</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero shell">
+    <p class="eyebrow">An open map of human knowledge</p>
+    <h1>Learn widely.<br><em>Think in connections.</em></h1>
+    <p class="hero-lead">Twenty disciplines for building broad knowledge, sound judgment, cultural literacy, and the ability to see one problem through many intellectual lenses.</p>
+    <p class="hero-note">This is not a promise of mastery, a substitute for specialist education, or a checklist for appearing intelligent. It is a starting map for serious, lifelong learning.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="#disciplines">Explore the 20 disciplines ↓</a>
+      <a class="button secondary" href="#method">How to use the map</a>
+    </div>
+  </header>
+
+  <div class="index-strip">
+    <div class="shell index-inner">
+      <div class="index-stat"><strong>20</strong><span>disciplines</span></div>
+      <div class="index-stat"><strong>4</strong><span>knowledge domains</span></div>
+      <div class="index-stat"><strong>Free</strong><span>open public overview</span></div>
+    </div>
+  </div>
+
+  <main id="disciplines">
+    <section class="intro shell">
+      <div class="reading">
+        <p class="section-label">The premise</p>
+        <h2>A polymath is not someone who has memorised everything.</h2>
+        <p>A serious generalist understands the <strong>foundations, methods, major questions, and limits</strong> of several fields. More importantly, they can connect them: history with economics, biology with ethics, technology with power, and art with the society that produced it.</p>
+        <p>The map below distils a broader interdisciplinary curriculum into twenty public entry points. Each card names the essential territory to learn first. The subjects overlap by design; knowledge becomes useful when the borders between fields become permeable.</p>
+      </div>
+
+      <nav class="route" aria-label="Knowledge domains">
+        <a href="#foundations"><b>Domain I</b><span>History &amp; thought</span></a>
+        <a href="#society"><b>Domain II</b><span>Society &amp; power</span></a>
+        <a href="#science"><b>Domain III</b><span>Science &amp; reality</span></a>
+        <a href="#culture"><b>Domain IV</b><span>Culture &amp; synthesis</span></a>
+      </nav>
+    </section>
+
+    <section class="domain" id="foundations">
+      <div class="shell">
+        <header class="domain-head">
+          <p class="domain-number">Domain I · 01–04</p>
+          <div>
+            <h2>History &amp; ways of thinking</h2>
+            <p>Begin with how human societies formed and how people decide what is true, good, reasonable, and worth doing.</p>
+          </div>
+        </header>
+
+        <div class="discipline-grid">
+          <article class="discipline" data-number="01">
+            <p class="discipline-meta">Discipline 01</p>
+            <h3>World history &amp; civilisation</h3>
+            <p>Trace humanity from evolution and agriculture to cities, empires, religions, industrialisation, colonialism, world wars, decolonisation, and the modern international order.</p>
+            <ul class="topics"><li>Human origins</li><li>Ancient worlds</li><li>Empire</li><li>Modernity</li></ul>
+          </article>
+
+          <article class="discipline" data-number="02">
+            <p class="discipline-meta">Discipline 02</p>
+            <h3>Philosophy &amp; epistemology</h3>
+            <p>Study the enduring questions of reality, knowledge, mind, freedom, and meaning through classical, modern, and non-Western philosophical traditions.</p>
+            <ul class="topics"><li>Knowledge</li><li>Reality</li><li>Mind</li><li>Free will</li></ul>
+          </article>
+
+          <article class="discipline" data-number="03">
+            <p class="discipline-meta">Discipline 03</p>
+            <h3>Logic &amp; decision-making</h3>
+            <p>Learn how arguments work, how evidence changes belief, and how probability, cognitive bias, incentives, feedback, and uncertainty shape decisions.</p>
+            <ul class="topics"><li>Deduction</li><li>Induction</li><li>Fallacies</li><li>Mental models</li></ul>
+          </article>
+
+          <article class="discipline" data-number="04">
+            <p class="discipline-meta">Discipline 04</p>
+            <h3>Ethics &amp; moral philosophy</h3>
+            <p>Compare virtue, duty, consequences, justice, care, and moral pluralism, then apply them to difficult choices in public and private life.</p>
+            <ul class="topics"><li>Virtue</li><li>Duty</li><li>Consequences</li><li>Justice</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="domain" id="society">
+      <div class="shell">
+        <header class="domain-head">
+          <p class="domain-number">Domain II · 05–10</p>
+          <div>
+            <h2>Society, power &amp; human behaviour</h2>
+            <p>Understand how markets, institutions, law, states, groups, identities, and individual minds shape collective life.</p>
+          </div>
+        </header>
+
+        <div class="discipline-grid">
+          <article class="discipline" data-number="05">
+            <p class="discipline-meta">Discipline 05</p>
+            <h3>Economics &amp; political economy</h3>
+            <p>Build from scarcity and incentives to markets, growth, inflation, money, banking, inequality, development, trade, and rival economic traditions.</p>
+            <ul class="topics"><li>Markets</li><li>Money</li><li>Growth</li><li>Inequality</li></ul>
+          </article>
+
+          <article class="discipline" data-number="06">
+            <p class="discipline-meta">Discipline 06</p>
+            <h3>Politics &amp; government</h3>
+            <p>Examine legitimacy, authority, ideology, democracy, authoritarianism, elections, constitutions, public administration, and political accountability.</p>
+            <ul class="topics"><li>The state</li><li>Ideology</li><li>Democracy</li><li>Institutions</li></ul>
+          </article>
+
+          <article class="discipline" data-number="07">
+            <p class="discipline-meta">Discipline 07</p>
+            <h3>Law &amp; civic institutions</h3>
+            <p>Learn how rights, courts, legal traditions, procedure, evidence, regulation, and the rule of law organise conflict and constrain power.</p>
+            <ul class="topics"><li>Rights</li><li>Courts</li><li>Procedure</li><li>Rule of law</li></ul>
+          </article>
+
+          <article class="discipline" data-number="08">
+            <p class="discipline-meta">Discipline 08</p>
+            <h3>International relations &amp; geopolitics</h3>
+            <p>Study sovereignty, diplomacy, war and peace, alliances, international law, global institutions, trade, energy, geography, and competing theories of world order.</p>
+            <ul class="topics"><li>Diplomacy</li><li>Security</li><li>Global order</li><li>Geography</li></ul>
+          </article>
+
+          <article class="discipline" data-number="09">
+            <p class="discipline-meta">Discipline 09</p>
+            <h3>Psychology</h3>
+            <p>Understand learning, memory, perception, emotion, motivation, personality, development, relationships, social influence, and the limits of psychological evidence.</p>
+            <ul class="topics"><li>Cognition</li><li>Emotion</li><li>Personality</li><li>Social influence</li></ul>
+          </article>
+
+          <article class="discipline" data-number="10">
+            <p class="discipline-meta">Discipline 10</p>
+            <h3>Sociology &amp; anthropology</h3>
+            <p>Explore class, status, identity, institutions, kinship, culture, exchange, social change, ethnography, and the ethical comparison of human societies.</p>
+            <ul class="topics"><li>Class</li><li>Culture</li><li>Institutions</li><li>Ethnography</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="domain" id="science">
+      <div class="shell">
+        <header class="domain-head">
+          <p class="domain-number">Domain III · 11–15</p>
+          <div>
+            <h2>Science &amp; physical reality</h2>
+            <p>Learn the quantitative language, experimental habits, and core explanatory ideas used to understand nature and evaluate scientific claims.</p>
+          </div>
+        </header>
+
+        <div class="discipline-grid">
+          <article class="discipline" data-number="11">
+            <p class="discipline-meta">Discipline 11</p>
+            <h3>Mathematics, statistics &amp; research</h3>
+            <p>Develop numerical reasoning through functions, probability, descriptive and inferential statistics, measurement, sampling, causal inference, and research design.</p>
+            <ul class="topics"><li>Probability</li><li>Statistics</li><li>Causality</li><li>Research design</li></ul>
+          </article>
+
+          <article class="discipline" data-number="12">
+            <p class="discipline-meta">Discipline 12</p>
+            <h3>Physics &amp; astronomy</h3>
+            <p>Move from motion, force, energy, heat, electricity, and waves to relativity, quantum theory, stars, galaxies, cosmic expansion, and the evidence behind modern cosmology.</p>
+            <ul class="topics"><li>Energy</li><li>Relativity</li><li>Quantum theory</li><li>Cosmos</li></ul>
+          </article>
+
+          <article class="discipline" data-number="13">
+            <p class="discipline-meta">Discipline 13</p>
+            <h3>Chemistry &amp; materials</h3>
+            <p>Understand atoms, the periodic table, bonding, reactions, acids and bases, organic chemistry, materials, energy, medicines, and everyday chemical change.</p>
+            <ul class="topics"><li>Atoms</li><li>Bonding</li><li>Reactions</li><li>Materials</li></ul>
+          </article>
+
+          <article class="discipline" data-number="14">
+            <p class="discipline-meta">Discipline 14</p>
+            <h3>Biology, medicine &amp; neuroscience</h3>
+            <p>Study cells, genetics, evolution, ecosystems, microbes, immunity, body systems, disease, public health, brain function, biotechnology, and medical evidence.</p>
+            <ul class="topics"><li>Evolution</li><li>Genetics</li><li>Health</li><li>Brain</li></ul>
+          </article>
+
+          <article class="discipline" data-number="15">
+            <p class="discipline-meta">Discipline 15</p>
+            <h3>Earth, climate &amp; ecology</h3>
+            <p>Learn geological time, plate tectonics, climate systems, biodiversity, ecological change, human environmental impact, mitigation, adaptation, and environmental justice.</p>
+            <ul class="topics"><li>Geology</li><li>Climate</li><li>Ecology</li><li>Adaptation</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="domain" id="culture">
+      <div class="shell">
+        <header class="domain-head">
+          <p class="domain-number">Domain IV · 16–20</p>
+          <div>
+            <h2>Culture, technology &amp; synthesis</h2>
+            <p>Encounter humanity's stories and forms, understand the systems shaping the future, and learn to communicate ideas with clarity and force.</p>
+          </div>
+        </header>
+
+        <div class="discipline-grid">
+          <article class="discipline" data-number="16">
+            <p class="discipline-meta">Discipline 16</p>
+            <h3>Literature &amp; mythology</h3>
+            <p>Read epic, drama, poetry, fiction, and criticism across classical, European, American, Asian, African, Latin American, Bengali, and other traditions.</p>
+            <ul class="topics"><li>Epic</li><li>Poetry</li><li>Fiction</li><li>World traditions</li></ul>
+          </article>
+
+          <article class="discipline" data-number="17">
+            <p class="discipline-meta">Discipline 17</p>
+            <h3>Art, architecture &amp; aesthetics</h3>
+            <p>Learn to analyse images and buildings through composition, form, material, symbolism, style, patronage, urban context, artistic movements, and theories of beauty.</p>
+            <ul class="topics"><li>Visual analysis</li><li>Design</li><li>Movements</li><li>Aesthetics</li></ul>
+          </article>
+
+          <article class="discipline" data-number="18">
+            <p class="discipline-meta">Discipline 18</p>
+            <h3>Music, cinema &amp; visual culture</h3>
+            <p>Explore musical foundations, classical and popular traditions, film language, global cinema, visual storytelling, criticism, and the cultural industries behind them.</p>
+            <ul class="topics"><li>Music</li><li>Film language</li><li>World cinema</li><li>Criticism</li></ul>
+          </article>
+
+          <article class="discipline" data-number="19">
+            <p class="discipline-meta">Discipline 19</p>
+            <h3>Computing, AI &amp; information power</h3>
+            <p>Understand algorithms, hardware, networks, the web, artificial intelligence, digital security, platforms, propaganda, surveillance, media systems, and technology governance.</p>
+            <ul class="topics"><li>Computing</li><li>AI</li><li>Platforms</li><li>Media power</li></ul>
+          </article>
+
+          <article class="discipline" data-number="20">
+            <p class="discipline-meta">Discipline 20</p>
+            <h3>Rhetoric, writing &amp; synthesis</h3>
+            <p>Practise clear explanation, argument, evidence, analogy, narrative, persuasion, debate, negotiation, public speaking, intellectual humility, and original interdisciplinary work.</p>
+            <ul class="topics"><li>Writing</li><li>Rhetoric</li><li>Debate</li><li>Synthesis</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="method" id="method">
+      <div class="shell method-panel">
+        <div>
+          <p class="section-label">How to use this map</p>
+          <h2>Breadth needs method.</h2>
+          <p>Do not try to “finish” human knowledge. Build foundations, test understanding, and keep returning to connections between fields.</p>
+        </div>
+        <ol class="method-list">
+          <li><span><strong>Start with a map.</strong> Learn the major questions, vocabulary, chronology, and methods of one discipline before chasing advanced detail.</span></li>
+          <li><span><strong>Retrieve, do not only reread.</strong> Explain ideas from memory, answer questions, and apply concepts to unfamiliar examples.</span></li>
+          <li><span><strong>Read beyond summaries.</strong> Use reliable introductory texts, then encounter primary works, data, experiments, and serious disagreement.</span></li>
+          <li><span><strong>Make connections explicit.</strong> Ask how each subject changes your understanding of another: what economics adds to history, or ethics to technology.</span></li>
+          <li><span><strong>Produce something.</strong> Write an argument, teach a concept, analyse a case, build a project, or revise a belief in public.</span></li>
+          <li><span><strong>Stay intellectually humble.</strong> Breadth is not expertise. Know when a question requires a specialist and when the evidence remains uncertain.</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <p><strong>The Polymath Project</strong> is a public curriculum overview by Miraz Hossain. It contains no personal learner records, assessment history, or private progress data.</p>
+      <a href="#disciplines">Back to the disciplines ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = nextTheme;
+      localStorage.setItem('miraz-theme', nextTheme);
+    });
+  </script>
+</body>
+</html>
