@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>document.documentElement.dataset.theme=localStorage.getItem('miraz-theme')||'dark'</script>
-<title>The Polymath Project — Learn, test and track twenty disciplines</title>
-<meta name="description" content="A free detailed learning map across twenty disciplines, with private browser progress tracking, mastery levels and self-tests.">
+<title>The Polymath Project — Learn, test and track 22 disciplines</title>
+<meta name="description" content="A free detailed learning map across 22 disciplines, with private browser progress tracking, mastery levels and self-tests.">
 <link rel="canonical" href="https://mirazhossain.com/projects/polymath/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Miraz Hossain">
-<meta property="og:title" content="The Polymath Project"><meta property="og:description" content="Learn, test and track your progress across twenty pillars of a broad intellectual education.">
+<meta property="og:title" content="The Polymath Project"><meta property="og:description" content="Learn, test and track your progress across 22 pillars of a broad intellectual education.">
 <meta property="og:url" content="https://mirazhossain.com/projects/polymath/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -41,18 +41,15 @@ footer{padding:3rem 0;border-top:1px solid var(--line)}.foot{display:flex;justif
     <cite>— Terence</cite>
   </blockquote>
 </header>
-<section class="dashboard shell"><div class="dashcard"><div class="dashmain"><div class="dashtop"><div><p class="label">Your private learning dashboard</p><h2>Progress that belongs to you.</h2><p class="privacy">Check topics when you can explain them, set an honest mastery level, and mark self-tests only after answering without help. Everything is stored locally on this device.</p></div><div class="ring" id="ring"><div><strong id="overall">0%</strong><span>topics learned</span></div></div></div><div class="stats"><div class="stat"><strong id="topicstat">0 / 0</strong><span>topics checked</span></div><div class="stat"><strong id="discstat">0 / 20</strong><span>disciplines complete</span></div><div class="stat"><strong id="masterystat">0.0 / 5</strong><span>average mastery</span></div></div></div><aside class="dashside"><h3>Keep your progress portable.</h3><p>Export a JSON backup when changing browsers or devices. It contains only checks, mastery levels, self-test confirmations and your best diagnostic score.</p><div class="data-actions"><button id="export">Export progress</button><button id="import">Import progress</button><button class="danger" id="reset">Reset</button><input class="sr" id="file" type="file" accept="application/json,.json"></div></aside></div></section>
+<section class="dashboard shell"><div class="dashcard"><div class="dashmain"><div class="dashtop"><div><p class="label">Your private learning dashboard</p><h2>Progress that belongs to you.</h2><p class="privacy">Check topics when you can explain them, set an honest mastery level, and mark self-tests only after answering without help. Everything is stored locally on this device.</p></div><div class="ring" id="ring"><div><strong id="overall">0%</strong><span>topics learned</span></div></div></div><div class="stats"><div class="stat"><strong id="topicstat">0 / 0</strong><span>topics checked</span></div><div class="stat"><strong id="discstat">0 / 22</strong><span>disciplines complete</span></div><div class="stat"><strong id="masterystat">0.0 / 5</strong><span>average mastery</span></div></div></div><aside class="dashside"><h3>Keep your progress portable.</h3><p>Export a JSON backup when changing browsers or devices. It contains only checks, mastery levels, self-test confirmations and your best diagnostic score.</p><div class="data-actions"><button id="export">Export progress</button><button id="import">Import progress</button><button class="danger" id="reset">Reset</button><input class="sr" id="file" type="file" accept="application/json,.json"></div></aside></div></section>
 <section class="coverage shell" aria-labelledby="coverage-title"><div class="coverage-head"><div><p class="label">Knowledge coverage</p><h2 class="title" id="coverage-title">Every dot is something to learn.</h2><p class="dek">Completed topics take on their discipline’s colour. Muted dots show what remains. Select any row or dot to open that learning plan.</p></div><div class="dot-legend" aria-label="Chart legend"><span><i class="legend-dot"></i>Covered</span><span><i class="legend-dot remaining"></i>Still to learn</span></div></div><div class="dot-chart" id="dotchart"></div></section>
 <section class="how"><div class="shell"><p class="label">How the system works</p><h2 class="title">Recognition is not mastery.</h2><p class="dek">Coverage, depth and usable understanding are tracked separately. Work through the subjects, retrieve ideas without help and connect them across disciplines.</p><div class="howgrid"><article class="howcard"><b>01 · Learn</b><h3>Follow the foundations.</h3><p>Each discipline names the essential topics, figures, works and traditions needed for a defensible foundation.</p></article><article class="howcard"><b>02 · Retrieve</b><h3>Answer before revealing.</h3><p>Attempt each prompt closed-book. Reveal guidance only afterward, then mark it when you can answer clearly.</p></article><article class="howcard"><b>03 · Connect</b><h3>Move beyond isolated facts.</h3><p>Ask how history changes economics, how technology changes law, and how culture reflects power.</p></article></div></div></section>
 <main>
 <section class="toolkit shell" id="history-experiment"><p class="label">World History · Public experiment</p><h2 class="title">Put your learning to the test.</h2><p class="dek">Try a timed written assessment, an applied dossier, an oral-defence record and a delayed recall check. Save drafts, keep your attempt history and export your work. This browser-only experiment records self-assessed practice, not independently verified results; it does not award the curriculum dots or a certificate.</p><p style="margin-top:1.5rem"><a class="button primary" href="/projects/polymath/history/">Try the History experiment →</a></p></section>
-<section class="toolkit shell" id="practical-strands"><p class="label">Two practical strands across the twenty pillars</p><h2 class="title">Health &amp; Storytelling</h2><p class="dek">Both belong in a broad education. These focused study paths connect existing disciplines; they are not additional numbered pillars.</p><div class="howgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
-<article class="howcard" id="health"><b>Health · Knowledge for everyday life</b><h3>Understand your body and the evidence.</h3><p>Study body systems; nutrition and food literacy; sleep, movement and recovery; mental health literacy; infection and prevention; interpreting risk and health claims; navigating healthcare; and when to seek qualified help. Learn practical first aid through recognised hands-on training.</p><p><strong>Practise:</strong> compare two public health claims, trace their sources, distinguish absolute from relative risk, and explain the uncertainty. This is health literacy, not clinical training.</p><p>Curriculum homes: Natural Sciences, Psychology, Mathematics &amp; Statistics, and Bangladesh &amp; Bengal.</p></article>
-<article class="howcard" id="storytelling"><b>Storytelling · Knowledge made understandable</b><h3>Build a story that earns attention.</h3><p>Study audience and purpose; character, stakes and change; scene and summary; narrative structure and pacing; point of view and voice; interviewing and listening; visual and audio storytelling; factual accuracy, consent and representation; and revision after feedback.</p><p><strong>Practise:</strong> tell one sourced historical event as a 600-word narrative and a three-minute spoken story. Preserve the facts, distinguish reconstruction from evidence, and revise after a listener’s questions.</p><p>Curriculum homes: Rhetoric &amp; Communication, Literature, and Cinema, Music &amp; Popular Culture.</p></article></div></section>
-<section class="curriculum shell" id="curriculum"><div class="currhead"><div><p class="label">The original twenty pillars</p><h2 class="title">What an educated generalist should learn.</h2><p class="dek">Open a discipline for its detailed checklist, core figures, mastery rating and closed-book self-tests.</p></div><div class="tools"><input class="search" id="search" type="search" placeholder="Search disciplines or topics…"><select class="filter" id="filter"><option value="all">All disciplines</option><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><button class="pill" id="expand">Expand all</button></div></div><div class="list" id="list"></div><p class="empty" id="empty" hidden>No discipline matches this search and filter.</p><noscript><p class="empty">JavaScript is needed to display the learning plans and save progress.</p></noscript></section>
+<section class="curriculum shell" id="curriculum"><div class="currhead"><div><p class="label">The 22 disciplines</p><h2 class="title">What an educated generalist should learn.</h2><p class="dek">Open a discipline for its detailed checklist, core figures, mastery rating and closed-book self-tests.</p></div><div class="tools"><input class="search" id="search" type="search" placeholder="Search disciplines or topics…"><select class="filter" id="filter"><option value="all">All disciplines</option><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select><button class="pill" id="expand">Expand all</button></div></div><div class="list" id="list"></div><p class="empty" id="empty" hidden>No discipline matches this search and filter.</p><noscript><p class="empty">JavaScript is needed to display the learning plans and save progress.</p></noscript></section>
 <section class="mastery"><div class="shell mastergrid"><div><p class="label">Five levels of mastery</p><h2 class="title">Rate evidence, not confidence.</h2><p class="dek">Choose Level 3 only when you can explain the subject without assistance. Reserve Level 5 for ideas you can connect, critique and teach.</p></div><div class="levels"><article class="level"><b>01</b><div><strong>Recognition</strong><span>I have encountered and can identify it.</span></div></article><article class="level"><b>02</b><div><strong>Recall</strong><span>I can define it without looking it up.</span></div></article><article class="level"><b>03</b><div><strong>Understanding</strong><span>I can explain how and why it works.</span></div></article><article class="level"><b>04</b><div><strong>Application</strong><span>I can use it on an unfamiliar problem.</span></div></article><article class="level"><b>05</b><div><strong>Synthesis</strong><span>I can connect, critique and teach it.</span></div></article></div></div></section>
 <section class="toolkit shell"><p class="label">The compulsory intellectual toolkit</p><h2 class="title">Mental models that travel between fields.</h2><p class="dek">Use these repeatedly to understand incentives, systems, evidence and unintended outcomes.</p><div class="models" id="models"></div></section>
-<section class="diagnostic" id="diagnostic"><div class="shell"><p class="label">Twenty-discipline diagnostic</p><h2 class="title">Test your starting map.</h2><p class="dek">One foundational question per discipline. This tests recognition and recall—not mastery. Results remain in your browser.</p><div class="quizbox"><div class="quiztop"><div><h3>Foundations across the twenty pillars</h3><p>Answer every question, score once, then study the explanations.</p></div><div class="best">Best: <span id="best">—</span></div></div><form id="quiz"><div class="quizlist" id="quizlist"></div><div class="quizactions"><button class="button primary" type="submit">Score my answers</button><button class="button" id="clear" type="button">Clear answers</button><p class="result" id="result"></p></div></form></div></div></section>
+<section class="diagnostic" id="diagnostic"><div class="shell"><p class="label">22-discipline diagnostic</p><h2 class="title">Test your starting map.</h2><p class="dek">One foundational question per discipline. This tests recognition and recall—not mastery. Results remain in your browser.</p><div class="quizbox"><div class="quiztop"><div><h3>Foundations across the 22 pillars</h3><p>Answer every question, score once, then study the explanations.</p></div><div class="best">Best: <span id="best">—</span></div></div><form id="quiz"><div class="quizlist" id="quizlist"></div><div class="quizactions"><button class="button primary" type="submit">Score my answers</button><button class="button" id="clear" type="button">Clear answers</button><p class="result" id="result"></p></div></form></div></div></section>
 </main>
 <footer><div class="shell foot"><p><strong>The Polymath Project</strong> is a free public learning map by Miraz Hossain. The website does not receive learner progress; browser storage and exported backups remain under the learner's control.</p><a href="#curriculum">Back to disciplines ↑</a></div></footer>
 <script>
@@ -78,6 +75,148 @@ const D=[
 {id:'rhetoric',t:'Rhetoric, language & communication',d:'Explanation, persuasion & dialogue',s:'Turn knowledge into clear explanation, fair argument, storytelling and intelligent conversation.',x:['Ethos, pathos and logos','Audience, purpose and register','Socratic questioning','Argument construction','Evidence and warrants','Analogies and metaphors','Steelmanning','Debate and rebuttal','Storytelling and narrative structure','Etymology and word choice','Public speaking','Voice, pacing and emphasis','Wit and humour without humiliation','Active listening and conversational pacing','Intellectual humility','Explaining one idea to different audiences'],c:['Aristotle','Cicero','Quintilian','Frederick Douglass','Martin Luther King Jr.','James Baldwin'],q:[['When is an analogy useful rather than misleading?','Map the relevant structure, identify where it breaks down and do not substitute resemblance for evidence.'],['How do you steelman an opposing argument?','State the strongest version its informed defender would accept, preserve its evidence and values, then respond.'],['Explain one idea to three audiences.','Adapt vocabulary, examples and assumed knowledge for a child, specialist and policymaker without changing the truth.']]},
 {id:'geography',t:'Geography & general knowledge',d:'The factual map of the world',s:'Build the geographical and factual repository that makes deeper connections and orientation possible.',x:['Countries, capitals, flags and currencies','Latitude, longitude and map projections','Continents, regions and boundaries','Rivers, mountains, seas and deserts','Climate zones and biomes','Population and urban geography','Resources, trade routes and chokepoints','International organisations','Major inventions and discoveries','Nobel laureates and intellectual figures','Chronology and historical figures','Scientific terminology','Cultural and architectural landmarks','Major sporting events and institutions','Bangladesh geography and administrative map','Fact verification and source quality','Spaced retrieval for durable recall'],c:['World atlas','Historical atlas','UN data','World Bank data','Encyclopaedias','National statistical sources'],q:[['Why do map projections matter?','A sphere cannot be flattened without distortion; projections alter area, shape, distance or direction.'],['How can facts support deeper reasoning?','Facts provide chronology, scale, comparison, examples and error detection, but require context.'],['How would you verify an unfamiliar claim?','Identify it, find primary or authoritative sources, check date and definitions, triangulate and record uncertainty.']]}
 ];
+D.push(
+{
+  "id": "health",
+  "t": "Health, nutrition & physical wellbeing",
+  "d": "Body literacy, everyday health & evidence",
+  "s": "Understand what to eat, how to keep fit, how the body supports attention and everyday life, and how to challenge health myths.",
+  "x": [
+    "Body systems: how the heart, lungs, muscles, brain and hormones work together",
+    "Digestion, metabolism, energy balance and individual variation",
+    "Protein, carbohydrates and fats: functions and food sources",
+    "Vitamins, minerals, deficiencies and the limits of supplements",
+    "Dietary patterns: vegetables, fruit, pulses, whole grains and fibre",
+    "Reading food labels: serving sizes, salt, free sugars and types of fat",
+    "Affordable meal planning with local foods, including Bangladeshi meals",
+    "Hydration, food hygiene, safe storage and cooking",
+    "Aerobic fitness: intensity, activity guidance and adapting to ability",
+    "Strength training: technique, progressive overload and recovery",
+    "Mobility, balance, ergonomics and injury prevention",
+    "Daily movement, sedentary time and accessible exercise",
+    "Sleep needs, circadian rhythms and routines",
+    "How sleep and movement relate to attention, memory, mood and productivity",
+    "Stress, mental health literacy, social connection and seeking support",
+    "Sustainable habits, rest and avoiding burnout or extreme routines",
+    "Prevention: vaccination, oral health, hygiene and age-appropriate care",
+    "Sexual and reproductive health literacy, consent and reliable information",
+    "Navigating healthcare, understanding risk and recognising when to seek help",
+    "Evaluating health myths: detoxes, miracle diets, supplement marketing and causal evidence"
+  ],
+  "c": [
+    "WHO: healthy diet and physical activity",
+    "NIH: sleep and health information",
+    "MedlinePlus",
+    "Evidence-based public health guidance"
+  ],
+  "r": [
+    [
+      "WHO · Healthy diet",
+      "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+    ],
+    [
+      "WHO · Physical activity",
+      "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+    ],
+    [
+      "NIH · Why sleep matters",
+      "https://www.nhlbi.nih.gov/health/sleep/why-sleep-important"
+    ],
+    [
+      "NIH · Evaluating health information",
+      "https://www.nccih.nih.gov/health/know-science/finding-and-evaluating-online-resources"
+    ]
+  ],
+  "p": "Build a realistic seven-day example plan for meals, movement, sleep and rest using the linked guidance. Explain affordability, personal needs and adaptations; this is an exercise in health literacy, not a medical prescription. Write a sourced check of one popular health claim, separating evidence, uncertainty and marketing. Judge your work by the reasoning and sources, not weight change or productivity. Keep any personal health notes private.",
+  "q": [
+    [
+      "Design an affordable, balanced day of meals using familiar foods.",
+      "Explain variety, protein sources, fibre, micronutrients and food safety; consider budget, culture, allergies and individual needs. Evaluate the overall pattern rather than labelling one food a miracle or a poison."
+    ],
+    [
+      "Why might sacrificing sleep for more work undermine learning?",
+      "Connect sleep to attention and memory; explain how movement, recovery and stress also relate to daily functioning. Distinguish supporting health from promising a productivity cure, and recognise that persistent symptoms may need professional assessment."
+    ],
+    [
+      "How would you build a sustainable fitness routine for a beginner?",
+      "Use current guidance appropriate to age and ability. Explain aerobic activity, strength, everyday movement, gradual progression, technique and recovery; account for limitations and when qualified advice is needed."
+    ],
+    [
+      "How would you investigate a claim that a detox product boosts energy?",
+      "Define the claimed outcome; check who profits, original research, comparison groups, effect size, harms and independent guidance. Distinguish testimonials from evidence and uncertainty from proof of benefit."
+    ]
+  ]
+},
+{
+  "id": "storytelling",
+  "t": "Storytelling & narrative craft",
+  "d": "Human cooperation, meaning & a practised skill",
+  "s": "Study how stories shape shared identity and cooperation, then practise telling accurate, compelling stories in writing, speech and images.",
+  "x": [
+    "Why humans tell stories: memory, identity, meaning and cooperation",
+    "Harari’s shared-fiction thesis: its argument, examples, evidence and limits",
+    "Oral traditions, folklore and Bengali storytelling traditions",
+    "Audience, purpose and the promise of a story",
+    "Observation, listening, interviewing and gathering material",
+    "Premise, theme and the central question",
+    "Character, desire, motivation and agency",
+    "Conflict, stakes, obstacles and meaningful change",
+    "Plot, causality and narrative structure beyond one formula",
+    "Beginnings, hooks, scenes, turning points and endings",
+    "Scene versus summary; concrete detail and imagery",
+    "Point of view, narrator, voice and reliability",
+    "Dialogue, subtext and revealing character through action",
+    "Pacing, tension, suspense and selective omission",
+    "Oral delivery: voice, pauses, gesture and adapting to listeners",
+    "Visual and audio storytelling: sequence, framing and sound",
+    "Stories for teaching, explaining evidence and public communication",
+    "Nonfiction accuracy: sourcing, memory, reconstruction and uncertainty",
+    "Narrative ethics: consent, representation, stereotypes and manipulation",
+    "Revision, audience feedback and a portfolio across formats"
+  ],
+  "c": [
+    "Yuval Noah Harari · Sapiens (critical reading)",
+    "Aristotle · Poetics",
+    "Ursula K. Le Guin · Steering the Craft",
+    "The Moth",
+    "National Storytelling Network",
+    "Bengali oral and literary traditions"
+  ],
+  "r": [
+    [
+      "Harari · Fiction and cooperation (interview)",
+      "https://www.smithsonianmag.com/arts-culture/what-makes-humans-different-fiction-and-cooperation-180953986/"
+    ],
+    [
+      "The Moth · Storytelling practice",
+      "https://www.themoth.org/tell-your-story/storytelling-tips-tricks"
+    ],
+    [
+      "National Storytelling Network · What is storytelling?",
+      "https://storynet.org/what-is-storytelling/"
+    ]
+  ],
+  "p": "Create a 600-word sourced narrative, a three-minute spoken version and a six-frame storyboard of the same event. Label invented or reconstructed details; obtain consent where needed. Ask a listener what they understood, remembered and doubted, then revise. Keep the drafts, sources and feedback as evidence of practice. Assess clarity, structure, stakes, accuracy, ethical choices and improvement.",
+  "q": [
+    [
+      "Explain and critically examine Harari’s argument about shared stories and cooperation.",
+      "State his thesis fairly, illustrate it with an institution such as money, and ask what evidence would support or limit it. Compare other contributors such as language, social learning and institutions. Treat it as an interpretive argument, not a settled single explanation of human evolution."
+    ],
+    [
+      "Turn a list of events into a story without changing the facts.",
+      "Choose an audience, central question and point of view. Establish stakes, causal connections and a meaningful change; use scenes and detail supported by sources. Do not invent quotations or thoughts and present them as fact."
+    ],
+    [
+      "What should change when a written story becomes a spoken or visual story?",
+      "Explain differences in pacing, voice, pauses, image sequence and the information each medium carries. Preserve the central meaning and factual basis while testing what the audience can follow."
+    ],
+    [
+      "How can a compelling story mislead, and how would you revise it?",
+      "Look for selective evidence, stereotypes, emotional manipulation and an anecdote presented as a general rule. Check sources and consent, expose uncertainty, seek audience feedback and show concrete improvements."
+    ]
+  ]
+}
+);
 const A={
 history:['African civilisations, kingdoms and diasporas','Indigenous Americas, Oceania and Southeast Asian histories'],
 philosophy:['Islamic, Indian, African and East Asian philosophical traditions','Philosophy of science and philosophy of language'],
@@ -122,16 +261,18 @@ const Q=[
 ['Business','A balance sheet reports…',['Revenue only','Assets, liabilities and equity at a point in time','Cash receipts only','Future prices'],1,'It is a dated snapshot of resources, obligations and residual equity.'],
 ['Cinema & music','Film montage creates meaning through…',['Costume only','Shot juxtaposition and sequence','Ticket prices','Lens production'],1,'Editing uses order, duration and contrast to create ideas and rhythm.'],
 ['Rhetoric','To steelman is to…',['Mock a weak version','State the strongest fair version','Avoid response','Use jargon'],1,'Represent the best defensible version before criticising it.'],
-['Geography','Latitude measures distance…',['East or west of Greenwich','North or south of the Equator','Above sea level','Between time zones'],1,'Latitude is angular distance north or south of the Equator.']
+['Geography','Latitude measures distance…',['East or west of Greenwich','North or south of the Equator','Above sea level','Between time zones'],1,'Latitude is angular distance north or south of the Equator.'],
+["Health","What is the strongest basis for judging a health claim?",["A dramatic testimonial","A product’s popularity","Relevant research assessed alongside independent guidance","The word “natural” on the label"],2,"Check study quality, relevance, benefits, harms and independent guidance; popularity and testimonials are not reliable substitutes."],
+["Storytelling","In a factual story, an undocumented private conversation should be…",["Invented to strengthen the plot","Presented as a direct quotation","Left out or clearly identified as reconstruction","Assumed true if it sounds plausible"],2,"Narrative craft does not make invented details factual. Distinguish verified material from reconstruction and uncertainty."]
 ];
 const KEY='polymath-public-progress-v2',blank=()=>({version:2,topics:{},mastery:{},tests:{},best:null});
 let P=(()=>{try{const x=JSON.parse(localStorage.getItem(KEY));return x&&x.version===2?{...blank(),...x}:blank()}catch{return blank()}})();
 const e=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 function render(){
- document.getElementById('list').innerHTML=D.map((d,i)=>`<details class="discipline" data-id="${d.id}" data-search="${e([d.t,d.d,d.s,...d.x,...d.c].join(' ').toLowerCase())}"><summary class="dsummary"><span class="dnum">${String(i+1).padStart(2,'0')}</span><div><span class="domain">${e(d.d)}</span><h3>${e(d.t)}</h3><p>${e(d.s)}</p></div><div class="dstatus"><strong>0%</strong><div class="minitrack"><div class="minifill"></div></div><span class="hint"></span></div></summary><div class="dbody"><div class="plangrid"><div><h4 class="planhead">What to learn</h4><ul class="checklist">${d.x.map((x,j)=>{let k=`${d.id}:${j}`;return`<li><label><input type="checkbox" data-topic="${k}" ${P.topics[k]?'checked':''}><span>${e(x)}</span></label></li>`}).join('')}</ul></div><aside class="side"><div class="sidecard"><h4>Essential figures, works & sources</h4><ul class="canon">${d.c.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div><div class="sidecard"><h4>Your mastery level</h4><select class="mastery-select" data-mastery="${d.id}" aria-label="Mastery level for ${e(d.t)}"><option value="0">0 — Not assessed</option><option value="1">1 — Recognition</option><option value="2">2 — Recall</option><option value="3">3 — Understanding</option><option value="4">4 — Application</option><option value="5">5 — Synthesis</option></select><p>Use the self-tests before choosing Level 3 or above.</p></div></aside></div><div class="selftest"><h4 class="planhead">Closed-book self-test</h4><p class="testintro">Answer aloud or on paper before revealing guidance. Mark only when you can answer without help.</p><div class="prompts">${d.q.map((q,j)=>{let k=`${d.id}:${j}`;return`<details class="prompt"><summary>${e(q[0])}</summary><div class="answer"><p><strong>Strong-answer guidance:</strong> ${e(q[1])}</p><label><input type="checkbox" data-test="${k}" ${P.tests[k]?'checked':''}>I can answer this clearly without assistance</label></div></details>`}).join('')}</div></div></div></details>`).join('');
+ document.getElementById('list').innerHTML=D.map((d,i)=>`<details class="discipline" id="${d.id}" data-id="${d.id}" data-search="${e([d.t,d.d,d.s,...d.x,...d.c].join(' ').toLowerCase())}"><summary class="dsummary"><span class="dnum">${String(i+1).padStart(2,'0')}</span><div><span class="domain">${e(d.d)}</span><h3>${e(d.t)}</h3><p>${e(d.s)}</p></div><div class="dstatus"><strong>0%</strong><div class="minitrack"><div class="minifill"></div></div><span class="hint"></span></div></summary><div class="dbody"><div class="plangrid"><div><h4 class="planhead">What to learn</h4><ul class="checklist">${d.x.map((x,j)=>{let k=`${d.id}:${j}`;return`<li><label><input type="checkbox" data-topic="${k}" ${P.topics[k]?'checked':''}><span>${e(x)}</span></label></li>`}).join('')}</ul></div><aside class="side"><div class="sidecard"><h4>Essential figures, works & sources</h4><ul class="canon">${d.c.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div><div class="sidecard"><h4>Your mastery level</h4><select class="mastery-select" data-mastery="${d.id}" aria-label="Mastery level for ${e(d.t)}"><option value="0">0 — Not assessed</option><option value="1">1 — Recognition</option><option value="2">2 — Recall</option><option value="3">3 — Understanding</option><option value="4">4 — Application</option><option value="5">5 — Synthesis</option></select><p>Use the self-tests before choosing Level 3 or above.</p></div>${d.r?`<div class="sidecard"><h4>Start here</h4>${d.r.map(([label,url])=>`<p><a href="${e(url)}">${e(label)}</a></p>`).join('')}</div>`:''}${d.p?`<div class="sidecard"><h4>Put it into practice</h4><p>${e(d.p)}</p></div>`:''}</aside></div><div class="selftest"><h4 class="planhead">Closed-book self-test</h4><p class="testintro">Answer aloud or on paper before revealing guidance. Mark only when you can answer without help.</p><div class="prompts">${d.q.map((q,j)=>{let k=`${d.id}:${j}`;return`<details class="prompt"><summary>${e(q[0])}</summary><div class="answer"><p><strong>Strong-answer guidance:</strong> ${e(q[1])}</p><label><input type="checkbox" data-test="${k}" ${P.tests[k]?'checked':''}>I can answer this clearly without assistance</label></div></details>`}).join('')}</div></div></div></details>`).join('');
  document.querySelectorAll('[data-mastery]').forEach(s=>s.value=String(P.mastery[s.dataset.mastery]||0));
 }
-const COLORS=['#e6a74d','#7ea9ff','#d4775e','#b58bd8','#4da8a2','#e27f9a','#89a95b','#df9768','#6f9ed6','#72b98d','#c68cc8','#d0a64e','#5cb6d1','#9f9aef','#e27878','#62a6c9','#a7b95e','#d68bb0','#7fb66c','#c9905b'];
+const COLORS=['#e6a74d','#7ea9ff','#d4775e','#b58bd8','#4da8a2','#e27f9a','#89a95b','#df9768','#6f9ed6','#72b98d','#c68cc8','#d0a64e','#5cb6d1','#9f9aef','#e27878','#62a6c9','#a7b95e','#d68bb0','#7fb66c','#c9905b','#55bfa6','#e59ac8'];
 function renderDots(){
  document.getElementById('dotchart').innerHTML=D.map((d,i)=>`<div class="dot-row" data-dot-row="${d.id}" style="--dot-color:${COLORS[i]}"><button class="dot-label" type="button" data-jump="${d.id}"><span>${String(i+1).padStart(2,'0')}</span>${e(d.t)}</button><div class="dots">${d.x.map((topic,j)=>`<button class="topic-dot" type="button" data-dot="${d.id}:${j}" data-jump="${d.id}" title="${e(topic)}" aria-label="${e(d.t)}: ${e(topic)}"></button>`).join('')}</div><span class="dot-count">0 / ${d.x.length}</span></div>`).join('');
 }
@@ -140,7 +281,7 @@ function jumpToDiscipline(id){let card=document.querySelector(`.discipline[data-
 function metrics(d){let td=d.x.filter((_,i)=>P.topics[`${d.id}:${i}`]).length,qd=d.q.filter((_,i)=>P.tests[`${d.id}:${i}`]).length,m=Number(P.mastery[d.id]||0),pct=Math.round((td+qd)/(d.x.length+d.q.length)*100),started=td+qd+m>0,complete=td===d.x.length&&qd===d.q.length&&m>=3;return{td,qd,m,pct,started,complete}}
 function save(){localStorage.setItem(KEY,JSON.stringify(P));update()}
 function update(){let total=D.reduce((n,d)=>n+d.x.length,0),done=D.reduce((n,d)=>n+metrics(d).td,0),pct=Math.round(done/total*100),complete=D.filter(d=>metrics(d).complete).length,ms=D.map(d=>Number(P.mastery[d.id]||0)).filter(Boolean),avg=ms.length?(ms.reduce((a,b)=>a+b,0)/ms.length).toFixed(1):'0.0';
- document.getElementById('overall').textContent=pct+'%';document.getElementById('ring').style.setProperty('--p',pct);document.getElementById('navpct').textContent=pct+'%';document.getElementById('navfill').style.width=pct+'%';document.getElementById('topicstat').textContent=`${done} / ${total}`;document.getElementById('discstat').textContent=`${complete} / ${D.length}`;document.getElementById('masterystat').textContent=`${avg} / 5`;document.getElementById('best').textContent=P.best==null?'—':`${P.best} / ${Q.length}`;
+ document.getElementById('overall').textContent=pct+'%';document.getElementById('ring').style.setProperty('--p',pct);document.getElementById('navpct').textContent=pct+'%';document.getElementById('navfill').style.width=pct+'%';document.getElementById('topicstat').textContent=`${done} / ${total}`;document.getElementById('discstat').textContent=`${complete} / ${D.length}`;document.getElementById('masterystat').textContent=`${avg} / 5`;document.getElementById('best').textContent=P.best==null?'—':`${P.best} / ${P.bestTotal||20}${(P.bestTotal||20)!==Q.length?' (previous quiz)':''}`;
  D.forEach(d=>{let c=document.querySelector(`[data-id="${d.id}"]`),m=metrics(d);if(!c)return;c.querySelector('.dstatus strong').textContent=m.pct+'%';c.querySelector('.minifill').style.width=m.pct+'%';c.classList.toggle('complete',m.complete);c.dataset.status=m.complete?'complete':m.started?'in-progress':'not-started'});updateDots();filter()}
 function filter(){let s=document.getElementById('search').value.toLowerCase().trim(),f=document.getElementById('filter').value,n=0;document.querySelectorAll('.discipline').forEach(c=>{let show=(!s||c.dataset.search.includes(s))&&(f==='all'||c.dataset.status===f);c.hidden=!show;if(show)n++});document.getElementById('empty').hidden=!!n}
 document.getElementById('list').addEventListener('change',ev=>{let t=ev.target;if(t.dataset.topic!==undefined){P.topics[t.dataset.topic]=t.checked;save()}if(t.dataset.test!==undefined){P.tests[t.dataset.test]=t.checked;save()}if(t.dataset.mastery!==undefined){P.mastery[t.dataset.mastery]=Number(t.value);save()}});
@@ -149,12 +290,14 @@ document.getElementById('expand').addEventListener('click',ev=>{let v=[...docume
 document.getElementById('dotchart').addEventListener('click',ev=>{let target=ev.target.closest('[data-jump]');if(target)jumpToDiscipline(target.dataset.jump)});
 document.getElementById('models').innerHTML=M.map(x=>`<article class="model"><h3>${e(x[0])}</h3><p>${e(x[1])}</p></article>`).join('');
 document.getElementById('quizlist').innerHTML=Q.map((q,i)=>`<fieldset class="question" data-q="${i}"><legend>${i+1}. <span style="font-family:var(--mono)">${e(q[0])}</span> — ${e(q[1])}</legend><div class="options">${q[2].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"><span>${e(o)}</span></label>`).join('')}</div><p class="explain"><strong>Answer:</strong> ${e(q[2][q[3]])}. ${e(q[4])}</p></fieldset>`).join('');
-document.getElementById('quiz').addEventListener('submit',ev=>{ev.preventDefault();let score=0,missing=0;Q.forEach((q,i)=>{let box=document.querySelector(`[data-q="${i}"]`),a=document.querySelector(`input[name="q${i}"]:checked`);box.classList.remove('correct','incorrect');box.classList.add('graded');if(!a){missing++;box.classList.add('incorrect')}else if(Number(a.value)===q[3]){score++;box.classList.add('correct')}else box.classList.add('incorrect')});P.best=Math.max(P.best||0,score);save();document.getElementById('result').textContent=`${score} / ${Q.length}${missing?` · ${missing} unanswered`:''}`});
+document.getElementById('quiz').addEventListener('submit',ev=>{ev.preventDefault();let score=0,missing=0;Q.forEach((q,i)=>{let box=document.querySelector(`[data-q="${i}"]`),a=document.querySelector(`input[name="q${i}"]:checked`);box.classList.remove('correct','incorrect');box.classList.add('graded');if(!a){missing++;box.classList.add('incorrect')}else if(Number(a.value)===q[3]){score++;box.classList.add('correct')}else box.classList.add('incorrect')});if(P.best!=null&&(P.bestTotal||20)!==Q.length){P.previousBest={score:P.best,total:P.bestTotal||20};P.best=score}else{P.best=Math.max(P.best||0,score)}P.bestTotal=Q.length;save();document.getElementById('result').textContent=`${score} / ${Q.length}${missing?` · ${missing} unanswered`:''}`});
 document.getElementById('clear').addEventListener('click',()=>{document.getElementById('quiz').reset();document.querySelectorAll('.question').forEach(x=>x.classList.remove('graded','correct','incorrect'));document.getElementById('result').textContent=''});
 document.getElementById('export').addEventListener('click',()=>{let blob=new Blob([JSON.stringify({...P,exportedAt:new Date().toISOString(),project:'The Polymath Project'},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`polymath-progress-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url)});
 document.getElementById('import').addEventListener('click',()=>document.getElementById('file').click());document.getElementById('file').addEventListener('change',async ev=>{let file=ev.target.files[0];if(!file)return;try{let x=JSON.parse(await file.text());if(x.version!==2||typeof x.topics!=='object'||typeof x.mastery!=='object'||typeof x.tests!=='object')throw Error();P={...blank(),...x};localStorage.setItem(KEY,JSON.stringify(P));render();update();alert('Progress imported successfully.')}catch{alert('This is not a valid Polymath Project progress file.')}ev.target.value=''});
 document.getElementById('reset').addEventListener('click',()=>{if(!confirm('Reset all topic checks, self-tests, mastery levels and diagnostic history on this device?'))return;P=blank();localStorage.removeItem(KEY);render();document.getElementById('quiz').reset();document.getElementById('result').textContent='';update()});
 document.getElementById('theme').addEventListener('click',()=>{let x=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=x;localStorage.setItem('miraz-theme',x)});
 render();renderDots();update();
+function openLinkedDiscipline(){const id=location.hash.slice(1);if(D.some(d=>d.id===id))jumpToDiscipline(id)}
+window.addEventListener('hashchange',openLinkedDiscipline);openLinkedDiscipline();
 </script>
 </body></html>
