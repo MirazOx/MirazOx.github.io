@@ -2,14 +2,14 @@ const address='https://mirazhossain.com/projects/my200/'
 const onlineStudio='https://my200-speaking-studio-mh.realchord257.chatgpt.site/'
 let installPrompt,pendingFile
 function devices(){
- modal('Get The Speaking Lab','<div class="deviceLink space"><img src="./qr.svg" width="146" height="146" alt="Scan to open The Speaking Lab on your phone"><div><b>Open on your phone</b><p class="small">Scan with your camera or copy the link.</p>'+btn('copyLink','Copy link')+'</div></div>'+(installPrompt?btn('install','Install The Speaking Lab','primary wide space'):'')+'<p><b>Mac</b><br>In Safari, choose File, then Add to Dock on macOS Sonoma or later. Start practising in the Dock app to keep your history there.</p><p><b>Android</b><br>Open in Chrome. Tap ⋮ and choose Install or Add to Home screen. It may be under Install and create shortcut.</p><p class="small">Use Transfer to take progress with you. Recordings and typed answers stay on the device where you made them.</p>')
+ modal('Get The Speaking Lab','<div class="deviceLink space"><img src="./qr.svg" width="146" height="146" alt="Scan to open The Speaking Lab on your phone"><div><b>Open on your phone</b><p class="small">Scan with your camera or copy the link.</p>'+btn('copyLink','Copy link')+'</div></div>'+(installPrompt?btn('install','Install The Speaking Lab','primary wide space'):'')+'<p><b>Mac</b><br>In Safari, choose File, then Add to Dock on macOS Sonoma or later. Start practising in the Dock app to keep your history there.</p><p><b>Android</b><br>Open in Chrome. Tap ⋮ and choose Install or Add to Home screen. It may be under Install and create shortcut.</p><p class="small">Use Transfer to take progress with you. Typed answers stay on the device where you made them.</p>')
 }
 async function copyLink(b){try{await navigator.clipboard.writeText(address);b.textContent='Copied'}catch{b.outerHTML='<input aria-label="App link" readonly value="'+address+'" style="width:100%">'}}
 async function installApp(){if(installPrompt){await installPrompt.prompt();installPrompt=null;$('modal').close()}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e})
 function transfer(){
  pendingFile=null
- modal('Move your progress','<p>This version saves progress in your browser. Save a file, send it to your other device and open it there with <b>Transfer</b>.</p>'+btn('export','Save progress file','primary wide')+btn('selectBackup','Load progress file','btn wide space')+'<input type="file" accept=".json,application/json" hidden id="backup"><div id="preview" role="status"></div><p class="small">Files include ratings, review dates, bookmarks and your current session. Audio and written answers stay private on this device.</p><hr><h3>Prefer automatic sync?</h3><p class="small">Use the <a href="'+onlineStudio+(topic===20?'?set=201':'')+'" target="_blank" rel="noopener noreferrer">synced Speaking Lab</a> on both devices with the same ChatGPT account. It has a separate progress history.</p>')
+ modal('Move your progress','<p>This version saves progress in your browser. Save a file, send it to your other device and open it there with <b>Transfer</b>.</p>'+btn('export','Save progress file','primary wide')+btn('selectBackup','Load progress file','btn wide space')+'<input type="file" accept=".json,application/json" hidden id="backup"><div id="preview" role="status"></div><p class="small">Files include ratings, review dates, bookmarks and your current session. Written answers stay private on this device.</p><hr><h3>Prefer automatic sync?</h3><p class="small">Use the <a href="'+onlineStudio+(topic===20?'?set=201':'')+'" target="_blank" rel="noopener noreferrer">synced Speaking Lab</a> on both devices with the same ChatGPT account. It has a separate progress history.</p>')
  $('backup').onchange=async e=>{
   let f=e.target.files[0];if(!f)return
   let stage=$('preview');pendingFile=null
@@ -45,7 +45,7 @@ function readFile(input){
 }
 function restore(){
  if(!pendingFile)return
- clearClips();db=pendingFile;pendingFile=null;store();$('modal').close();view='practice';render();notify('Progress loaded.')
+ clearNotes();db=pendingFile;pendingFile=null;store();$('modal').close();view='practice';render();notify('Progress loaded.')
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})
 
