@@ -34,7 +34,7 @@ function clearClips(){token++;Object.values(clips).forEach(URL.revokeObjectURL);
 function step(i){return db.s.steps[i]??(db.r[i]?1:0)}
 function gotoCard(i){db.s.at=i;view='practice';store();render()}
 function header(){let links=[['practice','mic','Practice'],['library','books','Library'],['progress','chart','Progress']]
-$('bar').innerHTML=btn('practice','<img alt="" width="40" height="40" src="./icon192.png">The Speaking Lab','brand')+'<nav>'+links.map(([v,a,t])=>btn(v,ic(a)+t,view===v?'on':'')).join('')+'</nav><div class="tools flex">'+btn('transfer','Transfer','sync')+btn('devices','Get app','accessBtn')+btn('help',ic('help',22),'muted','How to practise')+'</div>'}
+$('bar').innerHTML=btn('practice','<img alt="" width="40" height="40" src="./icon192.png?v=3">The Speaking Lab','brand')+'<nav>'+links.map(([v,a,t])=>btn(v,ic(a)+t,view===v?'on':'')).join('')+'</nav><div class="tools flex">'+btn('transfer','Transfer','sync')+btn('devices','Get app','accessBtn')+btn('help',ic('help',22),'muted','How to practise')+'</div>'}
 function title(t,b=''){return '<div class="row title"><h1>'+t+'</h1>'+b+'</div>'}
 function render(){stop();header();$('app').innerHTML=(volatile?'<p class="hint">Private storage is unavailable. Keep this tab open to retain your progress.</p>':'')+(view==='practice'?practice():view==='library'?library():progress());if(view==='library')filter();window.scrollTo(0,0)}
 function bookmark(i){return btn('save:'+i,ic('save'),'circle'+(saved(i)?' marked':''),saved(i)?'Remove bookmark':'Bookmark structure')}
