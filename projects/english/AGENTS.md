@@ -4,7 +4,7 @@ Read `DEVELOPMENT_STATUS.md` first, then `README.md`. Scope is `projects/english
 
 ## Before editing
 
-1. Run `git fetch origin`, then compare with `origin/main`. Work has been pushed from more than one machine, so a clean local checkout may still be out of date.
+1. Run `git fetch origin main:refs/remotes/origin/main`, then compare with `origin/main`. Use that full command: the owner's clone has no fetch refspec, so a plain `git fetch origin` leaves `origin/main` stale. Work has been pushed from more than one machine, so a clean checkout may still be out of date.
 2. Preserve uncommitted work. Never reset, force-push or rewrite history.
 3. Check that reported work exists before building on it.
 
