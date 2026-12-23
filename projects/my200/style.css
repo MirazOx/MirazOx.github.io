@@ -48,3 +48,4 @@ dialog .frameNav{padding:12px 0}dialog .accent{font:24px/1.45 Lora,serif}
 .aids{margin:12px 0}.aids .plain{color:var(--p)}.inside>.plain.wide{margin-top:8px}
 dialog .models li{font-size:16px}.block p{overflow-wrap:anywhere}
 @media(max-width:600px){.frameNav{padding:9px 14px}.frameNav .btn{min-width:85px;font-size:14px;padding:7px 10px}.models li{font-size:16px;gap:9px}.steps{padding-block:12px}.inside{padding-block:16px}dialog{padding:18px}.modelTitle{margin-top:20px}.hero{min-height:180px}.hero.compact{min-height:174px}}
+.labGuide{padding:14px 18px;margin:18px 0 0}.labGuide summary{font-weight:bold;color:var(--p);cursor:pointer}.labGuide ol{margin:12px 0;padding-left:22px}.labGuide li{margin:7px 0;padding-left:4px;max-width:70ch}.labGuide p{margin:10px 0;max-width:72ch}.labGuide .guideWarn{border-left:4px solid #c26a39;padding-left:12px}

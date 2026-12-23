@@ -78,3 +78,7 @@ nav.tabs{overflow-y:hidden;scrollbar-width:none}nav.tabs::-webkit-scrollbar{disp
 .labBox .labQ input{line-height:1.25}
 input.blank{max-width:95%}
 .labBox .labQ,.trainer,.labBar,.compare{overflow-wrap:anywhere}
+.labGuide summary{color:var(--brand)}.labGuide ol{margin:12px 0;padding-left:22px}.labGuide li{margin:7px 0;padding-left:4px}
+.labGuide p{font:400 16px/1.6 var(--sans);color:var(--ink);margin:10px 0;max-width:72ch}.labGuide li{max-width:70ch}
+.labGuide .guideWarn{border-left:4px solid #c26a39;padding-left:12px}
+@media print{.labGuide{display:none}}
