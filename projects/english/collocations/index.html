@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Collocations 500 — Word Partnership Trainer | Miraz Hossain</title>
-<meta name="description" content="Collocations 500 — an adaptive trainer for English word partnerships (make a decision, heavy rain, strongly recommend) with sentence-based multiple choice, typed recall and spaced review, by Miraz Hossain.">
+<meta name="description" content="Collocations 500 — an adaptive trainer for English word partnerships (make a decision, heavy rain, strongly recommend) with optional multiple choice, typed recall and spaced review, by Miraz Hossain.">
 <link rel="canonical" href="https://mirazhossain.com/projects/english/collocations/">
 <meta property="og:image" content="https://mirazhossain.com/assets/images/projects/collocations-cover.svg">
 <meta property="og:title" content="Collocations 500 — Word Partnership Trainer | Miraz Hossain">
@@ -753,13 +753,14 @@ const LV = {E:"Easy", M:"Medium", H:"Hard", X:"Difficult"};
 const LVORDER = ["E","M","H","X"];
 const DAY = 86400000, INT = [3, 10, 30];
 const KEY = "collocations-500-v1";
-const DEFAULTS = {need:3, reset:true, level:"all"};
+const DEFAULTS = {need:3, reset:true, level:"all", typingOnly:false};
 const fresh = () => ({v:1, upd:0, settings:{...DEFAULTS}, q:{}, streak:{count:0,last:""}, mocks:[]});
 
 /* ---------- storage ---------- */
 function normalize(s){
   if(!s || s.v !== 1 || !s.q || typeof s.q !== "object") return fresh();
   s.settings = {...DEFAULTS, ...(s.settings||{})};
+  s.settings.typingOnly = s.settings.typingOnly === true;
   delete s.settings.face; delete s.settings.autoface;
   if(!s.streak || typeof s.streak!=="object") s.streak={count:0,last:""};
   if(!Array.isArray(s.mocks)) s.mocks=[];
@@ -880,7 +881,7 @@ function pickNext(){
     const waiting=pending();
     const nextRecall=waiting.find(b=>b.id!==lastId);
     if(nextRecall)return build(nextRecall,"practice","gap");
-    pool=poolNew();mode="practice";face="collocate";
+    pool=poolNew();mode="practice";face=state.settings.typingOnly?"gap":"collocate";
     if(!pool.length && waiting.length)return build(waiting[0],mode,"gap");
   }
   if(!pool.length)return null;
@@ -979,7 +980,7 @@ function choiceSentence(b,done){
 }
 function renderQuestion(){
   const c=cur,b=BY[c.id],r=state.q[c.id],done=c.phase==="done",mcq=c.face==="collocate";
-  const stage=mcq?"1 · Choose":r?.st==="err"?"Recall · "+(r.streak||0)+" of "+need():isDue(r)?"Spaced recall":c.mode==="review"?"Review":"2 · Recall";
+  const stage=mcq?"1 · Choose":r?.st==="err"?"Recall · "+(r.streak||0)+" of "+need():isDue(r)?"Spaced recall":c.mode==="review"?"Review":state.settings.typingOnly?"Typing only":"2 · Recall";
   let body='<div class="meta">'+tagHtml(b)+'<b class="stage">'+stage+'</b></div>';
   if(mcq){
     body+=choiceSentence(b,done);
@@ -1047,8 +1048,7 @@ function mockPool(){
   return BANK.filter(b => inLevel(b) && !(state.q[b.id] && state.q[b.id].known));
 }
 function buildMockQuestion(b){
-  // 50/50 gap (accept-set) vs collocate MCQ
-  const face = rand(2)===0 ? "gap" : "mcq";
+  const face = state.settings.typingOnly || rand(2)===0 ? "gap" : "mcq";
   if(face==="gap"){
     const g = gapSentence(b);               // accept-set
     return {id:b.id, face:"gap", q:g.q, a:g.a, typed:"", ok:null};
@@ -1104,7 +1104,7 @@ function renderMock(){
     const n = Math.min(MOCK_N, pool);
     return '<div class="empty">'
       +'<h2>Mock test</h2>'
-      +'<p>A fresh set of '+MOCK_N+' questions, reshuffled every time you generate one \u2014 no fixed paper. A mix of gap-fill and multiple choice, drawn from the <b>'+(state.settings.level==="all"?"whole bank":LV[state.settings.level]+" tier")+'</b>. Wrong answers are added to your Fix queue.</p>'
+      +'<p>A fresh set of '+MOCK_N+' questions, reshuffled every time you generate one \u2014 no fixed paper. '+(state.settings.typingOnly?'Type every answer from memory':'Practise both typing and multiple choice')+' using the <b>'+(state.settings.level==="all"?"whole bank":LV[state.settings.level]+" tier")+'</b>. Wrong answers are added to your Fix queue.</p>'
       +(pool<MOCK_N?'<p class="hint">Only '+pool+' words available in this tier, so the test will have '+n+' questions. Switch tier in Settings for a full set.</p>':'')
       +'<div class="actions"><button class="btn" id="mockGen"'+(pool===0?' disabled':'')+'>Generate a '+n+'-question test</button></div>'
       +'</div>';
@@ -1124,6 +1124,10 @@ function renderMock(){
       h += mockFeedback(q,b);
     }
   }else{
+    if(state.settings.typingOnly && q.ok!==null){
+      // Keep a graded response in the current test, but hide its options.
+      return h+choiceSentence(b,true)+mockFeedback(q,b)+'</div>';
+    }
     h += choiceSentence(b,q.ok!==null);
     h += '<div class="opts">';
     q.options.forEach((o,idx)=>{
@@ -1171,7 +1175,7 @@ function wireMock(){
   on("mockNext", mockAdvance);
   on("mockToFix", ()=>{ tab="fix"; cur=null; mockState=null; render(); });
   document.querySelectorAll("[data-mockmcq]").forEach(btn=>btn.addEventListener("click",()=>mockAnswerMcq(+btn.dataset.mockmcq)));
-  const mb=$("#mockBlank"); if(mb){ mb.focus(); mb.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); mockAnswerGap(); } }); }
+  const mb=$("#mockBlank"); if(mb){ if(!ui.settings)mb.focus(); mb.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); mockAnswerGap(); } }); }
 }
 
 
@@ -1235,7 +1239,7 @@ function render(){
     if(!cur){ m.innerHTML = emptyFor(); }
     else m.innerHTML = practiceHead() + renderQuestion();
     wireQuestion();
-    const inp = $("#blankInput"); if(inp){ inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length); }
+    const inp = $("#blankInput"); if(inp && !ui.settings){ inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length); }
   }
   else if(tab==="mock"){ m.innerHTML = renderMock(); wireMock(); }
   else if(tab==="list") m.innerHTML = renderList();
@@ -1357,11 +1361,14 @@ function renderInsights(){
 
 /* ---------- About ---------- */
 function renderAbout(){
-  return '<div class="card"><h2>Choose, then recall</h2><div class="info-grid">'
-    +'<div class="info-card"><h3>1 · Choose in context</h3><p>Read the whole sentence. Select the best of four words and check the completed sentence.</p></div>'
-    +'<div class="info-card"><h3>2 · Type from memory</h3><p>Use “Type from memory” to hide the answer and the choices. Type just the missing part. “Practise later” saves the item for a later attempt.</p></div>'
+  const typing=state.settings.typingOnly;
+  return '<div class="card"><h2>'+(typing?'Typing only':'Choose, then recall')+'</h2><div class="info-grid">'
+    +(typing
+      ? '<div class="info-card"><h3>Type from memory</h3><p>Read the sentence and type the missing word or phrase. Press Enter or Check. Use Show answer to send a difficult item to Fix.</p></div>'
+      : '<div class="info-card"><h3>Choose in context</h3><p>Select the best of four words. Then use “Type from memory” to hide the choices and fill the same gap, or “Practise later” to save it.</p></div>')
+    +'<div class="info-card"><h3>Answer format</h3><p>In Settings, choose “Typing only” to skip choices in practice and mock tests. Choose “Choose, then type” to bring them back.</p></div>'
     +'<div class="info-card"><h3>Review</h3><p>Correct recall schedules reviews after 3, 10 and 30 days. After a miss, get '+need()+' correct recalls in Fix to restart that schedule.</p></div>'
-    +'<div class="info-card"><h3>Check your progress</h3><p>Insights separates first choices from first typed attempts. A mock test mixes both formats and adds misses to Fix. Typed answers are matched against a list, so other valid wording may be missing.</p></div></div></div>';
+    +'<div class="info-card"><h3>Check your progress</h3><p>Insights separates first choices from first typed attempts. Mock tests add misses to Fix. Typed answers are matched against a list, so other valid wording may be missing.</p></div></div></div>';
 }
 
 function renderSettings(){
@@ -1369,6 +1376,11 @@ function renderSettings(){
   const opt=(v,cur,lab)=>'<option value="'+v+'"'+(v===cur?" selected":"")+'>'+lab+'</option>';
   s.innerHTML = '<div class="panel">'
   +'<h2>Settings</h2>'
+  +'<div class="row"><label for="setFormat">Answer format</label><select id="setFormat" aria-describedby="formatHint">'
+    +opt("guided",state.settings.typingOnly?"":"guided","Choose, then type")
+    +opt("typing",state.settings.typingOnly?"typing":"","Typing only")
+  +'</select></div>'
+  +'<p id="formatHint" class="hint">Typing only skips multiple choice in practice and mock tests. This setting is saved in this browser.</p>' 
 
   +'<div class="row"><label for="setLevel">Tier</label><select id="setLevel">'
     +opt("all",state.settings.level,"All tiers")
@@ -1505,7 +1517,32 @@ function wireChrome(){
   document.querySelectorAll("[data-unknow]").forEach(b=>b.addEventListener("click",()=>{ unmarkKnown(b.dataset.unknow); renderBrowseOnly(); }));
   document.querySelectorAll("[data-btoggle]").forEach(b=>b.addEventListener("click",()=>{ const lv=b.dataset.btoggle; browse.open[lv]=!(browse.open[lv]!==false); renderBrowseOnly(); }));
 }
+function changeFormat(typingOnly){
+  if(state.settings.typingOnly===typingOnly)return;
+  state.settings.typingOnly=typingOnly;
+  // Keep the same sentence. Never count a format change as an attempt.
+  if(cur && cur.face==="collocate" && typingOnly){
+    cur=build(BY[cur.id],state.q[cur.id]?.st==="err"?"retry":"practice","gap");
+  }else if(cur && cur.face==="gap" && cur.phase==="ask"){
+    cur.typed=$("#blankInput")?.value ?? cur.typed;
+    if(!typingOnly && !cur.typed && cur.mode==="practice" && !state.q[cur.id])
+      cur=build(BY[cur.id],"practice","collocate");
+  }
+  if(mockState && !mockState.done){
+    const q=mockState.qs[mockState.i];
+    if(q.face==="gap" && q.ok===null)q.typed=$("#mockBlank")?.value ?? q.typed;
+    mockState.qs=mockState.qs.map((item,i)=>{
+      if(item.ok!==null || i<mockState.i || (i===mockState.i && item.typed))return item;
+      if(typingOnly && item.face==="gap")return item;
+      return buildMockQuestion(BY[item.id]);
+    });
+  }
+  persist();
+  render();
+  $("#setFormat")?.focus({preventScroll:true});
+}
 function wireSettings(){
+  const sf=$("#setFormat"); if(sf)sf.onchange=e=>changeFormat(e.target.value==="typing");
   const sl=$("#setLevel"); if(sl) sl.onchange=e=>{state.settings.level=e.target.value;persist();cur=null;render()};
   const sn=$("#setNeed"); if(sn) sn.onchange=e=>{state.settings.need=+e.target.value;persist();render()};
   const sr=$("#setReset"); if(sr) sr.onchange=e=>{state.settings.reset=e.target.value==="1";persist()};
@@ -1519,7 +1556,7 @@ function wireSettings(){
 function applyTheme(t){ if(t) document.documentElement.setAttribute("data-theme",t); else document.documentElement.removeAttribute("data-theme"); const dark=document.documentElement.getAttribute("data-theme")==="dark"||(!document.documentElement.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches); const b=$("#btnTheme"); if(b) b.textContent=dark?"Light mode":"Dark mode"; }
 (function initTheme(){ let t=null; try{t=localStorage.getItem("collocations-500-theme");}catch(e){} applyTheme(t==="dark"||t==="light"?t:null); })();
 $("#btnTheme").addEventListener("click",()=>{ const cur=document.documentElement.getAttribute("data-theme"); const dark=cur==="dark"||(!cur&&matchMedia("(prefers-color-scheme:dark)").matches); const nt=dark?"light":"dark"; try{localStorage.setItem("collocations-500-theme",nt);}catch(e){} applyTheme(nt); });
-$("#btnSettings").addEventListener("click",()=>{ ui.settings=!ui.settings; $("#btnSettings").setAttribute("aria-expanded",ui.settings); renderSettings(); wireSettings(); });
+$("#btnSettings").addEventListener("click",()=>{ ui.settings=!ui.settings; $("#btnSettings").setAttribute("aria-expanded",ui.settings); renderSettings(); wireSettings(); if(!ui.settings)($("#blankInput")||$("#mockBlank"))?.focus(); });
 $("#btnAbout").addEventListener("click",()=>{ ui.settings=false; $("#btnSettings").setAttribute("aria-expanded",false); mockState=null; tab="about"; cur=null; render(); });
 
 /* timer */
