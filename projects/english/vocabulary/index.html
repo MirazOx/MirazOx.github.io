@@ -9,9 +9,6 @@
 <meta property="og:title" content="Vocabulary 500 — Adaptive Lexicon Trainer | Miraz Hossain">
 <meta property="og:description" content="500 high-frequency vocabulary traps with context hints, active recall, sentence clozes, decks, and a strict 5-streak permanent mastery rule.">
 <meta property="og:image" content="https://mirazhossain.com/assets/images/projects/gre-500-cover.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <script>try{var _t=localStorage.getItem("gre500_theme");if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <style>
 :root{
@@ -208,40 +205,17 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
 .suite-link{transition:color .15s ease,background .15s ease}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 </style>
-</head>
+<link rel="stylesheet" href="../lab.css"><link rel="icon" href="../book.png"></head>
 <body>
 <div class="wrap">
-<nav class="suite-bar" aria-label="TEL 500 — The English Lab 500 tools">
-  <div class="suite-inner">
-    <a href="/projects/english/" class="suite-brand">TEL 500 <span class="suite-full">· The English Lab 500</span></a>
-    <div class="suite-links">
-      <a href="/projects/english/vocabulary/" class="suite-link is-active">Vocabulary 500</a>
-      <a href="/projects/english/prepositions/" class="suite-link">Preposition 500</a>
-      <a href="/projects/english/phrasal-verbs/" class="suite-link">Phrasal Verbs 500</a>
-      <a href="/projects/english/idioms/" class="suite-link">Idioms 500</a>
-      <a href="/projects/english/collocations/" class="suite-link">Collocations 500</a>
-      <a href="/projects/english/confusables/" class="suite-link">Confusables 500</a>
-      <a href="/projects/english/articles/" class="suite-link">Articles 500</a>
-    </div>
-  </div>
-</nav>
+<nav aria-label="English Lab" class="lab-nav"><a class="lab-brand" href="/projects/english/"><i class="motif m0" aria-hidden="true"></i>The English Lab</a><details class="switch"><summary>All trainers</summary><div><a href="/projects/english/vocabulary/" aria-current="page">Vocabulary</a><a href="/projects/english/prepositions/">Prepositions</a><a href="/projects/english/phrasal-verbs/">Phrasal verbs</a><a href="/projects/english/idioms/">Idioms</a><a href="/projects/english/collocations/">Collocations</a><a href="/projects/english/confusables/">Confusables</a><a href="/projects/english/articles/">Articles</a><a href="/projects/my200/">The Speaking Lab</a></div></details></nav>
 
   <div class="timerbar" id="timerBar" hidden>
     <div class="timernum" id="timerNum" role="timer" aria-label="Session time">00:00</div>
     <div class="timerctl"><button class="ghost" id="timerPause">Pause</button><button class="ghost" id="timerReset">Reset</button></div>
   </div>
 
-  <header class="top">
-    <div>
-      <div class="series-tag">
-        <span class="kicker-pill">Module 01</span>
-        <span class="series-sep">/</span>
-        <span class="series-disc">Lexicon</span>
-      </div>
-      <h1>Vocabulary 500</h1>
-      <p style="margin:2px 0 0;font-size:13px;color:var(--ink2)">GRE vocabulary · 5-streak mastery</p>
-    </div>
-    <div class="hdrbtns">
+  <header class="top"><div class="lab-heading"><i aria-hidden="true" class="motif m0"></i><div><div class="eyebrow">500 words</div><h1>Vocabulary</h1></div></div><div class="hdrbtns">
       <button class="ghost" id="btn-theme">Dark mode</button>
       <button class="ghost" id="btn-timer" aria-pressed="false">Timer</button>
       <button class="ghost" id="btn-mode">Switch to Context Mode</button>
@@ -385,7 +359,7 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
   </section>
 
   <footer class="site-foot">
-    <span>Developed by <a href="https://mirazhossain.com/" style="color:inherit;text-decoration:underline">Miraz Hossain</a> · Part of <a href="/projects/english/" style="color:inherit;text-decoration:underline">TEL 500 Suite</a></span>
+    <span>Developed by <a href="https://mirazhossain.com/" style="color:inherit;text-decoration:underline">Miraz Hossain</a> · Part of <a href="/projects/english/" style="color:inherit;text-decoration:underline">The English Lab</a></span>
     <span>Auto-saved to this device</span>
   </footer>
 </div>
@@ -404,8 +378,9 @@ const KEY = 'gre500_v1';
 let ready = false;
 let studyMode = 'word';
 
-let theme = localStorage.getItem('gre500_theme') || 'dark';
+let theme = localStorage.getItem('gre500_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light');
 document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('btn-theme').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
 
 
 function blank(i){ return {seen:0,correct:0,wrong:0,confused:0,streak:0,mastered:false,known:false,iknow:0,last:0}; }
@@ -1067,6 +1042,7 @@ if(el('btn-next')) {
 el('btn-theme').onclick = () => {
   theme = theme === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('btn-theme').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
   localStorage.setItem('gre500_theme', theme);
 };
 
@@ -1140,5 +1116,5 @@ if(el('timerReset')) el('timerReset').onclick=()=>{ vTimer.sec=0; const n=el('ti
 // Boot
 (async function(){ load(); loadNext(); updateProg(); })();
 </script>
-</body>
+<script>try{localStorage.setItem("english-lab-last","vocabulary")}catch{}</script><script src="../menu.js"></script></body>
 </html>

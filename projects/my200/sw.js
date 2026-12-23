@@ -1,6 +1,6 @@
-const cacheName='miraz-my200-v1'
+const cacheName='miraz-my200-v2'
 const root=self.registration.scope
-const urls=['./','index.html','app.webmanifest','style.css','studio.js','devices.js','data.js','Lora_400Regular.ttf','DMSans_400Regular.ttf','DMSans_700Bold.ttf','icon192.png','icon512.png','maskable.png','qr.svg'].map(x=>new URL(x,root).href)
+const urls=['./','index.html','app.webmanifest','style.css','studio.js','devices.js','data.js','Lora_400Regular.ttf','DMSans_400Regular.ttf','DMSans_700Bold.ttf','icon192.png','icon512.png','maskable.png','qr.svg','walden.webp'].map(x=>new URL(x,root).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(urls)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('miraz-my200-')&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{

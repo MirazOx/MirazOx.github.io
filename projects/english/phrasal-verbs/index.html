@@ -9,9 +9,6 @@
 <meta property="og:image" content="https://mirazhossain.com/assets/images/projects/phrasal-verbs-cover.svg">
 <meta property="og:title" content="Phrasal Verbs 500 — Meaning, Particle & MCQ Trainer | Miraz Hossain">
 <meta property="og:description" content="500 English phrasal verbs across four frequency tiers with three test faces, random rotation, and spaced error recovery.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <script>try{var _t=localStorage.getItem("phrasalverbs-500-theme");if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <style>
 :root{
@@ -229,38 +226,16 @@ li.item:hover{border-color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 
 </style>
-</head>
+<link rel="stylesheet" href="../lab.css"><link rel="icon" href="../book.png"></head>
 
 <body>
 <div class="wrap">
-<nav class="suite-bar" aria-label="TEL 500 — The English Lab 500 tools">
-  <div class="suite-inner">
-    <a href="/projects/english/" class="suite-brand">TEL 500 <span class="suite-full">· The English Lab 500</span></a>
-    <div class="suite-links">
-      <a href="/projects/english/vocabulary/" class="suite-link">Vocabulary 500</a>
-      <a href="/projects/english/prepositions/" class="suite-link">Preposition 500</a>
-      <a href="/projects/english/phrasal-verbs/" class="suite-link is-active">Phrasal Verbs 500</a>
-      <a href="/projects/english/idioms/" class="suite-link">Idioms 500</a>
-      <a href="/projects/english/collocations/" class="suite-link">Collocations 500</a>
-      <a href="/projects/english/confusables/" class="suite-link">Confusables 500</a>
-      <a href="/projects/english/articles/" class="suite-link">Articles 500</a>
-    </div>
-  </div>
-</nav>
+<nav aria-label="English Lab" class="lab-nav"><a class="lab-brand" href="/projects/english/"><i class="motif m0" aria-hidden="true"></i>The English Lab</a><details class="switch"><summary>All trainers</summary><div><a href="/projects/english/vocabulary/">Vocabulary</a><a href="/projects/english/prepositions/">Prepositions</a><a href="/projects/english/phrasal-verbs/" aria-current="page">Phrasal verbs</a><a href="/projects/english/idioms/">Idioms</a><a href="/projects/english/collocations/">Collocations</a><a href="/projects/english/confusables/">Confusables</a><a href="/projects/english/articles/">Articles</a><a href="/projects/my200/">The Speaking Lab</a></div></details></nav>
   <div class="timerbar" id="timerBar" hidden>
     <div class="timernum" id="timerNum" role="timer" aria-label="Session time">00:00</div>
     <div class="timerctl"><button class="ghost" id="timerPause">Pause</button><button class="ghost" id="timerReset">Reset</button></div>
   </div>
-  <header class="top">
-    <div>
-      <div class="series-tag">
-        <span class="kicker-pill">Module 03</span>
-        <span class="series-sep">/</span>
-        <span class="series-disc">Particles</span>
-      </div>
-      <h1>Phrasal Verbs 500</h1>
-    </div>
-    <div class="hdrbtns"><button class="ghost" id="btnTheme">Dark mode</button><button class="ghost" id="btnTimer" aria-pressed="false">Timer</button><button class="ghost" id="btnAbout">How it works</button><button class="ghost" id="btnSettings" aria-expanded="false">Settings</button></div>
+  <header class="top"><div class="lab-heading"><i aria-hidden="true" class="motif m2"></i><div><div class="eyebrow">500 items</div><h1>Phrasal verbs</h1></div></div><div class="hdrbtns"><button class="ghost" id="btnTheme">Dark mode</button><button class="ghost" id="btnTimer" aria-pressed="false">Timer</button><button class="ghost" id="btnAbout">How it works</button><button class="ghost" id="btnSettings" aria-expanded="false">Settings</button></div>
   </header>
   <div id="settings" hidden></div>
   <div id="overview"></div>
@@ -1116,5 +1091,5 @@ $("#timerReset").addEventListener("click",()=>{ timer.sec=0; $("#timerNum").text
 render();
 
 </script>
-</body>
+<script>try{localStorage.setItem("english-lab-last","phrasal-verbs")}catch{}</script><script src="../menu.js"></script></body>
 </html>
