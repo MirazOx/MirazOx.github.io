@@ -79,7 +79,71 @@ function wording(i,text){
  }
  return 'The fixed words appear in order. Check the meaning and grammar against the examples.'
 }
+const rounds=[
+ 'Should schools make financial literacy compulsory?','How would you improve public transport where you live?','Should journalists publish images made with AI?','What makes a book worth rereading?','Is a longer working week ever justified?','Why might a student hesitate to challenge a teacher?','Should museums be free to visit?','What would make a city feel safer after dark?','When is it worth changing your mind in public?','How should a newspaper correct a serious mistake?','Is privacy worth sacrificing for convenience?','Should universities assess teamwork?','Would you trade a higher salary for more free time?','How do you decide whether to trust a stranger?','Should libraries stay open all night?','Does speaking more than one language change how you think?','Describe a habit that saves you time.','Should employers look at applicants’ social media?','Why do some public campaigns fail?','What can local reporting achieve that national news cannot?','What would make you move away from your home town?','When should a teacher let a student fail?','Why can a popular idea be difficult to question?','Does owning fewer things make life easier?'
+]
+const practiceKey=key+'-challenges',weekKey=()=>date()-((new Date().getDay()+6)%7)
+let logbook={errors:[],weeks:[],seen:[]},trial=null,trialTick
+try{Object.assign(logbook,JSON.parse(localStorage.getItem(practiceKey))||{})}catch{}
+function bookSave(){try{localStorage.setItem(practiceKey,JSON.stringify(logbook))}catch{notify('Keep this page open. Your browser blocked saving.')}}
+function toolsMenu(){
+ clearInterval(trialTick)
+ let week=logbook.weeks.find(x=>x.week===weekKey())
+ modal('Speaking challenges','<p>Use a familiar frame on a new topic, combine two ideas, or test yourself without a model.</p>'+btn('trial:1','New topic · one frame','primary wide')+btn('trial:2','Combine two frames','btn wide')+btn('trial:3','Combine three frames','btn wide')+btn('trial:0',(week?'Repeat':'Start')+' weekly test · 2 minutes','btn wide')+'<p class="small">'+(week?'Last self-check this week · '+week.score+'/3':'Weekly test available')+' · Notes stay in this browser.</p>'+(logbook.lastTransfer?'<p>Last transfer · '+logbook.lastTransfer.score+'/3</p>':'')+btn('errors','Personal error log · '+logbook.errors.filter(x=>!x.done).length+' open','btn wide')+'<h3>Weekly self-checks</h3>'+logbook.weeks.slice(0,5).map(x=>'<p>'+esc(pretty(x.day))+' · '+x.score+'/3<br>'+esc(x.q)+'</p>').join(''))
+}
+function newTrial(n){
+ clearInterval(trialTick)
+ let pool=rounds.filter(x=>!logbook.seen.includes(x))
+ if(!pool.length){pool=rounds;logbook.seen=[]}
+ const q=pool[Math.floor(Math.random()*pool.length)]
+ logbook.seen.push(q);bookSave()
+ const candidates=[...new Set([...(db.s.at==null?[]:[db.s.at]),...db.s.list,...Object.keys(db.r).map(Number),...ids])];
+ trial={q,n,picks:candidates.slice(0,n),text:'',seconds:n?60:120}
+ modal(n?'Transfer practice':'Weekly speaking test','<p>'+(n?'Study '+(n===1?'this frame':'these frames')+'. The topic appears when you start. Use each frame once.':'Answer an unseen question. State your view, explain it and give a specific example. No frames or notes will be shown.')+'</p>'+trial.picks.map(i=>'<p class="example">'+esc(cards[i][0])+'</p>').join('')+btn('beginTrial','Start · '+trial.seconds+' seconds','primary wide')+(n?btn('swapTrial','Change frames','btn wide'):'')+btn('tools','Back to challenges','plain wide'))
+}
+function beginTrial(){
+ const end=Date.now()+trial.seconds*1000
+ modal('Speak from memory','<p class="example">'+esc(trial.q)+'</p><h2 id="trialTime">'+trial.seconds+'s</h2><p>Speak aloud. Add a transcript afterwards if you want feedback.</p>'+btn('finishTrial','Finish and reflect','primary wide'))
+ clearInterval(trialTick)
+ trialTick=setInterval(()=>{const t=$('trialTime');if(!t||!$('modal').open){clearInterval(trialTick);return}const left=Math.max(0,Math.ceil((end-Date.now())/1000));t.textContent=left?left+'s':'Time is up';if(!left)clearInterval(trialTick)},250)
+}
+function finishTrial(){
+ clearInterval(trialTick)
+ modal('Self-check','<p>'+esc(trial.q)+'</p>'+trial.picks.map(i=>'<p>'+esc(cards[i][0])+'</p>').join('')+[trial.n?'I used each frame accurately.':'I stated my position clearly.','I gave a specific example.','I finished without unnecessary restarts.'].map((t,i)=>'<p><label><input type="checkbox" style="width:auto;min-height:auto" id="crit'+i+'"> '+t+'</label></p>').join('')+'<textarea id="transcript" aria-label="Optional transcript" placeholder="Optional transcript or notes"></textarea><p class="small">Copy the prompt into your coaching chat for feedback. No recording or automatic submission.</p>'+btn('copyCoach','Copy feedback prompt','btn wide')+'<p role="status" id="copyResult"></p>'+btn('saveTrial','Save self-check','primary wide'))
+}
+function errorMenu(){
+ const list=logbook.errors
+ modal('Personal error log','<label>Category<select id="errorClass"><option>Grammar</option><option>Collocation</option><option>Word choice</option><option>Pronunciation</option><option>Fluency</option></select></label><textarea id="slip" aria-label="Original wording" placeholder="What I said"></textarea><textarea id="repair" aria-label="Correction" placeholder="What I want to say"></textarea>'+btn('saveError','Save correction','primary wide')+'<p class="small">Practise the repair from memory. Saved in this browser.</p>'+list.map((e,i)=>'<div class="block"><b>'+esc(e.cat)+' · '+(e.done?'Reviewed':'Open')+'</b><p>'+esc(e.slip)+'</p><details><summary>Reveal correction</summary><p>'+esc(e.fix)+'</p></details>'+btn('resolve:'+i,e.done?'Practise again':'Mark reviewed','plain')+'</div>').join('')+btn('tools','Back to challenges','btn wide'))
+}
+function coachAction(a,j){
+ if(a==='tools')toolsMenu()
+ if(a==='trial')newTrial(j)
+ if(a==='swapTrial'){let used=trial.picks;trial.picks=ids.filter(i=>!used.includes(i)).sort(()=>Math.random()-.5).slice(0,trial.n);$('modal').querySelectorAll('.example').forEach((p,i)=>p.textContent=cards[trial.picks[i]][0])}
+ if(a==='beginTrial')beginTrial()
+ if(a==='finishTrial')finishTrial()
+ if(a==='copyCoach'){
+  let msg='Assess this spontaneous speaking answer for grammar, collocations, coherence and unnecessary restarts. Quote each error and give a natural repair. Ask me to retry on a different topic. Question — '+trial.q+'\nFrames — '+(trial.picks.map(i=>cards[i][0]).join(' / ')||'Free response')+'\nAnswer — '+($('transcript').value||'I will give this aloud.')
+  const fallback=()=>{$('copyResult').textContent=msg}
+  if(navigator.clipboard)navigator.clipboard.writeText(msg).then(()=>{$('copyResult').textContent='Copied for your coaching chat.'}).catch(fallback);else fallback()
+ }
+ if(a==='saveTrial'){
+  let score=[0,1,2].filter(k=>$('crit'+k).checked).length
+  const entry={q:trial.q,score,day:date(),week:weekKey()}
+  if(!trial.n)logbook.weeks=[entry,...logbook.weeks].slice(0,52)
+  else logbook.lastTransfer=entry
+  bookSave();toolsMenu();notify('Self-check saved · '+score+'/3')
+ }
+ if(a==='errors')errorMenu()
+ if(a==='saveError'){
+  const slip=$('slip').value.trim(),fix=$('repair').value.trim()
+  if(!slip||!fix){(!slip?$('slip'):$('repair')).focus();return}
+  logbook.errors.unshift({slip,fix,cat:$('errorClass').value,done:false});bookSave();errorMenu()
+ }
+ if(a==='resolve'){logbook.errors[j].done=!logbook.errors[j].done;bookSave();errorMenu()}
+}
+
 function practice(){let s=db.s,i=s.at,head=title('Daily practice',btn('settings',ic('settings',18)+'<span>Session settings</span>','btn','Session settings'))
+head+='<div class="row wraprow" style="margin:0 0 16px">'+btn('tools',ic('layers',17)+'Speaking challenges','btn')+btn('errors','My corrections','plain')+'</div>'
 if(i===null)return head+'<div class="grid"><div class="panel success"><div class="logo">'+ic('check',25)+'</div><h1>Session complete</h1><p>You practised '+s.finished.length+' '+(s.finished.length===1?'structure':'structures')+'. '+(ready().length?ready().length+' more due for review.':'Your next review is '+pretty(Math.min(...Object.values(db.r).map(r=>r.due)))+'.')+'</p><div id="challenge">'+challenge()+'</div>'+btn('more','Start another session','primary')+' '+btn('progress','See progress','plain')+'</div>'+queue()+'</div>'
 let k=step(i),[p,m,q,t,q2]=cards[i],prompt=k===1?q:q2,old=db.r[i]?.tries||0,hide=k===1||k===2
 if(old%2)prompt=k===1?q2:q
@@ -143,6 +207,7 @@ document.addEventListener('click',e=>{let b=e.target.closest('button[data-do]');
 if(['practice','library','progress'].includes(a)){if(a==='library'&&view!=='library'){topic=-1;kind='all';query=''}view=a;render()}
 if(a==='bonus'){view='library';topic=20;query='';kind='all';render()}
 if(a==='trainBonus'){if(s.list.length===10&&s.list[0]===200&&s.at!==null){view='practice';render()}else newSession(bonus)}
+coachAction(a,j)
 if(a==='help')help()
 if(a==='devices')devices()
 if(a==='transfer')transfer()
@@ -152,7 +217,7 @@ if(a==='selectBackup')$('backup').click()
 if(a==='install')installApp()
 if(a==='copyLink')copyLink(b)
 if(a==='settings')settings()
-if(a==='close'){stop();d.close()}
+if(a==='close')clearInterval(trialTick);if(a==='close'){stop();d.close()}
 if(a==='apply'){let mode=$('mode').value;if(!plan(mode).length){$('warn').textContent=mode==='saved'?'Bookmark a structure in the library first.':'No reviews are due. Try a daily mix.';return}
 db.mode=mode;db.len=+$('len').value;db.limit=+$('limit').value;d.close();newSession(plan())}
 if(a==='more'){let a=plan();newSession(a.length?a:plan('mix'))}

@@ -46,3 +46,35 @@ body .wrap{padding-inline:15px}.lab-nav{margin-bottom:16px}header.top{gap:14px;m
 
 nav.tabs{overflow-y:hidden;scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}
 @media(max-width:440px){nav.tabs{flex-wrap:wrap;column-gap:0}nav.tabs button{font-size:14px;padding-inline:7px;flex:auto}}
+
+.lab-brand .motif{background:url(lab.svg) center/contain no-repeat;mix-blend-mode:normal;box-shadow:none}
+.motif.m0{background:url(gre.svg) center/contain no-repeat;mix-blend-mode:normal;box-shadow:none}
+.lab-brand .motif.m0{background-image:url(lab.svg)}
+.labCTA,.labLink,.toolBtn,.labBox button,.grePanel select{font:600 15px/1.35 var(--sans);min-height:43px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);color:var(--brand);background:var(--card);cursor:pointer;letter-spacing:normal;text-transform:none}
+.labCTA,.labBox button.labCTA,.hub .labCTA,.answerLine .labCTA{background:var(--brand);color:var(--brand-text);border-color:transparent}
+.labLink,.labBox .labLink{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.labBar,.daily,.labFlex,.answerLine{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.labBar{margin:0 0 14px;justify-content:space-between}.labBar button,.labBar a{font:600 14px var(--sans);color:var(--brand);background:transparent;cursor:pointer;border:none;text-decoration:underline;text-underline-offset:3px;min-height:36px;padding:4px 0;text-transform:none;letter-spacing:0}
+.daily{padding:20px 0;border-bottom:1px solid var(--line);gap:14px 22px}
+.daily>div:first-child{flex:1 1 280px}.daily strong{font:400 26px var(--serif);letter-spacing:-.8px}
+.daily p,.labMuted,.labBox small,.grePanel p{font:400 15px/1.55 var(--sans);color:var(--ink2);margin:6px 0}
+.labBox,.grePanel{box-sizing:border-box;border:1px solid var(--line);padding:clamp(16px,4vw,32px);border-radius:18px;font:400 16px/1.6 var(--sans);background:var(--card);color:var(--ink);text-align:left}
+.labBox{width:min(620px,94vw);max-height:89vh;overflow:auto;box-shadow:0 20px 100px #081f2744;margin:auto}
+.labBox::backdrop{background:#02191295;backdrop-filter:blur(4px)}
+.labBox *{box-sizing:border-box}.labBox h2{font:400 28px/1.25 var(--serif);margin:0 0 10px}.labBox .labTop{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.labBox p{margin:12px 0}.labBox .labQ{font:400 clamp(19px,3vw,23px)/1.65 var(--serif);margin:15px 0 20px;overflow-wrap:anywhere}
+.labBox .labTop button{padding:5px 12px}.labBox input,.labBox textarea,.answerLine input{display:inline-block;background:var(--paper);border:1px solid var(--brand-border);border-radius:9px;font:400 17px var(--sans);padding:10px;color:var(--ink);min-width:0;max-width:100%;width:100%}
+.labBox input.short{width:7em;margin:2px 0}.labBox input.article{width:4em}
+.labBox article,.compare p{padding:12px 0;border-bottom:1px solid var(--line);font-family:var(--sans);overflow-wrap:anywhere}
+.labBox article p{margin:3px 0}.labBox button:disabled{opacity:.6}.labBox .correctLine{border-left:4px solid var(--brand);padding-left:12px}.labBox .wrongLine{border-left:4px solid #c26a39;padding-left:12px}
+.hub .trainer .labMuted{font-size:14px;color:var(--brand);margin-top:auto;padding-top:9px}
+.grePanel{padding:14px 18px;margin:10px 0}.grePanel summary{font-weight:600;cursor:pointer}.grePanel label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}.grePanel select{max-width:100%}.answerLine{margin:16px 0}.answerLine input{flex:1 1 180px}.answerLine+p{font-size:16px;color:var(--ink2)}
+#q-word{line-height:1.4;overflow-wrap:anywhere}#q-ex,#q-def{font-size:17px;line-height:1.55}#q-flash{height:auto;min-height:25px;line-height:1.6}
+#q-mcq .mcq-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#q-mcq .mcq-btn{overflow-wrap:anywhere;white-space:normal;text-transform:none;letter-spacing:0;font:500 17px var(--sans)}
+#q-mcq .correct{outline:2px solid #31915e}#q-mcq .wrong{outline:2px solid #ce5944}
+@media(max-width:530px){.daily>.labFlex{width:100%}.daily button{flex:auto}.labBar button,.labBar a{font-size:14px}.labBar{gap:5px 12px}.grePanel select{width:100%}#q-mcq .mcq-opts{grid-template-columns:1fr}.labBox h2{font-size:23px}}
+.hub .trainer{display:flex;flex-direction:column;align-items:flex-start}
+.labBar{margin-top:-6px}
+.labBox .labQ input{line-height:1.25}
+input.blank{max-width:95%}
+.labBox .labQ,.trainer,.labBar,.compare{overflow-wrap:anywhere}

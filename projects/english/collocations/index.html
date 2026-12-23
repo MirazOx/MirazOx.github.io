@@ -211,7 +211,7 @@ li.item:hover{border-color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 
 </style>
-<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="../lab.css?v=6">
 <style>
 .stage{margin-left:auto;color:var(--brand);font:700 14px var(--sans)}
 .missing{display:inline-block;min-width:4.35em;line-height:1;color:transparent;border-bottom:2px solid var(--brand);vertical-align:baseline;user-select:none}
@@ -225,11 +225,11 @@ li.item:hover{border-color:var(--ink2)}
 .slot{max-width:100%}.slot.bad{white-space:normal;overflow-wrap:anywhere}.slot.bad ins{position:static;display:inline-block;transform:none;margin-left:.45em;color:var(--green);font-size:1em}.slot.bad ins:after{display:none}
 input.blank{width:9ch;max-width:100%;border-color:var(--brand);border-radius:4px 4px 0 0}
 @media(max-width:560px){.opts{grid-template-columns:1fr;gap:8px}.opts .opt{padding:10px 14px;min-height:48px}.actions{gap:8px 12px}.stage{font-size:13px}.practiceBar{gap:6px 12px}.sub{margin-top:8px}.card .sentence{font-size:23px}.meta{margin-bottom:10px}}
-</style><link rel="icon" href="../book.png"></head>
+</style><link rel="icon" href="../lab.svg"></head>
 
 <body>
 <div class="wrap">
-<nav aria-label="English Lab" class="lab-nav"><a class="lab-brand" href="/projects/english/"><i class="motif m0" aria-hidden="true"></i>The English Lab</a><details class="switch"><summary>All trainers</summary><div><a href="/projects/english/vocabulary/">Vocabulary</a><a href="/projects/english/prepositions/">Prepositions</a><a href="/projects/english/phrasal-verbs/">Phrasal verbs</a><a href="/projects/english/idioms/">Idioms</a><a href="/projects/english/collocations/" aria-current="page">Collocations</a><a href="/projects/english/confusables/">Confusables</a><a href="/projects/english/articles/">Articles</a><a href="/projects/my200/">The Speaking Lab</a></div></details></nav>
+<nav aria-label="English Lab" class="lab-nav"><a class="lab-brand" href="/projects/english/"><i class="motif m0" aria-hidden="true"></i>The English Lab</a><details class="switch"><summary>All trainers</summary><div><a href="/projects/english/vocabulary/">GRE Vocabulary</a><a href="/projects/english/prepositions/">Prepositions</a><a href="/projects/english/phrasal-verbs/">Phrasal verbs</a><a href="/projects/english/idioms/">Idioms</a><a href="/projects/english/collocations/" aria-current="page">Collocations</a><a href="/projects/english/confusables/">Confusables</a><a href="/projects/english/articles/">Articles</a><a href="/projects/my200/">The Speaking Lab</a></div></details></nav>
   <div class="timerbar" id="timerBar" hidden>
     <div class="timernum" id="timerNum" role="timer" aria-label="Session time">00:00</div>
     <div class="timerctl"><button class="ghost" id="timerPause">Pause</button><button class="ghost" id="timerReset">Reset</button></div>
@@ -748,12 +748,15 @@ const BANK = [
 {"id":"VN418","lv":"E","pattern":"VN","ph":"catch a glimpse","trap":"catch","accept":["catch"],"node":"a glimpse","gap":"We hoped to ___ a glimpse of the queen.","mcq":["make","hold","earn"],"note":"catch a glimpse (of)."},
 {"id":"VN419","lv":"M","pattern":"VN","ph":"meet a standard","trap":"meet","accept":["meet","reach","maintain","satisfy"],"node":"a standard","gap":"The food must ___ safety standards.","mcq":["do","earn","draw"],"note":"meet/reach/maintain a standard."}
 ];
+const subject="collocations";
 const BY = Object.fromEntries(BANK.map(b => [b.id, b]));
 const LV = {E:"Easy", M:"Medium", H:"Hard", X:"Difficult"};
 const LVORDER = ["E","M","H","X"];
 const DAY = 86400000, INT = [3, 10, 30];
+let pauseData={},pauseRaw;
+const paused=id=>{try{const x=localStorage.getItem('lab-flags');if(x!==pauseRaw){pauseData=JSON.parse(x||'{}');pauseRaw=x}return !!pauseData['collocations/'+id]}catch{return false}};
 const KEY = "collocations-500-v1";
-const DEFAULTS = {need:3, reset:true, level:"all", typingOnly:false};
+const DEFAULTS = {need:3, reset:true, level:"all", typingOnly:false, choiceOnly:false, whole:false};
 const fresh = () => ({v:1, upd:0, settings:{...DEFAULTS}, q:{}, streak:{count:0,last:""}, mocks:[]});
 
 /* ---------- storage ---------- */
@@ -834,7 +837,7 @@ const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = r
 const fmtDate = ts => ts ? new Date(ts).toLocaleDateString(undefined,{day:"numeric",month:"short"}) : "";
 const rel = ts => { if(!ts) return ""; const d=Date.now()-ts; if(d<60000) return "just now"; if(d<3600000){ const m=Math.floor(d/60000); return m+(m===1?" min ago":" mins ago"); } const h=Math.floor(d/3600000); if(h<24) return h+(h===1?" hour ago":" hours ago"); const dd=Math.floor(d/86400000); if(dd===1) return "yesterday"; if(dd<30) return dd+" days ago"; return "on "+fmtDate(ts); };
 const need = () => state.settings.need;
-const inLevel = b => { const l = state.settings.level; return l==="all" || b.lv===l; };
+const inLevel = b => { if(paused(b.id))return false;const l = state.settings.level; return l==="all" || b.lv===l; };
 const isDue = r => r && r.st==="fixed" && r.due && r.due <= Date.now();
 const PAT={"VN":"verb+noun","AN":"adj+noun","VAdv":"verb+adverb","AdvA":"adverb+adj","NN":"noun+noun","VP":"verb+prep"};
 const tagHtml = b => '<span class="tag '+b.lv+'">'+LV[b.lv]+'</span>' + (b.pattern? ' <span class="tag reg">'+esc(PAT[b.pattern]||b.pattern)+'</span>':'');
@@ -842,8 +845,8 @@ const pips = n => '<span class="pips" aria-hidden="true">' + Array.from({length:
 
 const poolNew    = () => BANK.filter(b => inLevel(b) && !state.q[b.id]);
 const poolReview = () => BANK.filter(b => inLevel(b) && learned(state.q[b.id]));
-const poolErr    = () => BANK.filter(b => state.q[b.id] && state.q[b.id].st === "err");
-const poolDue    = () => BANK.filter(b => isDue(state.q[b.id]));
+const poolErr    = () => BANK.filter(b => !paused(b.id)&&state.q[b.id] && state.q[b.id].st === "err");
+const poolDue    = () => BANK.filter(b => !paused(b.id)&&isDue(state.q[b.id]));
 const poolFix    = () => poolErr().concat(poolDue());
 
 /* ---------- Collocate MCQ: pick the word that collocates ---------- */
@@ -880,21 +883,33 @@ function pickNext(){
   }else{
     const waiting=pending();
     const nextRecall=waiting.find(b=>b.id!==lastId);
-    if(nextRecall)return build(nextRecall,"practice","gap");
+    if(nextRecall)return build(nextRecall,"practice",state.settings.choiceOnly?"collocate":"gap");
     pool=poolNew();mode="practice";face=state.settings.typingOnly?"gap":"collocate";
-    if(!pool.length && waiting.length)return build(waiting[0],mode,"gap");
+    if(!pool.length && waiting.length)return build(waiting[0],mode,state.settings.choiceOnly?"collocate":"gap");
   }
   if(!pool.length)return null;
   if(pool.length>1)pool=pool.filter(b=>b.id!==lastId);
   const b=pool[rand(pool.length)],r=state.q[b.id];
   if(tab==="fix")mode=r.st==="err"?"fix":"recheck";
   else if(reviewMode&&isDue(r))mode="reviewDue";
-  return build(b,mode,face);
+  return build(b,mode,state.settings.choiceOnly?"collocate":face);
+}
+
+function exercise(b,face,mode){
+ const whole=face==="gap" && ["phrasal-verbs","idioms"].includes(subject) &&
+ (state.settings.whole || (mode==="recheck"&&!state.settings.typingOnly && state.q[b.id]?.stage===1));
+ if(whole)return {whole:true,q:"___",target:b.ph,a:[norm(b.ph)]};
+ return {q:b.gap,target:b.trap,a:acceptSet(b)};
+}
+function cue(c,b){
+ if(c.whole)return '<p class="sub">Recall the complete dictionary form · '+b.ph.split(" ").length+' words</p><p class="pair">'+esc(b.mean)+'</p>';
+ if(subject==="idioms"||subject==="phrasal-verbs")return '<p class="sub">Intended meaning · '+esc(b.mean)+'</p>';
+ return "";
 }
 
 function build(b,mode,face){
   return {mode,id:b.id,face,phase:"ask",chosen:null,typed:"",ok:null,
-    q:b.gap,a:acceptSet(b),options:face==="collocate"?makeCollocateOptions(b):[]};
+    ...exercise(b,face,mode),options:face==="collocate"?makeCollocateOptions(b):[]};
 }
 
 function recordFor(b,ok){
@@ -903,10 +918,10 @@ function recordFor(b,ok){
 function schedule(r){
   r.st="fixed";r.fixedAt=Date.now();r.stage=0;r.due=r.fixedAt+INT[0]*DAY;
 }
-function applyResult(b, ok, typed, mode){
+function applyResult(b, ok, typed, mode,choice=false){
   const r=recordFor(b,ok),out={};
   r.att++;state.lastSeen=Date.now();
-  if(mode!=="mock" && r.firstRecall==null)r.firstRecall=ok;
+  if(!choice && mode!=="mock" && r.firstRecall==null)r.firstRecall=ok;
   if(!ok){
     r.miss++;r.lastMiss=Date.now();
     if(typed && !r.wrong.includes(typed)) r.wrong.push(typed);
@@ -935,15 +950,20 @@ function gradeGap(c,pass=false){
   if(c.phase!=="ask")return;
   const typed=norm(c.typed);
   if(!typed&&!pass){$("#blankInput")?.focus();return}
-  c.ok=!!typed && c.a.includes(typed);c.phase="done";
+  c.ok=!!typed && c.a.includes(typed);window.labTrack?.(c.id,c.ok);c.phase="done";
   Object.assign(c,applyResult(BY[c.id],c.ok,c.typed.trim(),c.mode));
   touchStreak();persist();render();
 }
 function chooseMcq(c,idx){
   if(c.phase!=="ask"||!c.options[idx])return;
   const b=BY[c.id],o=c.options[idx];
-  c.chosen=idx;c.ok=o.ok;c.phase="done";
+  c.chosen=idx;c.ok=o.ok;window.labTrack?.(c.id,c.ok);c.phase="done";
   const r=recordFor(b,o.ok);
+  if(state.settings.choiceOnly){
+    if(r.firstChoice==null)r.firstChoice=o.ok;
+    Object.assign(c,applyResult(b,o.ok,o.ok?"":o.t,c.mode,true));
+    touchStreak();persist();render();return;
+  }
   if(r.firstChoice==null)r.firstChoice=o.ok;
   state.lastSeen=Date.now();
   if(o.ok)r.att++;
@@ -965,7 +985,7 @@ function blankedHtml(q, typed, state2, answer, inputId){
   let mid;
   if(state2==="ok"){ mid = '<span class="slot ok">'+esc(typed)+'</span>'; }
   else if(state2==="bad"){ mid = '<span class="slot bad"><del>'+esc(typed||"—")+'</del><ins>'+esc(answer)+'</ins></span>'; }
-  else { mid = '<span class="slot"><input class="blank" aria-label="Missing word or phrase" maxlength="70" id="'+(inputId||"blankInput")+'" autocomplete="off" autocapitalize="none" spellcheck="false" value="'+esc(typed)+'"></span>'; }
+  else { mid = '<span class="slot"><input class="blank" aria-label="Missing word or phrase" maxlength="100" id="'+(inputId||"blankInput")+'" autocomplete="off" autocapitalize="none" spellcheck="false" value="'+esc(typed)+'"></span>'; }
   return pre + mid + post;
 }
 
@@ -980,8 +1000,8 @@ function choiceSentence(b,done){
 }
 function renderQuestion(){
   const c=cur,b=BY[c.id],r=state.q[c.id],done=c.phase==="done",mcq=c.face==="collocate";
-  const stage=mcq?"1 · Choose":r?.st==="err"?"Recall · "+(r.streak||0)+" of "+need():isDue(r)?"Spaced recall":c.mode==="review"?"Review":state.settings.typingOnly?"Typing only":"2 · Recall";
-  let body='<div class="meta">'+tagHtml(b)+'<b class="stage">'+stage+'</b></div>';
+  const stage=mcq?(state.settings.choiceOnly?"Multiple choice":"1 · Choose"):r?.st==="err"?"Recall · "+(r.streak||0)+" of "+need():isDue(r)?"Spaced recall":c.mode==="review"?"Review":state.settings.typingOnly?"Typing only":"2 · Recall";
+  let body='<div class="meta">'+tagHtml(b)+'<b class="stage">'+stage+'</b></div>'+cue(c,b);
   if(mcq){
     body+=choiceSentence(b,done);
     if(!done)body+='<p class="sub">Choose the word that best completes the sentence.</p>';
@@ -989,23 +1009,33 @@ function renderQuestion(){
       const flag=done?(o.ok?" correct":i===c.chosen?" wrong":""):"";
       return '<button class="opt'+flag+'" data-mcq="'+i+'"'+(done?" disabled":"")+'><kbd>'+String.fromCharCode(65+i)+'</kbd><span>'+esc(o.t)+'</span>'+(flag?'<b>'+(o.ok?'✓':'✕')+'</b>':'')+'</button>';
     }).join("")+'</div>';
-    if(!done)body+='<div class="actions"><button class="link" id="btnRecall">Try without options</button><button class="link" id="btnSkip">Skip</button>'+knowBtn()+'</div>';
+    if(!done)body+='<div class="actions">'+(state.settings.choiceOnly?'':'<button class="link" id="btnRecall">Try without options</button>')+'<button class="link" id="btnSkip">Skip</button>'+knowBtn()+'</div>';
   }else{
-    if(!done)body+='<p class="sub">Type the missing word or phrase from memory.</p>';
-    body+='<p class="sentence">'+blankedHtml(c.q,c.typed,done?(c.ok?"ok":"bad"):null,b.trap)+'</p>';
+    if(!done&&!c.whole)body+='<p class="sub">Type the missing word or phrase from memory.</p>';
+    body+='<p class="sentence">'+blankedHtml(c.q,c.typed,done?(c.ok?"ok":"bad"):null,c.target||b.trap)+'</p>';
     if(!done)body+='<div class="actions"><button class="btn" id="btnCheck">Check</button><button class="link" id="btnPass">Show answer</button><button class="link" id="btnSkip">Skip</button></div>';
   }
   return '<div class="card">'+body+(done?feedbackHtml(c):"")+'</div>';
 }
 function explanation(b){
+  if(b.vs){
+    const words=b.vs.split(/ *\/ */), defs=b.vsmean.split(/ +\/ +/);
+    const lines=words.length===defs.length?words.map((w,i)=>[w,defs[i]]):[[b.vs,b.vsmean]];
+    return '<div class="compare">'+[[b.ph,b.mean],...lines].map(([w,d])=>'<p><b>'+esc(w)+'</b> · '+esc(d)+'</p>').join("")+'</div>'+(b.vsex?'<p class="reason">'+esc(b.vsex)+'</p>':'')+'<p class="reason">'+esc(b.note)+'</p>';
+  }
+  if(b.mean){
+    let related=subject==="phrasal-verbs"?BANK.find(x=>x.ph===b.ph&&x.id!==b.id):null;
+    const use=b.reg==="informal"?"Best in conversation. In formal writing, use the plain meaning.":b.reg==="dated"?"Recognise this in older texts. Prefer the plain meaning in everyday speech.":b.reg==="literary"?"Useful in essays or features if the audience knows the reference.":subject==="idioms"?"For straight news, prefer the literal meaning. Try this phrase in conversation or a feature.":"";
+    return '<p class="pair">'+esc(b.ph)+'</p><p>'+esc(b.mean)+'</p><p class="reason">'+esc(b.gap.replace("___",b.trap))+'</p>'+(b.note?'<p>'+esc(b.note)+'</p>':'')+(related?'<p><b>Another meaning</b> · '+esc(related.mean)+'<br>'+esc(related.gap.replace("___",related.trap))+'</p>':'')+(use?'<p class="reason">'+use+'</p>':'');
+  }
   const others=b.accept.filter(t=>norm(t)!==norm(b.trap));
   return '<p class="pair">'+esc(b.ph)+'</p>'+(b.note?'<p class="reason">'+esc(b.note)+'</p>':'')+
     (others.length?'<p class="reason">Other accepted answers include <b>'+esc(others.join(", "))+'</b>.</p>':'');
 }
 function feedbackHtml(c){
-  const b=BY[c.id],r=state.q[c.id],mcq=c.face==="collocate";
-  let msg=c.ok?'Correct.':!mcq && c.typed.trim()?'That answer is outside the practice list.':'Review the pairing.';
-  if(c.ok&&!mcq && norm(c.typed)!==norm(b.trap))msg="Accepted alternative.";
+  const b=BY[c.id],r=state.q[c.id],mcq=c.face==="collocate"&&!state.settings.choiceOnly;
+  let msg=c.ok?'Correct.':c.face==="gap" && c.typed.trim()?'That answer is outside the practice list.':'Review the pairing.';
+  if(c.ok&&c.face==="gap" && norm(c.typed)!==norm(c.target||b.trap))msg="Accepted alternative.";
   let h='<div role="status" class="fb '+(c.ok?"ok":"bad")+'"><strong>'+msg+'</strong>'+explanation(b);
   if(mcq)h+='<p>Read the completed sentence once. Then hide the choices and type the missing part.</p>';
   else if(c.passed)h+='<p>'+(r.due?'Next review on '+fmtDate(r.due)+'.':'All three spaced reviews passed.')+'</p>';
@@ -1048,12 +1078,12 @@ function mockPool(){
   return BANK.filter(b => inLevel(b) && !(state.q[b.id] && state.q[b.id].known));
 }
 function buildMockQuestion(b){
-  const face = state.settings.typingOnly || rand(2)===0 ? "gap" : "mcq";
+  const face = state.settings.choiceOnly?"mcq":state.settings.typingOnly || rand(2)===0 ? "gap" : "mcq";
   if(face==="gap"){
-    const g = gapSentence(b);               // accept-set
-    return {id:b.id, face:"gap", q:g.q, a:g.a, typed:"", ok:null};
+    const g = exercise(b,"gap","mock");               // accept-set
+    return {id:b.id, face:"gap", ...g, typed:"", ok:null};
   }
-  return {id:b.id, face:"mcq", q:b.gap, options:makeCollocateOptions(b), chosen:null, ok:null};
+  return {id:b.id, face:"mcq", ...exercise(b,"mcq","mock"), options:makeCollocateOptions(b), chosen:null, ok:null};
 }
 function generateMock(){
   const pool = shuffle(mockPool());
@@ -1084,7 +1114,7 @@ function finishMock(){
   mockState.done = true;
   // feed wrong answers into the Fix queue (mark as error so they resurface)
   for(const q of mockState.qs){
-    if(!q.ok){
+    window.labTrack?.(q.id,q.ok);if(!q.ok&&!paused(q.id)){
       const b = BY[q.id];
       applyResult(b,false,q.face==="mcq"?q.options[q.chosen].t:q.typed.trim(),"mock");
     }
@@ -1104,7 +1134,7 @@ function renderMock(){
     const n = Math.min(MOCK_N, pool);
     return '<div class="empty">'
       +'<h2>Mock test</h2>'
-      +'<p>A fresh set of '+MOCK_N+' questions, reshuffled every time you generate one \u2014 no fixed paper. '+(state.settings.typingOnly?'Type every answer from memory':'Practise both typing and multiple choice')+' using the <b>'+(state.settings.level==="all"?"whole bank":LV[state.settings.level]+" tier")+'</b>. Wrong answers are added to your Fix queue.</p>'
+      +'<p>A fresh set of '+MOCK_N+' questions, reshuffled every time you generate one \u2014 no fixed paper. '+(state.settings.choiceOnly?"Choose every answer":state.settings.typingOnly?'Type every answer from memory':'Practise both typing and multiple choice')+' using the <b>'+(state.settings.level==="all"?"whole bank":LV[state.settings.level]+" tier")+'</b>. Wrong answers are added to your Fix queue.</p>'
       +(pool<MOCK_N?'<p class="hint">Only '+pool+' words available in this tier, so the test will have '+n+' questions. Switch tier in Settings for a full set.</p>':'')
       +'<div class="actions"><button class="btn" id="mockGen"'+(pool===0?' disabled':'')+'>Generate a '+n+'-question test</button></div>'
       +'</div>';
@@ -1115,12 +1145,13 @@ function renderMock(){
   let h = '<div class="chips"><b>Mock test</b> \u00b7 question '+(i+1)+' of '+total+'</div>';
   h += '<div class="prog" style="margin-bottom:14px"><i style="width:'+Math.round(i/total*100)+'%"></i></div>';
   h += '<div class="card"><div class="meta">'+tagHtml(b)+'<span style="margin-left:auto" class="hint">'+(q.face==="gap"?"Type the collocate":"Choose the collocate")+'</span></div>';
+  h+=cue(q,b);
   if(q.face==="gap"){
     if(q.ok===null){
       h += '<p class="sentence">'+blankedHtml(q.q, q.typed, null, null, "mockBlank")+'</p>';
       h += '<div class="actions"><button class="btn" id="mockCheck">Answer</button></div>';
     }else{
-      h += '<p class="sentence">'+blankedHtml(q.q, q.typed, q.ok?"ok":"bad", b.trap)+'</p>';
+      h += '<p class="sentence">'+blankedHtml(q.q, q.typed, q.ok?"ok":"bad", q.target||b.trap)+'</p>';
       h += mockFeedback(q,b);
     }
   }else{
@@ -1258,9 +1289,9 @@ function practiceHead(){
           + '<button class="btn" id="btnPdf">Download PDF worksheet</button>'
           + '<span class="hint" id="pdfMsg">'+errs.length+' error'+(errs.length===1?'':'s')+' logged'+(recent?' · most recent '+rel(recent):'')+' · gap-fill sheet with answer key.</span></div>';
     }
-    return bar+'<p class="section-note">Type missed pairings correctly '+need()+' times to recover them. Review them from memory after 3, 10 and 30 days.</p>';
+    return bar+'<p class="section-note">Answer missed questions correctly '+need()+' times to recover them. Review them from memory after intervals of 3, 10 and 30 days.</p>';
   }
-  const n=pending().length,due=poolDue().length;
+  const n=state.settings.choiceOnly?0:pending().length,due=poolDue().length;
   const lab=reviewMode?"Review learned":cur.face==="collocate"?"Choose in context":"Recall from memory";
   return '<div class="chips practiceBar"><b>'+lab+'</b>'
     +(state.settings.level==='all'?'':' · '+LV[state.settings.level])
@@ -1324,7 +1355,7 @@ function renderInsights(){
     const rows=Object.values(state.q).filter(r=>typeof r[key]==='boolean');
     return rows.length?rows.filter(r=>r[key]).length+' / '+rows.length:'No attempts yet';
   };
-  h+='<div class="panel"><h2>First attempts</h2><p>Correct with choices · <b>'+rate('firstChoice')+'</b></p><p>Correct from memory · <b>'+rate('firstRecall')+'</b></p><p class="hint">Each pairing counts once per step. Earlier sessions without step data are excluded.</p></div>';
+  h+='<div class="panel"><h2>First attempts</h2><p>Correct with choices · <b>'+rate('firstChoice')+'</b></p><p>Correct from memory · <b>'+rate('firstRecall')+'</b></p><p class="hint">Each item counts once per step. Earlier sessions without step data are excluded.</p></div>';
   // per-tier mastery
   h += '<div class="panel"><h2>Mastery by tier</h2>';
   for(const lv of LVORDER){
@@ -1361,13 +1392,14 @@ function renderInsights(){
 
 /* ---------- About ---------- */
 function renderAbout(){
+  if(state.settings.choiceOnly)return '<div class="card"><h2>MCQ only</h2><p>Choose an answer for each sentence, including reviews and tests. Correct choices schedule further practice. Insights tracks recognition separately from typed recall.</p></div>';
   const typing=state.settings.typingOnly;
   return '<div class="card"><h2>'+(typing?'Typing only':'Choose, then recall')+'</h2><div class="info-grid">'
     +(typing
       ? '<div class="info-card"><h3>Type from memory</h3><p>Read the sentence and type the missing word or phrase. Press Enter or Check. Use Show answer to send a difficult item to Fix.</p></div>'
       : '<div class="info-card"><h3>Choose in context</h3><p>Select the best of four words. Then use “Type from memory” to hide the choices and fill the same gap, or “Practise later” to save it.</p></div>')
     +'<div class="info-card"><h3>Answer format</h3><p>In Settings, choose “Typing only” to skip choices in practice and mock tests. Choose “Choose, then type” to bring them back.</p></div>'
-    +'<div class="info-card"><h3>Review</h3><p>Correct recall schedules reviews after 3, 10 and 30 days. After a miss, get '+need()+' correct recalls in Fix to restart that schedule.</p></div>'
+    +'<div class="info-card"><h3>Review</h3><p>Correct recall schedules reviews after intervals of 3, 10 and 30 days. After a miss, get '+need()+' correct recalls in Fix to restart that schedule.</p></div>'
     +'<div class="info-card"><h3>Check your progress</h3><p>Insights separates first choices from first typed attempts. Mock tests add misses to Fix. Typed answers are matched against a list, so other valid wording may be missing.</p></div></div></div>';
 }
 
@@ -1377,9 +1409,11 @@ function renderSettings(){
   s.innerHTML = '<div class="panel">'
   +'<h2>Settings</h2>'
   +'<div class="row"><label for="setFormat">Answer format</label><select id="setFormat" aria-describedby="formatHint">'
-    +opt("guided",state.settings.typingOnly?"":"guided","Choose, then type")
+    +opt("guided",state.settings.typingOnly||state.settings.choiceOnly?"":"guided","Choose, then type")
     +opt("typing",state.settings.typingOnly?"typing":"","Typing only")
+    +opt("choice",state.settings.choiceOnly?"choice":"","MCQ only")
   +'</select></div>'
+  +(["idioms","phrasal-verbs"].includes(subject)?'<div class="row"><label><input type="checkbox" id="whole" '+(state.settings.whole?"checked":"")+'> Type the full expression from its meaning</label></div>':'')
   +'<p id="formatHint" class="hint">Typing only skips multiple choice in practice and mock tests. This setting is saved in this browser.</p>' 
 
   +'<div class="row"><label for="setLevel">Tier</label><select id="setLevel">'
@@ -1517,11 +1551,14 @@ function wireChrome(){
   document.querySelectorAll("[data-unknow]").forEach(b=>b.addEventListener("click",()=>{ unmarkKnown(b.dataset.unknow); renderBrowseOnly(); }));
   document.querySelectorAll("[data-btoggle]").forEach(b=>b.addEventListener("click",()=>{ const lv=b.dataset.btoggle; browse.open[lv]=!(browse.open[lv]!==false); renderBrowseOnly(); }));
 }
-function changeFormat(typingOnly){
-  if(state.settings.typingOnly===typingOnly)return;
+function changeFormat(format){
+  const typingOnly=format==="typing", choiceOnly=format==="choice";
+  state.settings.choiceOnly=choiceOnly;
   state.settings.typingOnly=typingOnly;
   // Keep the same sentence. Never count a format change as an attempt.
-  if(cur && cur.face==="collocate" && typingOnly){
+  if(cur && choiceOnly && cur.phase==="ask"){
+    cur=build(BY[cur.id],cur.mode,"collocate");
+  }else if(cur && cur.face==="collocate" && typingOnly){
     cur=build(BY[cur.id],state.q[cur.id]?.st==="err"?"retry":"practice","gap");
   }else if(cur && cur.face==="gap" && cur.phase==="ask"){
     cur.typed=$("#blankInput")?.value ?? cur.typed;
@@ -1532,7 +1569,7 @@ function changeFormat(typingOnly){
     const q=mockState.qs[mockState.i];
     if(q.face==="gap" && q.ok===null)q.typed=$("#mockBlank")?.value ?? q.typed;
     mockState.qs=mockState.qs.map((item,i)=>{
-      if(item.ok!==null || i<mockState.i || (i===mockState.i && item.typed))return item;
+      if(item.ok!==null || i<mockState.i || (!choiceOnly && i===mockState.i && item.typed))return item;
       if(typingOnly && item.face==="gap")return item;
       return buildMockQuestion(BY[item.id]);
     });
@@ -1542,7 +1579,12 @@ function changeFormat(typingOnly){
   $("#setFormat")?.focus({preventScroll:true});
 }
 function wireSettings(){
-  const sf=$("#setFormat"); if(sf)sf.onchange=e=>changeFormat(e.target.value==="typing");
+  const sf=$("#setFormat"); if(sf)sf.onchange=e=>changeFormat(e.target.value);
+  const whole=$("#whole");if(whole)whole.onchange=e=>{
+    state.settings.whole=e.target.checked;
+    if(cur?.face==="gap"&&cur.phase==="ask")cur=build(BY[cur.id],cur.mode,"gap");
+    persist();render()
+  };
   const sl=$("#setLevel"); if(sl) sl.onchange=e=>{state.settings.level=e.target.value;persist();cur=null;render()};
   const sn=$("#setNeed"); if(sn) sn.onchange=e=>{state.settings.need=+e.target.value;persist();render()};
   const sr=$("#setReset"); if(sr) sr.onchange=e=>{state.settings.reset=e.target.value==="1";persist()};
@@ -1569,8 +1611,9 @@ $("#timerPause").addEventListener("click",()=>{ timer.run=!timer.run; $("#timerB
 $("#timerReset").addEventListener("click",()=>{ timer.sec=0; $("#timerNum").textContent="00:00"; });
 
 /* boot */
+if(location.hash==="#fix")tab="fix";
 render();
 
 </script>
-<script>try{localStorage.setItem("english-lab-last","collocations")}catch{}</script><script src="../menu.js"></script></body>
+<script>try{localStorage.setItem("english-lab-last","collocations")}catch{}</script><script src="../menu.js?v=6" data-subject="collocations"></script></body>
 </html>

@@ -4,18 +4,19 @@
 <meta name="description" content="Practise English with seven vocabulary and grammar trainers, 3,500 items and 210 speaking patterns.">
 <link rel="canonical" href="https://mirazhossain.com/projects/english/">
 <meta property="og:title" content="The English Lab"><meta property="og:image" content="https://mirazhossain.com/projects/my200/walden.webp">
-<link rel="icon" href="book.png"><link rel="stylesheet" href="lab.css">
+<link rel="icon" href="lab.svg"><link rel="stylesheet" href="lab.css?v=6">
 <script>try{const theme=localStorage.getItem('english-lab-theme')||localStorage.getItem('miraz-theme');if(theme)document.documentElement.dataset.theme=theme}catch{}</script></head>
 <body class="hub"><div class="shell"><nav class="lab-nav" aria-label="English Lab"><a class="lab-brand" href="/projects/english/"><i class="motif m0" aria-hidden="true"></i>The English Lab</a><button id="theme" type="button">Dark mode</button></nav>
-<main><section class="landscape"><h1>What will you<br>practise today?</h1><a id="resume" href="vocabulary/">Start with vocabulary</a></section>
+<main><section class="landscape"><h1>What will you<br>practise today?</h1><a id="resume" href="vocabulary/">Start with GRE Vocabulary</a></section>
+<section class="daily" aria-label="Daily practice"><div><strong>Today’s practice</strong><p id="dailyText">Your progress stays in this browser.</p></div><div class="labFlex"><button class="labCTA" data-lab="mix">Mixed practice</button><button class="toolBtn" data-lab="errors">My errors</button><button class="toolBtn" data-lab="reports">Reported items</button></div></section>
 <div class="section-title"><h2>All trainers</h2><span>3,500 items &nbsp;·&nbsp; 210 speaking patterns</span></div>
-<section class="gallery" aria-label="Choose a trainer"><a data-key="vocabulary" class="trainer" href="/projects/english/vocabulary/"><i class="motif m0" aria-hidden="true"></i><h3>Vocabulary</h3><p>Recall a word, then use it in context.</p></a>
-<a data-key="prepositions" class="trainer" href="/projects/english/prepositions/"><i class="motif m1" aria-hidden="true"></i><h3>Prepositions</h3><p>Choose the right word for each gap.</p></a>
-<a data-key="phrasal-verbs" class="trainer" href="/projects/english/phrasal-verbs/"><i class="motif m2" aria-hidden="true"></i><h3>Phrasal verbs</h3><p>Find the particle that changes the meaning.</p></a>
-<a data-key="idioms" class="trainer" href="/projects/english/idioms/"><i class="motif m3" aria-hidden="true"></i><h3>Idioms</h3><p>Work out what an expression means.</p></a>
+<section class="gallery" aria-label="Choose a trainer"><a data-key="vocabulary" class="trainer" href="/projects/english/vocabulary/"><i class="motif m0" aria-hidden="true"></i><h3>GRE Vocabulary</h3><p>Recall a word, then use it in context.</p></a>
+<a data-key="prepositions" class="trainer" href="/projects/english/prepositions/"><i class="motif m1" aria-hidden="true"></i><h3>Prepositions</h3><p>Compare similar phrases in context.</p></a>
+<a data-key="phrasal-verbs" class="trainer" href="/projects/english/phrasal-verbs/"><i class="motif m2" aria-hidden="true"></i><h3>Phrasal verbs</h3><p>Practise particles, meanings and word order.</p></a>
+<a data-key="idioms" class="trainer" href="/projects/english/idioms/"><i class="motif m3" aria-hidden="true"></i><h3>Idioms</h3><p>Recall an expression from its meaning.</p></a>
 <a data-key="collocations" class="trainer" href="/projects/english/collocations/"><i class="motif m4" aria-hidden="true"></i><h3>Collocations</h3><p>Pair words that sound natural together.</p></a>
 <a data-key="confusables" class="trainer" href="/projects/english/confusables/"><i class="motif m5" aria-hidden="true"></i><h3>Confusables</h3><p>Tell similar words apart in a sentence.</p></a>
-<a data-key="articles" class="trainer" href="/projects/english/articles/"><i class="motif m6" aria-hidden="true"></i><h3>Articles</h3><p>Choose a, an, the or no article.</p></a>
+<a data-key="articles" class="trainer" href="/projects/english/articles/"><i class="motif m6" aria-hidden="true"></i><h3>Articles</h3><p>Complete sentences and short passages.</p></a>
 <a data-key="speaking" class="trainer" href="/projects/my200/"><i class="motif m7" aria-hidden="true"></i><h3>The Speaking Lab</h3><p>Use one pattern to answer two questions aloud.</p></a>
 
 </section><section class="notes">
@@ -29,4 +30,4 @@ const theme=document.querySelector('#theme'),root=document.documentElement;
 function themeLabel(){const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;theme.textContent=dark?'Light mode':'Dark mode';return dark}
 themeLabel();theme.onclick=()=>{root.dataset.theme=themeLabel()?'light':'dark';themeLabel();try{localStorage.setItem('english-lab-theme',root.dataset.theme)}catch{}};
 addEventListener('pageshow',()=>{try{const match=[...document.querySelectorAll('.trainer')].find(a=>a.dataset.key===localStorage.getItem('english-lab-last'));if(match){const resume=document.querySelector('#resume');resume.href=match.href;resume.textContent='Return to '+match.querySelector('h3').textContent}}catch{}})
-</script></body></html>
+</script><script src="menu.js?v=6" data-subject=""></script></body></html>
