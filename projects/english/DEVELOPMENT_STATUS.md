@@ -1,6 +1,6 @@
 # Development status
 
-Last updated: 26 December 2026
+Last updated: 27 December 2026
 
 ## Working
 
@@ -16,7 +16,9 @@ The original workspace files were recovered and integrated into the dashboard, t
 
 The 300 patterns use 15 recurring cases. Students see five pairs per pattern across literature, education, media, urban policy and technology. The working examples are illustrative. The 15 short annotated essays each address the first of four related prompts. Students assess original reasoning against a model and checklist. Automatic checks cover recognition, reconstruction and wording.
 
-The Anthology tab (`#anthology`) includes 44 external readings and eight further titles. Four pairs connect source texts to criticism, reporting or responses. Reading status, bookmarks and short responses are stored under `reading` in the existing browser record. Keep reading ids stable.
+The Anthology tab (`#anthology`) includes 82 linked readings and eight further titles. The 38 additions cover everyday life, sport, health, cities, nature, work, the arts, psychology and writers around the world. The default list mixes subjects. The collection selector offers 17 subject collections, further reading and ten pairs. All 52 original entries retain their ids. Reading status, bookmarks and short responses are stored under `reading` in the existing browser record. Keep reading ids stable.
+
+The Walkthrough tab (`#walkthrough`) teaches a complete critical essay in nine steps using the existing library hours case and General academic question. The plan, five paragraphs and revision checklist live in `walkthrough` in the existing browser record. Only a learner’s paragraphs can transfer into the workshop. A different workshop draft is preserved. Three reusable essay skeletons are also available under Plan your essay.
 
 The Essays tab (`#essays`) offers plain copy, copy with a review prompt, and device sharing of the essay where supported. The ChatGPT link opens a blank destination without sending the draft. The student chooses what to paste or share. Source links may change or be metered.
 

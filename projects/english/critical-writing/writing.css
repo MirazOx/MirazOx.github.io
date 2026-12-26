@@ -55,3 +55,31 @@ dialog{color:var(--ink);width:min(685px,94%);max-height:86vh}dialog::backdrop{ba
   .readerReview{padding:14px}
 }
 
+.walkHead{margin-bottom:18px;display:grid;grid-template-columns:1fr minmax(220px,29%);column-gap:24px}
+.walkHead>.eyebrow,.walkHead>h2,.walkHead>p{grid-column:1}
+.walkHead h2{margin-top:6px}
+.walkHead p{margin-bottom:0;max-width:66ch}
+.walkHead label,.walkHead select{grid-column:2;align-self:end}
+.walkHead label{grid-row:2;color:#f4d090}
+.walkHead select{grid-row:3;width:100%;color:var(--ink);align-self:start;margin-top:6px}
+.walkQuestion{margin:0 0 22px}
+.walkQuestion p:last-child{font-size:15px}
+.walkShape{color:var(--brand);font-weight:bold;background:var(--brand-bg);padding:12px 16px;border-radius:10px}
+.walkBody .field{font-size:16px}
+.walkBody .model .sub{font:16px/1.55 var(--sans);color:var(--ink)}
+.walkTip{border-left:3px solid var(--gold);padding-left:14px;margin:20px 0}
+.walkTip b{color:var(--gold)}
+.walkBody textarea{min-height:180px}
+.walkDraft{margin-top:15px;border-left:2px solid var(--line);padding-left:16px}
+.walkDraft button{margin-bottom:12px}
+.walkBody summary{line-height:1.55}
+@media(min-width:756px) and (max-width:960px){#tabs{gap:14px;justify-content:space-between}#tabs button{font-size:14px}}
+@media(max-width:755px){
+ .walkHead{display:block;margin-bottom:14px}.walkHead label{margin-top:14px}
+ #tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 2px}
+ #tabs button:last-child{grid-column:auto}
+ #tabs button{min-height:40px}
+ .walkBody .actions button{flex:auto}
+}
+@media(max-width:450px){#tabs button{font-size:clamp(11px,3.24vw,14px);letter-spacing:-.03em}}
+@media(max-width:345px){#tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#tabs button{font-size:13px}}
