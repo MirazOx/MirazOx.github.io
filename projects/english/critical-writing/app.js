@@ -419,7 +419,7 @@ function guide(){
  <h3>Five independent encounters</h3><ol>${steps.map((t,i)=>'<li>'+t+' · Day '+[1,2,4,8,15][i]+'</li>').join('')}</ol>
  <p>A successful, unassisted answer at the scheduled stage advances the structure once per day. Come back for retention on day 30, then monthly. A missed review brings it back for practice. Extra repetitions on the same day leave the schedule unchanged.</p>
  <p>Recognition and reconstruction have exact checks. For original writing, compare the model with your draft and complete the self-assessment. Choose “Copy for feedback” or, in Essays, “Copy essay + review prompt”. Paste the result into your preferred chatbot for a second opinion. Your writing stays here until you choose to share it.</p>
- <h3>Walkthrough</h3><p>Try one guided critical essay. Plan your answer, practise five paragraphs and compare your draft with a complete example. The final step takes your own writing into Essays.</p><h3>Anthology</h3><p>Choose a reading or a pair. Follow the source link, return to “Write a response” and try the task from memory. Find your notes under “My responses”. Library titles are suggestions to look up by author.</p><h3>About the examples</h3><p>These are practice cases and illustrative readings, including a reading of <i>Walden</i>. They are not quotations or research findings. Verify facts and cite sources in assessed work. A first draft may already be clear. Choose the revision only if it serves your purpose.</p>
+ <h3>Walkthrough</h3><p>Try one guided critical essay. Plan your answer, practise five paragraphs and compare your draft with a complete example. The final step takes your own writing into Essays.</p><h3>Anthology</h3><p>Start with the Top 10, ordered by influence and usefulness for critical writing. Choose a title to open its notes, or Read to visit the source. Try “Write a response” from memory. Choose “Search all 90” to find reading pairs, saved titles and your responses. Library titles are suggestions to look up by author.</p><h3>About the examples</h3><p>These are practice cases and illustrative readings, including a reading of <i>Walden</i>. They are not quotations or research findings. Verify facts and cite sources in assessed work. A first draft may already be clear. Choose the revision only if it serves your purpose.</p>
  <p>Use the error log for corrections. Progress and drafts are local to this browser. Export keeps a readable JSON record.</p>${btn('close','Back to practice','primary')}`)
 }
 function goWork(t,i){
@@ -478,7 +478,10 @@ document.addEventListener('click',event=>{
  if(a==='model')return showModel()
  if(a==='copy')return shareDraft(v)
  if(a==='reading')return toggleReading(v,w,el)
+ if(a==='shelf')return changeShelf(v)
+ if(a==='readPage')return changeShelf(shelf.view,n)
  if(a==='clearRead'||a==='both'){
+   shelf.page=0
    if(a==='clearRead'){shelf.group='';shelf.pair=-1}
    shelf.query='';shelf.status='all';render(false);$('#findReading').focus();return
  }
