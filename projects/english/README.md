@@ -16,8 +16,7 @@ Progression: Correctness → Automaticity → Naturalness → Precision → Eloq
 | Confusables | `projects/english/confusables/` | 500 items |
 | Articles | `projects/english/articles/` | 500 items |
 | The Speaking Lab | `projects/my200/` | 210 frames, 420 questions, 1,050 examples |
-
-A ninth trainer, the Critical Writing Lab, is planned but is not in this repository. See `DEVELOPMENT_STATUS.md`.
+| The Critical Writing Lab | `projects/english/critical-writing/` | 300 structures, 1,500 paired examples, 60 essay prompts |
 
 ## Architecture
 
@@ -25,12 +24,14 @@ Plain HTML, CSS and JavaScript. No framework, build step, package install, serve
 
 - `index.html` is the dashboard. Each card carries a `data-key` that `menu.js` uses to show progress.
 - `lab.css` holds shared tokens and components. It loads after each trainer's own inline styles.
-- `menu.js` runs on the dashboard and the seven trainers here. It provides Mixed practice, My errors, Reported items, the per-trainer extra drills and the daily counts. `data-subject` on its script tag names the page.
-- `<trainer>/index.html` is self-contained: styles, question bank and engine are inline.
+- `menu.js` runs on the dashboard and the trainers here. Writing only uses its navigation and has its own mixed practice. It provides Mixed practice, My errors, Reported items, the per-trainer extra drills and the daily counts. `data-subject` on its script tag names the page.
+- Each of the seven 500-item trainers is self-contained. Its styles, question bank and engine are inline.
 - `atlas.webp` is the 4 × 2 sheet of trainer illustrations. `lab.svg` is the logo and `gre.svg` the vocabulary icon.
 - `../my200/` is separate: `data.js` (content), `studio.js` (app), `devices.js` (transfer and install), `style.css`, and `sw.js` (offline cache).
 
-Three engines exist. Articles and Prepositions share one design. Collocations, Confusables, Idioms and Phrasal verbs share a second. Vocabulary has its own. The code is copied, not imported, so a fix in one file usually has to be repeated in its siblings.
+The seven question banks use three engines. Articles and Prepositions share one design. Collocations, Confusables, Idioms and Phrasal verbs share a second. Vocabulary has its own. The code is copied, not imported, so a fix in one file usually has to be repeated in its siblings.
+
+The writing trainer runs directly in the browser. `cases.js` and `frames.js` contain the case notes and sentence patterns. `build.js` pairs a first draft with a revision across five fields. `workshop.js` supplies the essay prompts and short models. `app.js` handles the exercises, workshops and review schedule. Keep case and pattern order stable because saved drafts depend on both. The site does not send drafts to an AI service.
 
 ## Data formats
 
@@ -45,6 +46,7 @@ Banks must stay valid JSON and be followed by `const subject`, `const BY` or `co
 
 | Key | Holds |
 |---|---|
+| `critical-writing-v1` | Writing progress, outlines, drafts, self-reviews, corrections and bookmarks |
 | `gre500_v1` | Vocabulary progress (numeric item index) |
 | `preposition-drill-v1`, `phrasalverbs-500-v1`, `idioms-500-v1`, `collocations-500-v1`, `confusables-500-v1`, `articles-500-v2` | Trainer progress by item id |
 | `my200-studio-1`, `my200-studio-1-challenges` | Speaking progress; challenges and personal corrections |

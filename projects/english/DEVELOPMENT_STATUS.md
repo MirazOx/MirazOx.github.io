@@ -1,28 +1,22 @@
 # Development status
 
-Last updated: 23 December 2026
+Last updated: 26 December 2026
 
 ## Working
 
 - Dashboard with progress, resume link, Mixed practice, My errors and Reported items.
 - Seven 500-item trainers with scheduled reviews and extra drills. Six have mock tests; GRE Vocabulary does not.
 - The Speaking Lab with 210 frames, reviews, challenges, a weekly test, a corrections log, device transfer and offline use.
-- Trainer-specific guidance in all eight trainers.
+- Trainer-specific guidance in all nine trainers.
 - `scripts/check-english-lab.mjs` for data and guidance.
 
-## Missing: Critical Writing Lab
+## Critical Writing Lab
 
-The handover of 23 December 2026 described this trainer as built: 300 patterns, 1,500 ordinary and 1,500 improved sentences, exercises, workshops, draft saving and error logging. An audit that day did not find it in this repository, on GitHub, on the live site, in the hosted Speaking Lab or in the local Codex folders and logs that were searched. It may survive only in the cloud workspace where it was made.
+The original workspace files were recovered and integrated into the dashboard, trainer menus and sitemap. The existing eight guidance notes are retained. Writing has a separate mixed round, an error log and five stages of spaced practice.
 
-Next step: the owner exports the files from that workspace. If they cannot be recovered, agree a rebuild with the owner first.
+The 300 patterns use 15 recurring cases. Students see five pairs per pattern across literature, education, media, urban policy and technology. The working examples are illustrative. The 15 short annotated essays each address the first of four related prompts. Students assess original reasoning against a model and checklist. Automatic checks cover recognition, reconstruction and wording.
 
-When the files arrive, verify before publishing:
-
-- The claimed counts, with no duplicate or templated sentences.
-- Example quality across every rhetorical function and discipline.
-- Pattern recognition, reconstruction, rewriting, transfer, paragraph and essay work.
-- Draft saving and restoration, error log, phrase checks, model comparison and scheduled reviews.
-- Dashboard card, menus, guidance section, mobile layout and console.
+The data check verifies counts and duplicate strings. It cannot assess every sentence for meaning or naturalness.
 
 ## Known limitations
 

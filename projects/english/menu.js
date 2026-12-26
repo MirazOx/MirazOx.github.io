@@ -1,8 +1,8 @@
 (()=>{
 'use strict'
 const page=document.currentScript.dataset.subject, q=s=>document.querySelector(s)
-const keys={vocabulary:'gre500_v1',prepositions:'preposition-drill-v1','phrasal-verbs':'phrasalverbs-500-v1',idioms:'idioms-500-v1',collocations:'collocations-500-v1',confusables:'confusables-500-v1',articles:'articles-500-v2',speaking:'my200-studio-1'}
-const names={'phrasal-verbs':'Phrasal verbs',vocabulary:'GRE Vocabulary',prepositions:'Prepositions',idioms:'Idioms',confusables:'Confusables',articles:'Articles',collocations:'Collocations',speaking:'The Speaking Lab'}
+const keys={writing:'critical-writing-v1',vocabulary:'gre500_v1',prepositions:'preposition-drill-v1','phrasal-verbs':'phrasalverbs-500-v1',idioms:'idioms-500-v1',collocations:'collocations-500-v1',confusables:'confusables-500-v1',articles:'articles-500-v2',speaking:'my200-studio-1'}
+const names={writing:'The Critical Writing Lab','phrasal-verbs':'Phrasal verbs',vocabulary:'GRE Vocabulary',prepositions:'Prepositions',idioms:'Idioms',confusables:'Confusables',articles:'Articles',collocations:'Collocations',speaking:'The Speaking Lab'}
 const drills={
  "articles":[
  ["At the newsroom","Yesterday I interviewed ___ economist. ___ economist had just published ___ report on rents. ___ report focused on Dhaka.","an|the|a|the","Introduce someone with an before a vowel sound. Use the once the reader can identify that person or report."],
@@ -76,7 +76,8 @@ if(menu){
  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
 }
-const src=Object.keys(keys).filter(k=>k!=='speaking')
+if(page==='writing')return
+const src=Object.keys(keys).filter(k=>k!=='speaking'&&k!=='writing')
 let series=[],step=0,score=0,round='',focus=null,custom=false
 const active=()=>{
  if(!page)return null
@@ -88,6 +89,11 @@ function isHeld(n,id){return !!flagged()[n+'/'+id]}
 function status(n){
  const saved=read(keys[n]),res=[]
  const now=Date.now()
+ if(n==='writing'){
+   const today=Math.floor((now-new Date().getTimezoneOffset()*60000)/86400000)
+   const items=Object.values(saved.progress||{})
+   return {seen:items.length,due:items.filter(p=>p.due<=today).length,res}
+ }
  if(n==='speaking'){
    const nowday=Math.floor((now-new Date().getTimezoneOffset()*60000)/86400000)
    return {seen:Object.keys(saved.r||{}).length,due:Object.values(saved.r||{}).filter(s=>s.due<=nowday).length,res}
@@ -110,7 +116,7 @@ function dashboard(){
   const a=q('[data-key="'+n+'"]');if(!a)continue
   const s=status(n);due+=s.due;s.res.forEach(id=>err.add(n+'/'+id))
   let line=a.querySelector('.labMuted')||document.createElement('span')
-  line.className='labMuted';line.textContent=(s.seen?s.seen+' of '+(n==='speaking'?210:500)+' practised':'Ready to start')+(s.due?' · '+s.due+' due':'')+(s.res.length?' · '+s.res.length+' to fix':'')
+  line.className='labMuted';line.textContent=(s.seen?s.seen+' of '+(n==='speaking'?210:n==='writing'?300:500)+' practised':'Ready to start')+(s.due?' · '+s.due+' due':'')+(s.res.length?' · '+s.res.length+' to fix':'')
   a.append(line)
  }
  let s=stats()

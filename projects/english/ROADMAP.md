@@ -1,8 +1,8 @@
 # Roadmap
 
-In priority order. Items after the first are proposals for the owner to confirm.
+Proposals for the owner to confirm, in priority order.
 
-1. **Critical Writing Lab.** Recover, verify, integrate and publish it.
+1. **Critical Writing Lab.** Review classroom feedback and add more subject-specific examples.
 2. **Progress backup for every trainer.** One export and import on the dashboard, since clearing browser data currently erases months of practice.
 3. **Automated interaction tests** for answering, reloading and scheduled reviews.
 4. **Answer review.** Use exported reports to add valid answers that are now marked wrong.

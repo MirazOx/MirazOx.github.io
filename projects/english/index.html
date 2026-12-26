@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The English Lab · Miraz Hossain</title>
-<meta name="description" content="Practise English with seven vocabulary and grammar trainers, 3,500 items and 210 speaking patterns.">
+<meta name="description" content="Practise English with seven vocabulary and grammar trainers, 3,500 items, 210 speaking patterns and 300 academic writing structures.">
 <link rel="canonical" href="https://mirazhossain.com/projects/english/">
 <meta property="og:title" content="The English Lab"><meta property="og:image" content="https://mirazhossain.com/projects/my200/walden.webp">
 <link rel="icon" href="lab.svg"><link rel="stylesheet" href="lab.css?v=7">
@@ -9,8 +9,9 @@
 <body class="hub"><div class="shell"><nav class="lab-nav" aria-label="English Lab"><a class="lab-brand" href="/projects/english/"><i class="motif m0" aria-hidden="true"></i>The English Lab</a><button id="theme" type="button">Dark mode</button></nav>
 <main><section class="landscape"><h1>What will you<br>practise today?</h1><a id="resume" href="vocabulary/">Start with GRE Vocabulary</a></section>
 <section class="daily" aria-label="Daily practice"><div><strong>Today’s practice</strong><p id="dailyText">Your progress stays in this browser.</p></div><div class="labFlex"><button class="labCTA" data-lab="mix">Mixed practice</button><button class="toolBtn" data-lab="errors">My errors</button><button class="toolBtn" data-lab="reports">Reported items</button></div></section>
-<div class="section-title"><h2>All trainers</h2><span>3,500 items &nbsp;·&nbsp; 210 speaking patterns</span></div>
-<section class="gallery" aria-label="Choose a trainer"><a data-key="vocabulary" class="trainer" href="/projects/english/vocabulary/"><i class="motif m0" aria-hidden="true"></i><h3>GRE Vocabulary</h3><p>Recall a word, then use it in context.</p></a>
+<div class="section-title"><h2>All trainers</h2><span>3,500 items &nbsp;·&nbsp; 210 speaking patterns &nbsp;·&nbsp; 300 writing structures</span></div>
+<section class="gallery" aria-label="Choose a trainer"><a data-key="writing" class="trainer" href="/projects/english/critical-writing/"><img src="critical-writing/pen.webp" alt="" class="motif" style="object-fit:contain;background:none;mix-blend-mode:normal;box-shadow:none"><h3>The Critical Writing Lab</h3><p>Revise sentences and build arguments, paragraphs and essays.</p></a>
+<a data-key="vocabulary" class="trainer" href="/projects/english/vocabulary/"><i class="motif m0" aria-hidden="true"></i><h3>GRE Vocabulary</h3><p>Recall a word, then use it in context.</p></a>
 <a data-key="prepositions" class="trainer" href="/projects/english/prepositions/"><i class="motif m1" aria-hidden="true"></i><h3>Prepositions</h3><p>Compare similar phrases in context.</p></a>
 <a data-key="phrasal-verbs" class="trainer" href="/projects/english/phrasal-verbs/"><i class="motif m2" aria-hidden="true"></i><h3>Phrasal verbs</h3><p>Practise particles, meanings and word order.</p></a>
 <a data-key="idioms" class="trainer" href="/projects/english/idioms/"><i class="motif m3" aria-hidden="true"></i><h3>Idioms</h3><p>Recall an expression from its meaning.</p></a>
@@ -20,7 +21,7 @@
 <a data-key="speaking" class="trainer" href="/projects/my200/"><i class="motif m7" aria-hidden="true"></i><h3>The Speaking Lab</h3><p>Use one pattern to answer two questions aloud.</p></a>
 
 </section><section class="notes">
-<details><summary>How do I practise?</summary><p>Start with one trainer. Try an answer before you reveal the explanation. Return to the questions you missed after a few days. In The Speaking Lab, say an example aloud, hide it and try the same pattern on a different topic.</p></details>
+<details><summary>How do I practise?</summary><p>Start with one trainer. Try an answer before you reveal the explanation. Return to the questions you missed after a few days. In The Critical Writing Lab, hide the revision and try writing your own version. In The Speaking Lab, say an example aloud, hide it and try the same pattern on a different topic.</p></details>
 <details><summary>Where is my progress saved?</summary><p>Practice on this website stays in the current browser. For speaking practice across devices, open <a href="https://my200-speaking-studio-mh.realchord257.chatgpt.site/">The Speaking Lab with automatic sync</a> on each device and sign in with the same ChatGPT account. It has a separate practice history.</p></details>
 </section></main>
 <footer><a href="/">Miraz Hossain</a><a href="/interventions/">Interventions</a><a href="/research/">Research</a><a href="/academic/">Academic</a><a href="/writing/">Reportage</a><a href="/about/">About</a></footer>
@@ -30,4 +31,4 @@ const theme=document.querySelector('#theme'),root=document.documentElement;
 function themeLabel(){const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;theme.textContent=dark?'Light mode':'Dark mode';return dark}
 themeLabel();theme.onclick=()=>{root.dataset.theme=themeLabel()?'light':'dark';themeLabel();try{localStorage.setItem('english-lab-theme',root.dataset.theme)}catch{}};
 addEventListener('pageshow',()=>{try{const match=[...document.querySelectorAll('.trainer')].find(a=>a.dataset.key===localStorage.getItem('english-lab-last'));if(match){const resume=document.querySelector('#resume');resume.href=match.href;resume.textContent='Return to '+match.querySelector('h3').textContent}}catch{}})
-</script><script src="menu.js?v=6" data-subject=""></script></body></html>
+</script><script src="menu.js?v=7" data-subject=""></script></body></html>

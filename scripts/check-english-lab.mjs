@@ -23,5 +23,16 @@ const s=new Function(fs.readFileSync('projects/my200/data.js','utf8')+';return {
 check(s.cards.length===210&&!duplicates(s.cards.map(c=>c[0])),`speaking: ${s.cards.length} unique frames`)
 check(s.cards.every((c,i)=>c.length>=5&&c.every(Boolean)&&s.extraExamples[i]?.length===4),'speaking: every frame has two questions and five examples')
 guide('speaking',fs.readFileSync('projects/my200/index.html','utf8'))
+const writingDir='projects/english/critical-writing/'
+const writing=new Function(['cases','frames','workshop','build'].map(name=>fs.readFileSync(writingDir+name+'.js','utf8')).join('\n')+'\nreturn {cards, moves, cases, essayBank}')()
+const pairs=writing.cards.flatMap(card=>Array.from({length:5},(_,i)=>card.pair(i)))
+check(writing.moves.length===20&&writing.cards.length===300&&!duplicates(writing.cards.map(c=>c.pattern)),'writing: 20 functions, 300 unique patterns')
+check(writing.cards.every(c=>new Set(Array.from({length:5},(_,i)=>c.pair(i).c.field)).size===5),'writing: five subject areas per pattern')
+for(const k of ['before','after']){
+ const values=pairs.map(p=>p[k])
+ check(values.length===1500&&!duplicates(values)&&values.every(t=>t&&!/undefined|\$[a-z]/.test(t)),'writing: 1500 complete and distinct '+k+' sentences')
+}
+check(writing.essayBank.length===15&&writing.essayBank.every(e=>e.paragraphs.length===4&&e.prompts.length===4)&&!duplicates(writing.essayBank.flatMap(e=>e.prompts)),'writing: 15 case essays, 60 prompts')
+guide('writing',fs.readFileSync(writingDir+'index.html','utf8'))
 if(failed){console.log(`\n${failed} check(s) failed`);process.exit(1)}
 console.log('\nAll checks passed')
