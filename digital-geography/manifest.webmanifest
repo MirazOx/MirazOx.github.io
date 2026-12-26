@@ -1,0 +1,11 @@
+{
+ "id":"./", "name":"ডিজিটাল ভূগোল", "short_name":"ভূগোল", "lang":"bn",
+ "description":"নবম–দশম শ্রেণির ভূগোল ও পরিবেশ। মানচিত্র, পরীক্ষা, কুইজ ও কর্মপত্র।",
+ "start_url":"./", "scope":"./", "display":"standalone",
+ "background_color":"#101126","theme_color":"#101126",
+ "icons":[
+  {"src":"./icon-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
+  {"src":"./icon-512.png","type":"image/png","sizes":"512x512","purpose":"any"},
+  {"src":"./icon-512.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+ ]
+}
