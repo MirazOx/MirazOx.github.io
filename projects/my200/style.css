@@ -49,3 +49,69 @@ dialog .frameNav{padding:12px 0}dialog .accent{font:24px/1.45 Lora,serif}
 dialog .models li{font-size:16px}.block p{overflow-wrap:anywhere}
 @media(max-width:600px){.frameNav{padding:9px 14px}.frameNav .btn{min-width:85px;font-size:14px;padding:7px 10px}.models li{font-size:16px;gap:9px}.steps{padding-block:12px}.inside{padding-block:16px}dialog{padding:18px}.modelTitle{margin-top:20px}.hero{min-height:180px}.hero.compact{min-height:174px}}
 .labGuide{padding:14px 18px;margin:18px 0 0}.labGuide summary{font-weight:bold;color:var(--p);cursor:pointer}.labGuide ol{margin:12px 0;padding-left:22px}.labGuide li{margin:7px 0;padding-left:4px;max-width:70ch}.labGuide p{margin:10px 0;max-width:72ch}.labGuide .guideWarn{border-left:4px solid #c26a39;padding-left:12px}
+
+.route,.finishControls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.route{color:var(--mut);justify-content:space-between;font-size:14px;margin:12px 0}
+.route a{color:var(--p);font-weight:bold;padding:9px 13px;border-radius:10px;background:var(--l)}
+.finishControls{margin-bottom:13px}
+.learnHint{width:100%;text-align:center;font-size:14px;color:var(--mut)}
+.learnCount{font-weight:700;color:var(--p);margin:12px 0}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--p) 50%),linear-gradient(135deg,var(--p) 50%,transparent 50%);background-position:calc(100% - 18px) 51%,calc(100% - 13px) 51%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+@media(max-width:480px){.route{justify-content:center;gap:5px}.route a{padding:8px}.labGuide{margin-top:6px}}
+
+.dailyHead,.dailyRight,.practiceTools{display:flex;align-items:center;gap:14px}
+.dailyHead{justify-content:space-between;margin:25px 0 20px}
+.dailyHead h1{font:400 clamp(30px,3vw,40px)/1.17 Lora,Georgia,serif;letter-spacing:-1px}
+.dateline{display:block;color:var(--p);font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+.tally,.route a{color:var(--p);font-weight:700}
+.tally{padding:10px 15px;background:#e1eee4;border-radius:24px}
+.practiceTools{justify-content:center;flex-wrap:wrap;margin:8px 0 12px}
+.study{padding-bottom:8px}
+body{background:#f6f6ef}
+.study .hero,.study .hero.compact{padding:19px 26px 35px;min-height:220px;background-size:cover;background-position:50% 74%;justify-content:flex-start}
+.study .hero:before{background:linear-gradient(115deg,rgba(9,46,41,.98),rgba(17,65,55,.84) 60%,rgba(12,49,44,.59))}
+.study .hero .pill,.study .hero .circle{background:#ffffff18;color:#fff;border:1px solid #ffffff40}
+.study .hero .circle:hover,.study .hero .circle.marked{background:#fae1a4;color:#142f29}
+.study .pattern,.study .prompt{font:400 clamp(29px,3.1vw,41px)/1.34 Lora,Georgia,serif;letter-spacing:-.65px;text-align:left;color:#fffdf4;text-wrap:balance;margin:19px 5px 5px}
+.study .prompt{font-size:clamp(23px,2.5vw,32px)}
+.study .blank{border-color:#f3cd82;border-width:2px;width:1.18em}
+.study .inside{padding-top:21px}
+.finishControls{display:grid;grid-template-columns:1.1fr 1fr;margin:0 0 10px;gap:12px}
+.finishControls button{padding:10px 8px;min-height:52px;line-height:1.2}
+.finishControls .primary{background:#146655}
+.finishControls .primary:hover{background:#0e463a}
+.study .frameNav{padding:9px 0 14px;margin-bottom:17px}
+.study .frameNav .btn{border:0;padding:8px 2px;min-width:0;box-shadow:none}
+.study .frameNav .btn:first-child:before{content:'←'}
+.study .frameNav .btn:last-child:after{content:'→'}
+.exampleHead h2,.study .queue h2{font:400 23px Lora,serif}
+.exampleHead .plain{color:var(--p);padding-right:0}
+.study .models li:before{color:var(--p);background:#eff4ed;border-radius:50%;width:26px;text-align:center}
+.study .coach{background:#fbf0d8;border-color:#efdfbb}
+.study .queue .track{height:5px}
+#toast .undo{margin-left:16px;color:#f7d58e;text-decoration:underline;padding:4px}
+.route{justify-content:flex-end;margin:8px 0 -10px;font-size:13px}
+.route a{background:none;padding:7px}
+.labGuide{margin:12px auto 25px}
+@media(max-width:620px){
+.dailyHead{margin:19px 0 13px;gap:4px}
+.dailyRight{gap:5px}
+.tally{font-size:12px;padding:9px 10px;white-space:nowrap}
+.dateline{font-size:11px;letter-spacing:.02em}
+.study .hero,.study .hero.compact{min-height:168px;padding:14px 16px 23px}
+.study .pattern,.study .prompt{font-size:clamp(24px,6.6vw,31px);margin:14px 0 0}
+.study .prompt{font-size:21px}
+.study .inside{padding:14px}
+.finishControls{gap:7px}
+.finishControls button{font-size:14px;gap:6px;padding:9px 5px}
+.learnHint{font-size:12px}
+.study .frameNav{padding:3px 0 6px;margin-bottom:12px}
+.exampleHead h2{font-size:20px}
+.exampleHead .plain{font-size:13px;padding:8px 0}
+.study .models li{gap:8px;padding:13px 0}
+.study .models li:before{width:21px;line-height:22px;font-size:12px}
+.practiceTools{gap:4px}
+.route{justify-content:space-between;margin:5px 0 -8px}
+.route a{padding:5px 0}
+}
+@media(max-width:370px){.dailyRight{flex-direction:column-reverse;align-items:end}.tally{padding:2px 6px}.finishControls svg{display:none}}

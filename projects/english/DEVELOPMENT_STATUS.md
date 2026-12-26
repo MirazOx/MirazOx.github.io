@@ -10,6 +10,12 @@ Last updated: 27 December 2026
 - Trainer-specific guidance in all nine trainers.
 - `scripts/check-english-lab.mjs` for data and guidance.
 
+## Speaking Lab
+
+The website starts with five random patterns each day, prioritising unseen frames. The next set appears automatically. Learned works from every stage and removes a pattern from automatic practice. Undo restores the previous screen. Library → Learned supports one-off recall and resuming practice. Reviews and challenges are optional. Solo practice, bookmarks, bonus sets and custom shuffles are separate sessions.
+
+The website and standalone HTML save in the current browser. Transfer exports a progress file. The signed-in version can import the file after a preview and merge learned patterns, ratings, history and bookmarks. Personal corrections and typed answers remain local.
+
 ## Critical Writing Lab
 
 The original workspace files were recovered and integrated into the dashboard, trainer menus and sitemap. The existing eight guidance notes are retained. Writing has a separate mixed round, an error log and five stages of spaced practice.

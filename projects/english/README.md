@@ -57,7 +57,7 @@ Banks must stay valid JSON and be followed by `const subject`, `const BY` or `co
 
 Never rename a key, change an item id or reorder the vocabulary list without a migration. Learners would lose progress.
 
-Review intervals: 3, 10, 30 days in the six 500-item engines; 1, 3, 7, 14 days in Vocabulary; 1, 3, 7, 14, 30 days in Speaking.
+Review intervals: 3, 10, 30 days in the six 500-item engines; 1, 3, 7, 14 days in Vocabulary; 1, 3, 7, 14, 30 days for optional Speaking reviews. Each day starts with five shuffled patterns. Learned frames use `last=3` and `due=100000` and return only by explicit request.
 
 ## Run and test
 
