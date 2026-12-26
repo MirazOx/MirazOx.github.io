@@ -25,3 +25,33 @@ dialog{color:var(--ink);width:min(685px,94%);max-height:86vh}dialog::backdrop{ba
 @media(max-width:410px){.lab-brand .motif{display:none}.lab-nav .row{gap:2px}#tabs{gap:3px}#tabs button{font-size:13px}header img{width:46px;height:46px}.lab-brand{letter-spacing:-.05em}header p{font-size:12px}.card{padding:14px}.pair{padding:13px}.lab-nav summary{font-size:12px}.lab-nav .quiet{padding-inline:3px}.copy{font-size:18px}}
 @media(max-width:355px){.lab-nav .row>button.quiet{display:none}header img{display:none}#tabs button{font-size:12px}}
 [hidden]{display:none!important}
+
+.readerIntro{display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px}
+.readerIntro h2{margin:5px 0}.readerIntro p{max-width:61ch;margin-bottom:0}
+.readerFilters,.readerGrid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.readerFilters{grid-template-columns:1.5fr 1fr .75fr;margin:20px 0 6px}
+.readerFilters>*{min-width:0}
+#pairNote .note{margin:12px 0}
+.readerGrid .reading{margin:0;display:flex;flex-direction:column;padding:clamp(17px,2.2vw,26px)}
+.reading h3{margin:10px 0 5px;font-size:clamp(22px,2vw,26px);letter-spacing:-.024em}
+.byline{font-weight:700;font-size:15px}
+.reading p{margin:14px 0 0;font:17px/1.55 var(--serif)}
+.reading .sheet{margin:6px 0 10px}
+.reading label{margin-top:6px;font-weight:400}
+.reading .row{margin-top:auto;padding-top:13px;gap:7px}
+.reading .row a,.reading .row small{margin-right:auto}
+.reading .row a,.readerReview a{font-weight:700;text-underline-offset:4px;padding-block:8px}
+.reading button[aria-pressed=true]{background:var(--brand-bg);color:var(--brand);border-color:var(--brand)}
+.readerReview{background:var(--brand-bg);border-radius:14px;padding:18px;margin:14px 0}
+.readerReview p,.readerReview a{font-size:15px}.readerReview small{display:block;margin-top:7px}
+@media(max-width:755px){
+  #tabs button:last-child{grid-column:1/-1}
+  .readerIntro,.readerGrid,.readerFilters{grid-template-columns:minmax(0,1fr);gap:10px}
+  .readerIntro .bar{margin:5px 0}
+  .readerFilters{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+  .readerFilters input{grid-column:1/-1}
+  .readerFilters select{padding-inline:6px;font-size:14px}
+  .reading .row button{min-height:42px}
+  .readerReview{padding:14px}
+}
+

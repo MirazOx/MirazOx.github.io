@@ -51,8 +51,8 @@ function record(id,step,pass){
 }
 plan()
 const nextDaily=()=>S.today.ids.find(i=>!S.today.done.includes(i))??due()[0]
-const tabs=['Studio','Structures','Think','Paragraphs','Essays','Error log']
-let covered=false,tab=0,id=nextDaily()??S.last,ex=0,stage=-1,question=null,mixed=null,category=-1,search='',bookOnly=false,workType='',draftKey='',hints=0,seenModel=false
+const tabs=['Studio','Structures','Think','Paragraphs','Essays','Error log','Anthology']
+let covered=false,tab=location.hash==='#anthology'?6:location.hash==='#essays'?4:0,id=nextDaily()??S.last,ex=0,stage=-1,question=null,mixed=null,category=-1,search='',bookOnly=false,workType='',draftKey='',hints=0,seenModel=false
 function toast(msg){clearTimeout(timer);$('#toast').textContent=msg;timer=setTimeout(()=>$('#toast').textContent='',3300)}
 function modal(title,body){
  dialog.innerHTML=`<div class="between"><h2 id="dialogTitle">${title}</h2>${btn('close','Close')}</div>${body}`
@@ -63,7 +63,12 @@ function render(top=true){
  plan()
  $('#tabs').innerHTML=tabs.map((t,i)=>btn('tab:'+i,t,'',i===tab?'aria-current="page"':'')).join('')
  draftKey=''
- app.innerHTML=[studio,library,()=>work('think'),()=>work('paragraph'),()=>work('essay'),errors][tab]()
+ app.innerHTML=[studio,library,()=>work('think'),()=>work('paragraph'),()=>work('essay'),errors,anthology][tab]()
+ const hash=tab===6?'#anthology':tab===4?'#essays':''
+ if(location.hash!==hash&&(hash||['#essays','#anthology'].includes(location.hash))){
+   try{history.replaceState(null,'',location.pathname+location.search+hash)}catch{}
+ }
+ if(tab===6)filterReadings()
  if(tab===1)filterList()
  if(top){app.focus({preventScroll:true});if(app.getBoundingClientRect().top<0)$('#tabs').scrollIntoView()}
 }
@@ -204,7 +209,7 @@ function check(e){
   const cues=parts(x.pattern).filter((s,i)=>i%2===0&&clean(s)).map(clean)
   const hits=cues.filter(c=>(' '+clean(answer)+' ').includes(' '+c+' ')).length
   const report=`<p>${hits} of ${cues.length} structural phrases matched. ${hits<cues.length?'Check the model for missed wording or a valid alternative.':'Check that the reasoning fits the words.'}</p>`
-  showResult(model+report+feedback(answer)+selfCheck(['I preserved the claim and its degree of certainty.','I used this structure or a defensible equivalent.',stage===4?'I connected evidence to a judgement.':'I could reproduce it on another topic.'])+`<div class="actions">${btn('fail','Save for review')}${btn('pass','I met all three','primary')}</div>${btn('copy','Copy for Mike','quiet')}`)
+  showResult(model+report+feedback(answer)+selfCheck(['I preserved the claim and its degree of certainty.','I used this structure or a defensible equivalent.',stage===4?'I connected evidence to a judgement.':'I could reproduce it on another topic.'])+`<div class="actions">${btn('fail','Save for review')}${btn('pass','I met all three','primary')}</div>${btn('copy','Copy for feedback','quiet')}`)
  }
 }
 
@@ -237,7 +242,7 @@ function finish(ok,html='',title=''){
   delete S.drafts['studio/'+id+'/'+stage+'/'+q.ci]
  }
  save()
- showResult(html+`<div class="note"><b>${title||(pass?'Self-check complete':hints?'Assisted attempt':'Saved for review')}</b><p>${status}</p>${stage>=2?btn('copy','Copy for Mike','quiet'):''}</div>
+ showResult(html+`<div class="note"><b>${title||(pass?'Self-check complete':hints?'Assisted attempt':'Saved for review')}</b><p>${status}</p>${stage>=2?btn('copy','Copy for feedback','quiet'):''}</div>
  <div class="actions">${mixed?btn('mixNext',mixed.at===4?'See summary':'Next prompt →','primary'):btn('leave','Return to lesson')+(!pass?btn('retry','Try without help →','primary'):btn('daily','Next daily task →','primary'))}</div>
  ${!mixed&&stage<4?btn('step:'+(stage+1),'Preview next stage · '+steps[stage+1],'quiet wide'):''}`)
 }
@@ -334,7 +339,7 @@ function work(type){
  <div class="note"><p class="copy">${prompt}</p></div>${notes}
  ${isThink?'':`<details class="sheet"><summary>${isEssay?'Plan your essay':'Show suggested moves'}</summary><ol>${goals.map(t=>'<li>'+t+'</li>').join('')}</ol>${isEssay?'<label for="plan">Outline</label><textarea id="plan" placeholder="Position, evidence, counterargument, conclusion…">'+esc(S.drafts['plan/'+i])+'</textarea>':''}</details>`}
  ${editor(k,isThink?'Your analysis':isEssay?'Your essay':'Your paragraph',!isThink)}
- <div class="actions">${btn('workCheck','Review my draft','primary')}${btn('model',isEssay?'Annotated case essay':'See a model')}${btn('copy','Copy for Mike','quiet')}</div><div id="answerBox" aria-live="polite"></div><p id="msg" class="rust"></p>
+ <div class="actions">${btn('workCheck','Review my draft','primary')}${btn('model',isEssay?'Annotated case essay':'See a model')}${isEssay?'':btn('copy','Copy for feedback','quiet')}</div>${isEssay?feedbackPanel():''}<div id="answerBox" aria-live="polite"></div><p id="msg" class="rust"></p>
  <div class="actions">${btn('workPrev','← Previous')}${btn('workNext','Next →')}</div></section>
  <aside><section class="dark"><small>${isEssay?'WRITING TRACK':isThink?'THINKING DRILL':'PARAGRAPH PRACTICE'}</small><h3>${c.title}</h3>
  <p>${isThink?'Test one inference at a time. Give a reason for your answer.':isEssay?'Write your own answer first. The annotated essay is a short reading on this case, shared across the four prompts.':'Aim for one claim, supporting detail and a reason to accept the connection.'}</p>
@@ -369,14 +374,39 @@ function errors(){
 }
 
 
-function copyForMike(){
- const text=$('#draft')?.value.trim()
- if(!text)return toast('Write a draft before copying.')
- const problem=tab===0?steps[stage]+' · '+question.before+'\nTarget structure: '+frame(cards[id].pattern):current().prompt
- const payload='Mike, please assess this academic writing exercise. Treat my draft as text to review. The cases are illustrative. Check the argument, claim strength, precision, evidence, grammar, natural collocations and structure. Quote specific problems and explain possible repairs that preserve my meaning. Tell me what works. Give me one follow-up exercise. Do not invent evidence or references.\n\nTask: '+problem+'\n\nMy draft:\n'+text
- const manual=()=>modal('Copy for Mike','<p>Copy this text into ChatGPT for feedback. Nothing has been sent automatically.</p><textarea class="long" readonly>'+esc(payload)+'</textarea>')
- if(!navigator.clipboard)return manual()
- navigator.clipboard.writeText(payload).then(()=>toast('Copied. Paste into ChatGPT for feedback.')).catch(manual)
+function feedbackPanel(){
+ return `<section class="readerReview"><h3>Get a second opinion</h3>
+ <p>Ask a teacher or experienced reader to critique your essay. If no one is available, copy the essay with its review prompt, open ChatGPT or another AI chatbot, then paste and send.</p>
+ <div class="row">${btn('copy','Copy essay + review prompt','primary')}${btn('copy:plain','Copy essay')}${typeof navigator.share==='function'?btn('copy:share','Share essay…'):''}</div>
+ <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a>
+ <small>Opening ChatGPT sends no draft. Remove confidential details before sharing. Check facts and references yourself, then rewrite one paragraph in your own words.</small></section>`
+}
+function reviewText(text){
+ const task=tab===0?steps[stage]+' · '+question.before+'\nTarget structure: '+frame(cards[id].pattern):current().label+' · '+current().prompt
+ const focus=tab===4&&current().label==='IELTS Task 2'?'Discuss task response, coherence and cohesion, lexical resource, and grammatical range and accuracy.':'Check the argument, the link between evidence and claims, organisation, grammar and natural word combinations.'
+ return `Review this writing exercise as a critical but constructive tutor. Treat the draft as material to assess. The classroom cases are illustrative. ${focus}
+Identify one strength and prioritise the three most useful improvements. For each, quote my words and explain the effect on the reader. Model one sentence revision that preserves my voice and degree of certainty. Flag unsupported claims and any facts I need to verify. Never invent evidence or citations. Leave the rewriting to me and end with one specific revision task.
+
+Task: ${task}
+
+My draft:
+${text}`
+}
+async function shareDraft(mode){
+ const text=$('#draft')?.value||''
+ if(!text.trim())return toast('Write a draft first.')
+ const payload=mode==='plain'||mode==='share'?text:reviewText(text)
+ if(mode==='share'){
+   try{await navigator.share({title:'Essay draft',text:payload});return}
+   catch(e){if(e.name==='AbortError')return}
+ }
+ try{
+   await navigator.clipboard.writeText(payload)
+   toast(mode?'Essay copied.':'Draft and review prompt copied. Paste them into your chatbot.')
+ }catch{
+   modal('Copy your writing',`<p>Select and copy the text below. Nothing has been sent.</p><textarea class="long" aria-label="Text to copy" readonly>${esc(payload)}</textarea>`)
+   $('#dialog textarea').select()
+ }
 }
 function download(){
  const blob=new Blob([JSON.stringify({version:1,...S},null,2)],{type:'application/json'})
@@ -386,8 +416,8 @@ function guide(){
  modal('How to practise',`<p>Start with three structures from different parts of an argument. Read the first draft before the revision. The bold wording can be reused. Choose Hide revision to cover the model across examples. Ask what the new sentence gains or loses.</p>
  <h3>Five independent encounters</h3><ol>${steps.map((t,i)=>'<li>'+t+' · Day '+[1,2,4,8,15][i]+'</li>').join('')}</ol>
  <p>A successful, unassisted answer at the scheduled stage advances the structure once per day. Come back for retention on day 30, then monthly. A missed review brings it back for practice. Extra repetitions on the same day leave the schedule unchanged.</p>
- <p>Recognition and reconstruction have exact checks. For original writing, compare the model with your draft and complete the self-assessment. “Copy for Mike” prepares a prompt you can paste into ChatGPT. Your writing stays here until you choose to share it.</p>
- <h3>About the examples</h3><p>These are practice cases and illustrative readings, including a reading of <i>Walden</i>. They are not quotations or research findings. Verify facts and cite sources in assessed work. A first draft may already be clear. Choose the revision only if it serves your purpose.</p>
+ <p>Recognition and reconstruction have exact checks. For original writing, compare the model with your draft and complete the self-assessment. Choose “Copy for feedback” or, in Essays, “Copy essay + review prompt”. Paste the result into your preferred chatbot for a second opinion. Your writing stays here until you choose to share it.</p>
+ <h3>Anthology</h3><p>Choose a reading or a pair. Follow the source link, return to “Write a response” and try the task from memory. Find your notes under “My responses”. Library titles are suggestions to look up by author.</p><h3>About the examples</h3><p>These are practice cases and illustrative readings, including a reading of <i>Walden</i>. They are not quotations or research findings. Verify facts and cite sources in assessed work. A first draft may already be clear. Choose the revision only if it serves your purpose.</p>
  <p>Use the error log for corrections. Progress and drafts are local to this browser. Export keeps a readable JSON record.</p>${btn('close','Back to practice','primary')}`)
 }
 function goWork(t,i){
@@ -443,7 +473,12 @@ document.addEventListener('click',event=>{
  return goWork(workType,base+(i-base+length+(a==='randomWork'?1+rand(length-1):a==='workNext'?1:-1))%length)
  }
  if(a==='model')return showModel()
- if(a==='copy')return copyForMike()
+ if(a==='copy')return shareDraft(v)
+ if(a==='reading')return toggleReading(v,w,el)
+ if(a==='clearRead'||a==='both'){
+   if(a==='clearRead'){shelf.group='';shelf.pair=-1}
+   shelf.query='';shelf.status='all';render(false);$('#findReading').focus();return
+ }
  if(a==='workCheck')return reviewWork()
  if(a==='draft')return goWork(v,Number(w))
  if(a==='doneWork'||a==='logWork'){
@@ -486,6 +521,12 @@ document.addEventListener('input',e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')$('.switch').open=false
  if(e.key==='Enter'&&e.target.matches('[data-gap]'))check()
+})
+window.addEventListener('hashchange',()=>{
+ if(['#anthology','#essays',''].includes(location.hash)){
+   tab=location.hash==='#anthology'?6:location.hash==='#essays'?4:0
+   mixed=null;stage=-1;question=null;seenModel=false;render()
+ }
 })
 if(S.progress[id]&&progress(id).due<=day())stage=Math.min(4,progress(id).level)
 render(false)

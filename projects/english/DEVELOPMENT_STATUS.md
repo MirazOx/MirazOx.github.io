@@ -16,6 +16,10 @@ The original workspace files were recovered and integrated into the dashboard, t
 
 The 300 patterns use 15 recurring cases. Students see five pairs per pattern across literature, education, media, urban policy and technology. The working examples are illustrative. The 15 short annotated essays each address the first of four related prompts. Students assess original reasoning against a model and checklist. Automatic checks cover recognition, reconstruction and wording.
 
+The Anthology tab (`#anthology`) includes 44 external readings and eight further titles. Four pairs connect source texts to criticism, reporting or responses. Reading status, bookmarks and short responses are stored under `reading` in the existing browser record. Keep reading ids stable.
+
+The Essays tab (`#essays`) offers plain copy, copy with a review prompt, and device sharing of the essay where supported. The ChatGPT link opens a blank destination without sending the draft. The student chooses what to paste or share. Source links may change or be metered.
+
 The data check verifies counts and duplicate strings. It cannot assess every sentence for meaning or naturalness.
 
 ## Known limitations
