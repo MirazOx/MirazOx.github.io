@@ -50,7 +50,7 @@ function startDay(){
  session(plan('mix',old),true)
 }
 function checkDay(){
- if(db.s.day!==date()&&!document.hidden&&!$('modal').open&&document.activeElement?.id!=='answer'){
+ if(db.s.day!==date()&&!document.hidden&&!$('modal').open&&!writingNow()){
   clearNotes();startDay();render()
  }
 }
@@ -79,17 +79,12 @@ function topLine(){
 function practiceTools(){
  return '<div class="practiceTools">'+btn('tools',ic('layers',17)+'Speaking challenges','plain')+btn('errors','My corrections','plain')+(ready().length?btn('dueList',ready().length+' due for review','btn'):'')+'</div>'
 }
-function finishControls(i,k){
- return '<div class="finishControls">'+btn('rate:3',ic('check',19)+'Learned','primary')+
- (k===0?btn('next',ic('eye',18)+'Hide and recall','btn'):k===3?btn('backStage','Back to question','btn'):btn('rate:1','Review tomorrow','btn'))+
- '</div><div class="learnHint">Tap Learned to move on. Revisit anytime in Library.</div>'
-}
 let lastLearned=null
 function undoLearned(){
  const item=lastLearned;lastLearned=null
  if(!item||db.r[item.i]?.time!==item.time||db.stamp!==item.stamp)return notify('Open Learned in Library to resume this frame.')
  const {i,previous,session:before}=item
- db.s=before;before.steps[i]??=previous?1:0
+ notes=item.drafts;db.s=before;before.steps[i]??=previous?1:0
  if(previous)db.r[i]={...previous,time:stamp()}
  else db.r[i]={last:1,time:stamp(),tries:0,level:0,due:date()}
  reconcile()
@@ -118,11 +113,7 @@ function donePanel(){
  return '<div class="grid"><div class="panel success"><div class="logo">'+ic('check',25)+'</div><h1>'+title+'</h1><p>'+detail+'</p><div class="learnCount">'+n+' of 210 learned</div>'+
  (plan('mix').length?btn('more','Start a random set','primary wide space'):'')+
  (n?btn('learnedLibrary','Revisit learned frames','btn wide space'):'')+btn('progress','See progress','plain wide space')+
- (s.list.length?'<details class="space"><summary>Optional speaking challenge</summary><div id="challenge">'+challenge()+'</div></details>':'')+'</div>'+(s.list.length?queue():'')+'</div>'
-}
-function revisit(i){
- const d=$('modal');if(d.open)d.close()
- modal('Recall · Frame '+num(i),'<p class="example">'+esc(cards[i][2])+'</p><p class="example">'+esc(cards[i][4])+'</p><p class="small">Try both questions from memory. This frame will stay learned.</p>'+btn('detail:'+i,'Show frame and examples','primary wide'))
+ '</div>'+(s.list.length?queue():'')+'</div>'
 }
 function reopen(i){
  if(!learned(i))return
@@ -138,23 +129,18 @@ function reopen(i){
 }
 
 
-let bonusLink=new URLSearchParams(location.search).get('set')==='201',view=bonusLink?'library':'practice',interval,notes={},toastTimer,filtered=[]
+let bonusLink=new URLSearchParams(location.search).get('set')==='201',view=bonusLink?'library':'practice',notes={},toastTimer,filtered=[]
 function notify(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3700)}
-function stop(){clearInterval(interval);window.speechSynthesis?.cancel()}
-function clearNotes(){notes={}}
-function step(i){return db.s.steps[i]??(db.r[i]?1:0)}
+function stop(){window.speechSynthesis?.cancel()}
+function clearNotes(){notes={};lastLearned=null}
 function gotoCard(i){db.s.at=i;view='practice';store();render()}
 function header(){let links=[['practice','mic','Practice'],['library','books','Library'],['progress','chart','Progress']]
 $('bar').innerHTML=btn('practice','<img alt="" width="40" height="40" src="./icon192.png?v=4">The Speaking Lab','brand')+'<nav>'+links.map(([v,a,t])=>btn(v,ic(a)+t,view===v?'on':'')).join('')+'</nav><div class="tools flex">'+btn('transfer','Transfer','sync')+btn('devices','Get app','accessBtn')+btn('help',ic('help',22),'muted','How to practise')+'</div>'}
 function title(t,b=''){return '<div class="row title"><h1>'+t+'</h1>'+b+'</div>'}
-function render(){stop();header();$('app').innerHTML=(volatile?'<p class="hint">Private storage is unavailable. Keep this tab open to retain your progress.</p>':'')+(view==='practice'?practice():view==='library'?library():progress());if(view==='library')filter();window.scrollTo(0,0)}
+function render(){stop();header();$('app').innerHTML=(volatile?'<p class="hint">Private storage is unavailable. Keep this tab open to retain your progress.</p>':'')+(view==='practice'?practice():view==='library'?library():progress()+practiceTools());if(view==='library')filter();window.scrollTo(0,0)}
 function bookmark(i){return btn('save:'+i,ic('save'),'circle'+(saved(i)?' marked':''),saved(i)?'Remove bookmark':'Bookmark structure')}
 function queue(hide=false){let s=db.s;if(!s.list.length)return '';return '<section class="panel queue"><div class="row"><h2>This set</h2><span class="badge">'+s.finished.length+' of '+s.list.length+'</span></div><div class="track"><i style="width:'+s.finished.length*100/s.list.length+'%"></i></div>'+s.list.map((j,k)=>{let done=s.finished.includes(j),active=j===s.at;return btn('card:'+j,'<span class="num">'+(done?ic('check',16):k+1)+'</span>'+(hide?'Frame '+num(j):cards[j][3])+'<span class="end">'+(active?ic('wave'):learned(j)?'Learned':done?'Review':s.again.includes(j)?'Retry':due(j)?'Due':'')+'</span>','item '+(done?'past':active?'active':''))}).join('')+'</section>'}
 function highlight(i){let [p,m]=cards[i];if(i===200)return m.replace('takes issue with is not','<b>takes issue with is not</b>').replace('but our','<b>but</b> our');let a=p.split('…').map(t=>t.trim().replace(/[?.]$/,'')).filter(t=>t.length>=3).sort((a,b)=>b.length-a.length);let b=a.find(t=>m.toLowerCase().includes(t.toLowerCase()));if(!b)return m;let j=m.toLowerCase().indexOf(b.toLowerCase());return m.slice(0,j)+'<b>'+m.slice(j,j+b.length)+'</b>'+m.slice(j+b.length)}
-function coach(i,k){let note=k===0?(tips[i]||'Say the example once. Notice which words hold the sentence together and which you can replace.'):k===1?'Finish one complete thought. If a word comes out wrong, repair just that phrase and keep going.':k===2?'Keep the same structure, but change the subject and the details. Try to make it sound like something you’d actually say.':'Check the small words, verb forms and endings. Count a response as independent only if you could use the structure on both topics without a hint.'
-return '<div class="panel coach"><h3 class="flex">'+ic('bulb',21)+'Coach’s note</h3><p>'+note+'</p></div>'}
-const questions=['Would you take a well-paid job if it left you little time to read?','When should a journalist decide to delay a story?','Should universities reward students for challenging their teachers?','What makes a neighbourhood a good place to grow up?','Should you be allowed to opt out of being photographed in public?','What does a person owe the community they grew up in?','Is giving up a hobby ever a sensible choice?','Do public libraries need to be quiet?','Should an employer care how someone spends their free time?','Which matters more in a crisis, honesty or reassurance?','How can a teacher tell whether students are thinking for themselves?','When does personal ambition become a problem for other people?','What makes you change your mind about someone?','Describe a routine you would defend even if it seemed inefficient.','Is it easier to trust a stranger online or in person?','What would you change about the way people travel in Dhaka?','Do films make reliable history teachers?','Why do intelligent people sometimes share false stories?','Is there a place for competition in a friendship?','Should schools let students choose their own reading lists?']
-function challenge(){let s=db.s;return '<div class="meta">One minute · Free speaking</div><h2 class="space">'+questions[(s.challenge??db.log.length)%questions.length]+'</h2><p>Use '+(s.list.length>1?'two structures':'the structure')+' from today if they fit. Speak for a minute, then check which phrases came naturally.</p><details><summary>Reveal today’s patterns</summary>'+s.list.map(i=>'<div class="space">'+cards[i][0]+'</div>').join('')+'</details>'+btn('challenge','Different question','plain') }
 function bonusBar(full=false){
  const left=bonus.filter(i=>!learned(i)).length
  const open=db.s.list.length===10&&db.s.list[0]===200&&db.s.at!==null
@@ -174,22 +160,6 @@ function frameNav(i,list,action){
  if(list.length===1)return ''
  const at=list.indexOf(i), link=(inc,title)=>btn(action+':'+list[(at+inc+list.length)%list.length],title,'btn')
  return '<div class="frameNav">'+link(-1,'Previous')+'<span>'+(at+1)+' of '+list.length+'</span>'+link(1,'Next')+'</div>'
-}
-function wording(i,text){
- const clean=x=>x.toLowerCase().replace(/[’']s\b/g,' s').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim()
- let words=clean(text).split(' '),a=cards[i][0].split('…').map(clean).filter(Boolean),pos=0
- if(i===200)a=['what','takes issue with is not','but']
- if(i===6)a=['seems to be asking whether']
- if(!clean(text))return 'Type your sentence first, or compare it yourself after speaking.'
- if(!a.length)return 'Compare your answer with the examples.'
- for(let part of a){
-  let chunk=part.split(' '),found=false
-  for(let k=pos;k+chunk.length<=words.length;k++){
-   if(chunk.every((word,n)=>word===words[k+n])){pos=k+chunk.length;found=true;break}
-  }
-  if(!found)return 'Some fixed words are missing or out of order. Try again or reveal the frame to compare.'
- }
- return 'The fixed words appear in order. Check the meaning and grammar against the examples.'
 }
 const rounds=[
  'Should schools make financial literacy compulsory?','How would you improve public transport where you live?','Should journalists publish images made with AI?','What makes a book worth rereading?','Is a longer working week ever justified?','Why might a student hesitate to challenge a teacher?','Should museums be free to visit?','What would make a city feel safer after dark?','When is it worth changing your mind in public?','How should a newspaper correct a serious mistake?','Is privacy worth sacrificing for convenience?','Should universities assess teamwork?','Would you trade a higher salary for more free time?','How do you decide whether to trust a stranger?','Should libraries stay open all night?','Does speaking more than one language change how you think?','Describe a habit that saves you time.','Should employers look at applicants’ social media?','Why do some public campaigns fail?','What can local reporting achieve that national news cannot?','What would make you move away from your home town?','When should a teacher let a student fail?','Why can a popular idea be difficult to question?','Does owning fewer things make life easier?'
@@ -255,34 +225,77 @@ function coachAction(a,j){
  if(a==='resolve'){logbook.errors[j].done=!logbook.errors[j].done;bookSave();errorMenu()}
 }
 
-function practice(){let s=db.s,i=s.at,head=topLine()
-if(i===null)return head+donePanel()+practiceTools()
-let k=step(i),[p,m,q,t,q2]=cards[i],prompt=k===1?q:q2,old=db.r[i]?.tries||0,hide=k===1||k===2
-if(old%2)prompt=k===1?q2:q
-const nav=frameNav(i,s.list.length===1?ids:s.list,'move')
-const pattern='<div class="pattern" aria-label="'+esc(p)+'">'+esc(p).replaceAll('…','<span class="blank"></span>')+'</div>'
-let card='<div class="hero '+(k?'compact':'')+'"><div class="row"><span class="pill">'+ic('layers',17)+(hide?'Recall '+k+' of 2':k===3?'Reflect':'Frame '+num(i))+'</span><div class="flex">'+btn('speak',ic('sound'),'circle',hide?'Listen to question':'Listen to example')+bookmark(i)+'</div></div>'+(hide?'<p class="prompt" id="question">'+esc(prompt)+'</p>':pattern)+'</div><div class="inside">'
-card+=finishControls(i,k)+nav
-if(k===0){
- card+='<div class="row exampleHead"><h2>Five examples</h2>'+btn('rate:1','Review tomorrow','plain')+'</div>'+exampleList(i)+btn('rate:3',ic('check',18)+'Learned','primary wide')+btn('next','Hide and recall','plain wide')
+// A draft belongs to this frame in this tab. It never goes into progress or backups.
+function writingNow(){return !!document.activeElement?.hasAttribute?.('data-sentence')}
+function writeFields(i,repeat=false){
+ const prefix=repeat?'repeat':'draft'
+ return '<div class="writeFields">'+[1,2].map(n=>{
+  const id=prefix+'-'+i+'-'+n
+  return '<label for="'+id+'">Sentence '+n+'</label><textarea id="'+id+'" data-sentence="'+id+'" rows="3" placeholder="'+(n===1?'Write your own sentence…':'Use the same frame in a different sentence…')+'">'+esc(notes[id]||'')+'</textarea>'
+ }).join('')+'</div>'
 }
-if(hide){
- const z=i+'-'+k
- card+='<div class="row wraprow"><h3>'+(k===1?'Say it from memory':'Use it on a new topic')+'</h3><span class="accent timer flex" id="clock">'+(db.limit?ic('clock',17)+db.limit+'s':'')+'</span></div><p class="small space">Answer aloud, or type a sentence to check its wording.</p><div class="row wraprow aids">'+(db.limit?btn('timer','Start timer','btn timer'):'')+btn('hint',ic('eye',17)+'Reveal frame','plain')+'</div><div id="hint" class="hint" hidden></div>'
- card+='<details '+(notes[z]?'open':'')+' class="check"><summary>Check a typed answer</summary><textarea placeholder="Your sentence" aria-label="Your sentence" id="answer">'+esc(notes[z]||'')+'</textarea><div class="row wraprow">'+btn('checkWords','Check wording','btn')+'<small>Fixed words and order only</small></div><p id="result" role="status"></p></details>'
- card+=btn('next',k===1?'Switch topic':'Compare with examples','btn wide')+btn('backStage',k===1?'Back to examples':'Back to first question','plain wide')
+function model(i){
+ const p=esc(cards[i][0])
+ return '<div class="pattern" aria-label="'+p+'">'+p.replaceAll('…','<span class="blank"></span>')+'</div>'
 }
-if(k===3){
- let help=s.hints[i]
- card+=[1,2].map(x=>{let z=i+'-'+x;return notes[z]?'<div class="block"><b>'+(x===1?'First answer':'Second answer')+'</b><p>'+esc(notes[z])+'</p><small>'+wording(i,notes[z])+'</small></div>':''}).join('')
- card+='<div class="meta">Model answer</div><p class="example">'+highlight(i)+'</p><details><summary>Compare all five examples</summary>'+exampleList(i)+'</details>'+'<h2 class="space">Want another review?</h2><p class="small space">'+(help?'You revealed the frame. Try an unaided answer later if you still need practice.':'Choose a reminder only if you want to practise this again.')+'</p>'+btn('rate:0','Try again<small>Repeat this frame later in the session.</small>','btn rating')+btn('rate:1','Still learning<small>I hesitated or needed help. Review tomorrow.</small>','btn rating')+(help?'':btn('rate:2','Spaced review<small>I used it independently. Review in '+delay(i)+' day'+(delay(i)>1?'s':'')+'.</small>','btn rating'))
+function toggleText(hidden){
+ return ic('eye',17)+(hidden?'Show frame & examples':'Hide & practise')
 }
-return head+'<div class="grid study"><section class="panel">'+card+'</div></section><aside class="aside">'+queue(hide)+coach(i,k)+(hide||s.list.every(j=>j>=200)?'':bonusBar())+'</aside></div>'+practiceTools()}
+function switchButton(i,repeat=false){
+ const hidden=!repeat&&!!notes['hidden-'+i]
+ return '<button type="button" class="toggleFrame" data-do="'+(repeat?'repeatToggle':'toggle')+':'+i+'" aria-expanded="'+!hidden+'">'+toggleText(hidden)+'</button>'
+}
+function toggleFrame(b,i,repeat){
+ stop()
+ const hidden=b.getAttribute('aria-expanded')==='true'
+ if(!repeat)notes['hidden-'+i]=hidden
+ b.setAttribute('aria-expanded',String(!hidden))
+ b.innerHTML=toggleText(hidden)
+ if(repeat){
+  $('repeatModel').innerHTML=hidden?'':model(i)+exampleList(i)
+  $('repeatModel').hidden=hidden
+ }else{
+  $('frameText').innerHTML=hidden?'':model(i)
+  $('frameExamples').innerHTML=hidden?'':exampleBlock(i)
+  $('workbench').classList.toggle('fromMemory',hidden)
+ }
+}
+function exampleBlock(i){
+ return '<h2>Five examples</h2>'+exampleList(i)
+}
+function surpriseButton(){
+ return ids.some(learned)?btn('surprise','Surprise me','btn','Surprise me with a learned frame'):''
+}
+function surprise(){
+ const pool=ids.filter(learned)
+ if(pool.length)revisit(pool[Math.floor(Math.random()*pool.length)])
+}
+function revisit(i){
+ const d=$('modal');if(d.open)d.close()
+ stop()
+ modal('Revisit · '+num(i),'<div class="repeatTop">'+switchButton(i,true)+'</div><div id="repeatModel">'+model(i)+exampleList(i)+'</div>'+
+ '<h3>Your two sentences</h3>'+writeFields(i,true)+btn('close',ic('check',18)+'Done','primary wide')+'<p class="small space">This frame stays learned. Your daily set is unchanged.</p>')
+ d.scrollTop=0
+}
+function practice(){
+ const s=db.s,i=s.at
+ if(i===null)return topLine()+donePanel()+surpriseButton()
+ const hidden=!!notes['hidden-'+i]
+ const list=s.list.length===1?ids:s.list
+ const banner='<div class="hero"><div class="row"><div class="flex"><span class="frameNo">Frame '+num(i)+'</span>'+bookmark(i)+'</div>'+switchButton(i)+'</div><div id="frameText">'+(hidden?'':model(i))+'</div></div>'
+ const reference='<section id="frameExamples">'+(hidden?'':exampleBlock(i))+'</section>'
+ const writing='<section class="writing"><h2>Your turn</h2><p>Write two different sentences using the same frame.</p>'+writeFields(i)+btn('rate:3',ic('check',20)+'Learned · Next','primary wide')+frameNav(i,list,'move')+'</section>'
+ return topLine()+'<div id="workbench" class="study panel workbench'+(hidden?' fromMemory':'')+'">'+banner+'<div class="pages">'+reference+writing+'</div></div>'+
+ (ids.some(learned)?'<div class="extraRecall"><span>Revisit a learned frame?</span>'+surpriseButton()+'</div>':'')
+}
+function help(){
+ modal('How to practise','<p>Read the frame and examples. Write two sentences of your own. Use <b>Hide &amp; practise</b> whenever you want to try from memory. The same button shows the frame and examples again.</p><p>Tap <b>Learned · Next</b> when you feel confident. Previous and Next browse without marking anything learned.</p><p>Your sentences stay in this tab during the set. Only progress is saved. Use <b>Surprise me</b> for a random learned frame or choose one from Library.</p>')
+}
 function showDetail(j){
  const list=view==='library'?(filtered.includes(j)?filtered:ids):(db.s.list.length>1?db.s.list:ids)
  let d=$('modal')
  stop();if(d.open)d.close()
- modal(cards[j][3],frameNav(j,list,'detail')+'<div class="meta space">Frame '+num(j)+'</div><p class="accent">'+esc(cards[j][0])+'</p><div class="meta">Five examples</div>'+exampleList(j)+(learned(j)?'<p class="small">Learned · No automatic reviews</p>'+btn('revisit:'+j,'Recall once','primary wide')+btn('reopen:'+j,'Resume learning','btn wide space'):'<p class="small">Solo practice replaces your current queue. Ratings are kept.</p>'+btn('single:'+j,'Practise this frame','primary wide')))
+ modal(cards[j][3],frameNav(j,list,'detail')+'<div class="meta space">Frame '+num(j)+'</div><p class="accent">'+esc(cards[j][0])+'</p><div class="meta">Five examples</div>'+exampleList(j)+(learned(j)?'<p class="small">Learned · No automatic reviews</p>'+btn('revisit:'+j,'Practise again','primary wide')+btn('reopen:'+j,'Resume learning','btn wide space'):'<p class="small">Solo practice replaces your current queue. Ratings are kept.</p>'+btn('single:'+j,'Practise this frame','primary wide')))
  d.scrollTop=0
 }
 function moveFrame(j){
@@ -292,21 +305,19 @@ function moveFrame(j){
  if(s.finished.includes(j)){showDetail(j);return}
  gotoCard(j)
 }
-function help(){modal('How to practise','<p><b>Learned</b> finishes a frame immediately. It stays out of all automatic sessions. Choose Library, then Learned, to recall it once or resume learning.</p><p><b>Hide and recall</b> lets you try both questions. Use Review tomorrow for more practice or choose Spaced review after an unaided attempt.</p><p>Previous and Next let you browse. Neither changes your progress. The optional wording check only tests the order of the fixed words.</p>')}
-function delay(i){let r=db.r[i];return r&&!due(i)?r.due-date():days[r&&r.last!==0?Math.min(4,r.level+1):0]}
 function rate(n){let s=db.s,i=s.at,r=db.r[i],dt=date(),wasDue=due(i);if(i==null||learned(i))return;if(n===2&&s.hints[i])return
-const before=n===3?JSON.parse(JSON.stringify(s)):null
+const before=n===3?JSON.parse(JSON.stringify(s)):null, drafts=notes
 let lvl=n===2&&r?Math.min(4,r.level+(wasDue&&r.last!==0?1:0)):0
 db.r[i]={time:Math.max(stamp(),(r?.time||0)+1),tries:(r?.tries||0)+1,level:lvl,due:n===3?100000:n===0?dt:n===2&&r&&!wasDue?r.due:dt+days[lvl],last:n}
 db.log.push([dt,i,n,Date.now()+'-'+Math.random().toString(36).slice(2)]);db.log=db.log.slice(-1000);s.again=s.again.filter(a=>a!==i);delete s.hints[i];s.steps[i]=1
 if(n){if(!s.finished.includes(i))s.finished.push(i)}else s.again.push(i)
 let rest=s.list.filter(a=>!s.finished.includes(a)&&!s.again.includes(a))
-for(let k of [1,2]){let z=i+'-'+k;delete notes[z]}
+
 const next=nextPending(s)
 if(next===null&&s.extra?.daily&&plan('mix').length)freshSet()
 else gotoCard(next)
 if(n===3){
- lastLearned={i,session:before,previous:r,time:db.r[i].time,stamp:db.stamp}
+ lastLearned={i,drafts,session:before,previous:r,time:db.r[i].time,stamp:db.stamp}
  notify('Frame '+num(i)+' learned.')
  $('toast').innerHTML+=' '+btn('undo','Undo','undo')
 }
@@ -314,7 +325,7 @@ if(!n)notify(rest.length?'Queued for another try this session.':'Try it once mor
 
 function option(v,t,sel){return '<option value="'+v+'" '+(v==sel?'selected':'')+'>'+t+'</option>'}
 function modal(h,body){let d=$('modal');d.innerHTML='<div class="row"><h2>'+h+'</h2>'+btn('close',ic('x'),'circle','Close')+'</div>'+body;d.showModal()}
-function settings(){modal('Session settings','<label>Practice mode<select id="mode">'+[['mix','Daily five · random'],['due','Due today ('+ready().length+')'],['saved','Bookmarks ('+db.saved.filter(i=>!learned(i)).length+')'],['shuffle','Custom shuffle']].map(([v,t])=>option(v,t,db.mode)).join('')+'</select></label><label>Other modes · set size<select id="len">'+[3,5,10].map(n=>option(n,n,db.len)).join('')+'</select></label><label>Optional timer per answer<select id="limit">'+[0,15,30,45,60].map(n=>option(n,n?n+' seconds':'Untimed',db.limit)).join('')+'</select></label><p class="small">Each day starts with five random frames. Finish them to get another five. Other modes last for one set. Starting a set replaces temporary answers and keeps your ratings and bookmarks.</p><p id="warn" role="status"></p>'+btn('apply','Start new session','primary wide'))}
+function settings(){modal('Session settings','<label>Practice mode<select id="mode">'+[['mix','Daily five · random'],['due','Due today ('+ready().length+')'],['saved','Bookmarks ('+db.saved.filter(i=>!learned(i)).length+')'],['shuffle','Custom shuffle']].map(([v,t])=>option(v,t,db.mode)).join('')+'</select></label><label>Other modes · set size<select id="len">'+[3,5,10].map(n=>option(n,n,db.len)).join('')+'</select></label><p class="small">Each day starts with five random frames. Finish them to get another five. Other modes last for one set. Starting a set replaces temporary answers and keeps your ratings and bookmarks.</p><p id="warn" role="status"></p>'+btn('apply','Start new session','primary wide'))}
 let query='',topic=bonusLink?20:-1,kind='all'
 function library(){return title('Structure library',btn('settings',ic('settings',18)+'New session'))+'<div id="bonusHead">'+bonusBar(topic===20)+'</div><div class="filters"><input id="search" type="search" aria-label="Search structures" placeholder="Search all 210 structures" value="'+esc(query)+'"><select id="topic" aria-label="Topic">'+option(-1,'All topics',topic)+topics.map((t,j)=>option(j,t,topic)).join('')+'</select><select id="kind" aria-label="Status">'+[['all','All structures'],['learned','Learned'],['active','Still learning'],['saved','Bookmarked'],['due','Due now'],['new','New'],['seen','Practised']].map(([v,t])=>option(v,t,kind)).join('')+'</select></div><p class="muted block" id="matches"></p><div id="results" class="panel"></div>'}
 function filter(){query=$('search').value;topic=+$('topic').value;kind=$('kind').value
@@ -322,9 +333,8 @@ $('bonusHead').innerHTML=bonusBar(topic===20);let list=ids.filter(i=>(topic===-1
 filtered=list;$('matches').textContent=list.length+' of 210 structures';$('results').innerHTML=list.map(i=>'<div class="row lib">'+btn('detail:'+i,'<small>'+num(i)+' · '+(learned(i)?'✓ Learned · ':'')+cards[i][3]+'</small>'+cards[i][0],'')+bookmark(i)+'</div>').join('')||'<p class="pad">No matches. Try another topic or filter.</p>'}
 function progress(){let r=Object.keys(db.r).length,retained=ids.filter(learned).length,dt=date()
 return title('Your progress',btn('learnedLibrary','Revisit learned frames'))+'<div class="stats">'+[[retained+' / 210','Learned'],[r-retained,'Still learning'],[ready().length,'Due now']].map(([n,t])=>'<div class="panel pad"><b>'+n+'</b>'+t+'</div>').join('')+'</div><div class="progress"><section class="panel pad"><h2>Next reviews</h2>'+[...new Set(Object.values(db.r).filter(r=>r.last!==3).map(r=>Math.max(dt,r.due)))].sort((a,b)=>a-b).map(day=>{let list=ids.filter(i=>db.r[i]&&!learned(i)&&Math.max(dt,db.r[i].due)===day);return '<details><summary>'+(dt===day?'Due now':pretty(day))+' · '+list.length+'</summary>'+list.map(i=>btn('detail:'+i,num(i)+' · '+(learned(i)?'✓ Learned · ':'')+cards[i][3],'item')).join('')+'</details>'}).join('')+(r>retained?'':'<p class="muted block">No reviews scheduled.</p>')+'<h2 class="block">Last seven days</h2>'+Array.from({length:7},(_,x)=>{let l=db.log.filter(a=>a[0]===dt-x);return '<div class="row space"><span>'+pretty(dt-x)+'</span><span>'+new Set(l.map(a=>a[1])).size+' practised · '+new Set(l.filter(a=>a[2]===3&&learned(a[1])).map(a=>a[1])).size+' learned</span></div>'}).join('')+'<p class="small block">Based on your own ratings. Saved in this browser. Use Transfer to move your practice history between devices.</p></section><section class="panel pad"><h2>Learned by topic</h2>'+topics.map((t,j)=>{let n=ids.slice(j*10,j*10+10).filter(learned).length;return '<div class="row space"><span>'+t+'</span><small>'+n+'/10</small></div><div class="track"><i style="width:'+n*10+'%"></i></div>'}).join('')+'</section></div>'}
-function timer(){clearInterval(interval);let end=Date.now()+db.limit*1000;let b=document.querySelector('[data-do="timer"]');if(!b)return;b.textContent='Restart timer';let tick=()=>{let left=Math.max(0,Math.ceil((end-Date.now())/1000));$('clock').innerHTML=ic('clock',17)+(left?left+'s':'Time’s up');$('clock').classList.toggle('low',left<=5);if(!left)clearInterval(interval)};tick();interval=setInterval(tick,250)}
 function newSession(list){clearNotes();session(list);view='practice';render()}
-document.addEventListener('input',e=>{if(e.target.id==='answer'){notes[db.s.at+'-'+step(db.s.at)]=e.target.value;$('result').textContent=''}if(['search','topic','kind'].includes(e.target.id))filter()})
+document.addEventListener('input',e=>{if(e.target.dataset?.sentence)notes[e.target.dataset.sentence]=e.target.value;if(['search','topic','kind'].includes(e.target.id))filter()})
 document.addEventListener('click',e=>{let b=e.target.closest('button[data-do]');if(!b)return;let [a,x]=b.dataset.do.split(':'),j=+x,s=db.s,i=s.at,d=$('modal')
 if(['practice','library','progress'].includes(a)){if(a==='library'&&view!=='library'){topic=-1;kind='all';query=''}view=a;render()}
 if(a==='learnedLibrary'){d.close();learnedLibrary();return}
@@ -345,7 +355,7 @@ if(a==='settings')settings()
 if(a==='close')clearInterval(trialTick);if(a==='close'){stop();d.close()}
 if(a==='apply'){let mode=$('mode').value;if(!plan(mode).length){$('warn').textContent=mode==='saved'?'No unfinished bookmarks. Choose another mode.':'No frames available in this mode. Revisit learned frames in Library.';return}
 if(mode==='mix'){d.close();clearNotes();startDay();view='practice';render();return}
-db.mode=mode;db.len=+$('len').value;db.limit=+$('limit').value;d.close();newSession(plan())}
+db.mode=mode;db.len=+$('len').value;d.close();newSession(plan())}
 if(a==='more')return freshSet()
 if(a==='dueList')return newSession(ready().slice(0,5))
 if(a==='undo')return undoLearned()
@@ -354,15 +364,10 @@ if(a==='card'){if(s.finished.includes(j)){showDetail(j);return}gotoCard(j)}
 if(a==='detail')showDetail(j)
 if(a==='single'){if(learned(j))return revisit(j);d.close();clearNotes();session([j]);db.s.steps[j]=0;view='practice';store();render()}
 if(a==='move')moveFrame(j)
-if(a==='next'&&step(i)<3){s.steps[i]=step(i)+1;store();render()}
-if(a==='backStage'&&step(i)>0){if(step(i)===1)s.hints[i]=true;s.steps[i]=step(i)-1;store();render()}
-if(a==='checkWords')$('result').textContent=wording(i,$('answer').value)
-if(a==='speak')say($('question')?.textContent||cards[i][1])
+if(a==='toggle'||a==='repeatToggle')return toggleFrame(b,j,a==='repeatToggle')
+if(a==='surprise')return surprise()
 if(a==='listen'){let [frame,ex]=x.split('-').map(Number);say(examples(frame)[ex])}
 if(a==='rate'&&e.detail!==2)rate(j)
-if(a==='hint'){let hint=$('hint');hint.hidden=!hint.hidden;hint.textContent=hint.hidden?'':cards[i][0];b.innerHTML=ic('eye',17)+(hint.hidden?'Reveal frame':'Hide frame');if(!hint.hidden){s.hints[i]=true;store()}}
-if(a==='challenge'){db.s.challenge=((db.s.challenge??db.log.length)+1)%questions.length;store();$('challenge').innerHTML=challenge()}
-if(a==='timer')timer()
 })
 window.addEventListener('pagehide',stop);render()
 document.addEventListener('visibilitychange',checkDay);window.addEventListener('focus',checkDay);setInterval(checkDay,60000)

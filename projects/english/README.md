@@ -15,7 +15,7 @@ Progression: Correctness → Automaticity → Naturalness → Precision → Eloq
 | Collocations | `projects/english/collocations/` | 500 items |
 | Confusables | `projects/english/confusables/` | 500 items |
 | Articles | `projects/english/articles/` | 500 items |
-| The Speaking Lab | `projects/my200/` | 210 frames, 420 questions, 1,050 examples |
+| The Speaking Lab | `projects/my200/` | 210 frames, 1,050 examples, two original sentences per frame |
 | The Critical Writing Lab | `projects/english/critical-writing/` | 300 structures, 1,500 paired examples, 60 essay prompts |
 
 ## Architecture
@@ -57,7 +57,7 @@ Banks must stay valid JSON and be followed by `const subject`, `const BY` or `co
 
 Never rename a key, change an item id or reorder the vocabulary list without a migration. Learners would lose progress.
 
-Review intervals: 3, 10, 30 days in the six 500-item engines; 1, 3, 7, 14 days in Vocabulary; 1, 3, 7, 14, 30 days for optional Speaking reviews. Each day starts with five shuffled patterns. Learned frames use `last=3` and `due=100000` and return only by explicit request.
+Review intervals: 3, 10, 30 days in the six 500-item engines; 1, 3, 7, 14 days in Vocabulary; legacy Speaking reviews keep their existing due dates. Each day starts with five shuffled patterns. Learned frames use `last=3` and `due=100000` and return only by explicit request.
 
 ## Run and test
 
