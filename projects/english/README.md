@@ -8,6 +8,7 @@ Progression: Correctness → Automaticity → Naturalness → Precision → Eloq
 
 | Trainer | Path | Content |
 |---|---|---|
+| Grammar practice | `projects/english/grammar/` | 70 rules and 1,764 exercises across four modules |
 | GRE Vocabulary | `projects/english/vocabulary/` | 500 words |
 | Prepositions | `projects/english/prepositions/` | 500 items |
 | Phrasal verbs | `projects/english/phrasal-verbs/` | 500 items |
@@ -25,6 +26,7 @@ Plain HTML, CSS and JavaScript. No framework, build step, package install, serve
 - `index.html` is the dashboard. Each card carries a `data-key` that `menu.js` uses to show progress.
 - `lab.css` holds shared tokens and components. It loads after each trainer's own inline styles.
 - `menu.js` runs on the dashboard and the trainers here. Writing only uses its navigation and has its own mixed practice. It provides Mixed practice, My errors, Reported items, the per-trainer extra drills and the daily counts. `data-subject` on its script tag names the page.
+- The grammar collection retains its four standalone HTML files and local progress backups. The dashboard reads the four records for attempts and reviews. Open the relevant module to practise mistakes. Mixed practice uses the original seven banks.
 - Each of the seven 500-item trainers is self-contained. Its styles, question bank and engine are inline.
 - `atlas.webp` is the 4 × 2 sheet of trainer illustrations. `lab.svg` is the logo and `gre.svg` the vocabulary icon.
 - `../my200/` is separate: `data.js` (content), `studio.js` (app), `devices.js` (transfer and install), `style.css`, and `sw.js` (offline cache).
@@ -46,6 +48,7 @@ Banks must stay valid JSON and be followed by `const subject`, `const BY` or `co
 
 | Key | Holds |
 |---|---|
+| `english-lab.tense-practice.v1`, `english-lab.causatives.v1`, `english-lab.conditionals.v1`, `voice-practice-v1` | Grammar answers and review records |
 | `critical-writing-v1` | Writing progress, outlines, drafts, self-reviews, corrections and bookmarks |
 | `gre500_v1` | Vocabulary progress (numeric item index) |
 | `preposition-drill-v1`, `phrasalverbs-500-v1`, `idioms-500-v1`, `collocations-500-v1`, `confusables-500-v1`, `articles-500-v2` | Trainer progress by item id |

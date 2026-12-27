@@ -34,5 +34,20 @@ for(const k of ['before','after']){
 }
 check(writing.essayBank.length===15&&writing.essayBank.every(e=>e.paragraphs.length===4&&e.prompts.length===4)&&!duplicates(writing.essayBank.flatMap(e=>e.prompts)),'writing: 15 case essays, 60 prompts')
 guide('writing',fs.readFileSync(writingDir+'index.html','utf8'))
+const grammarDir='projects/english/grammar/'
+const hub=fs.readFileSync(grammarDir+'index.html','utf8')
+guide('grammar',hub)
+for(const [file,count,rules] of [['Tense-Practice.html',500,20],['Causative-Verbs.html',200,9],['Conditionals.html',500,12],['voice-practice.html',564,29]]){
+  const html=fs.readFileSync(grammarDir+file,'utf8')
+  const code=html.split('<script>')[1].split('</script>')[0]
+  new Function(code)
+  const data=code.split(/const icons=|\/\* Answer patterns/)[0]
+  const [items,lessons]=new Function(data+';return typeof DATA==="undefined"?[bank,lessons]:[DATA.items,DATA.rules]')()
+  check(items.length===count&&lessons.length===rules,file+' has '+count+' exercises and '+rules+' rules')
+  check(hub.includes('href="'+file+'"')&&html.includes('href="./index.html"'),file+' navigation')
+}
+for(const n of ['articles','prepositions','collocations','confusables','idioms','phrasal-verbs','vocabulary','critical-writing','']){
+  check(fs.readFileSync('projects/english/'+(n?n+'/':'')+'index.html','utf8').includes('href="/projects/english/grammar/"'),(n||'dashboard')+' links to grammar')
+}
 if(failed){console.log(`\n${failed} check(s) failed`);process.exit(1)}
 console.log('\nAll checks passed')

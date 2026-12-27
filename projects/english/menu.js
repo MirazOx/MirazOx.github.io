@@ -1,8 +1,8 @@
 (()=>{
 'use strict'
 const page=document.currentScript.dataset.subject, q=s=>document.querySelector(s)
-const keys={writing:'critical-writing-v1',vocabulary:'gre500_v1',prepositions:'preposition-drill-v1','phrasal-verbs':'phrasalverbs-500-v1',idioms:'idioms-500-v1',collocations:'collocations-500-v1',confusables:'confusables-500-v1',articles:'articles-500-v2',speaking:'my200-studio-1'}
-const names={writing:'The Critical Writing Lab','phrasal-verbs':'Phrasal verbs',vocabulary:'GRE Vocabulary',prepositions:'Prepositions',idioms:'Idioms',confusables:'Confusables',articles:'Articles',collocations:'Collocations',speaking:'The Speaking Lab'}
+const keys={grammar:['english-lab.tense-practice.v1','english-lab.causatives.v1','english-lab.conditionals.v1','voice-practice-v1'],writing:'critical-writing-v1',vocabulary:'gre500_v1',prepositions:'preposition-drill-v1','phrasal-verbs':'phrasalverbs-500-v1',idioms:'idioms-500-v1',collocations:'collocations-500-v1',confusables:'confusables-500-v1',articles:'articles-500-v2',speaking:'my200-studio-1'}
+const names={grammar:'Grammar practice',writing:'The Critical Writing Lab','phrasal-verbs':'Phrasal verbs',vocabulary:'GRE Vocabulary',prepositions:'Prepositions',idioms:'Idioms',confusables:'Confusables',articles:'Articles',collocations:'Collocations',speaking:'The Speaking Lab'}
 const drills={
  "articles":[
  ["At the newsroom","Yesterday I interviewed ___ economist. ___ economist had just published ___ report on rents. ___ report focused on Dhaka.","an|the|a|the","Introduce someone with an before a vowel sound. Use the once the reader can identify that person or report."],
@@ -76,8 +76,8 @@ if(menu){
  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
 }
-if(page==='writing')return
-const src=Object.keys(keys).filter(k=>k!=='speaking'&&k!=='writing')
+if(page==='writing'||page==='grammar')return
+const src=Object.keys(keys).filter(k=>k!=='grammar'&&k!=='speaking'&&k!=='writing')
 let series=[],step=0,score=0,round='',focus=null,custom=false
 const active=()=>{
  if(!page)return null
@@ -87,6 +87,23 @@ const active=()=>{
 }
 function isHeld(n,id){return !!flagged()[n+'/'+id]}
 function status(n){
+ if(n==='grammar'){
+   let seen=0,due=0
+   const today=day()
+   for(const key of keys.grammar){
+     const s=read(key)
+     if(key==='voice-practice-v1'){
+       seen+=Object.keys(s.hist||{}).length
+       due+=Object.values(s.err||{}).filter(e=>e.stage==='fix'||e.due<=today).length
+     }else{
+       for(const round of Array.isArray(s.sets)?s.sets:[]){
+         seen+=round.items?(round.all||[]).filter(id=>round.items[id]?.done).length:(round.answers||[]).filter(x=>x!=null).length
+       }
+       due+=Object.values(s.errors||{}).filter(e=>!e.corrected||(!e.verified&&(!e.due||e.due<=today))).length
+     }
+   }
+   return {seen,due,res:[]}
+ }
  const saved=read(keys[n]),res=[]
  const now=Date.now()
  if(n==='writing'){
@@ -116,7 +133,7 @@ function dashboard(){
   const a=q('[data-key="'+n+'"]');if(!a)continue
   const s=status(n);due+=s.due;s.res.forEach(id=>err.add(n+'/'+id))
   let line=a.querySelector('.labMuted')||document.createElement('span')
-  line.className='labMuted';line.textContent=(s.seen?s.seen+' of '+(n==='speaking'?210:n==='writing'?300:500)+' practised':'Ready to start')+(s.due?' · '+s.due+' due':'')+(s.res.length?' · '+s.res.length+' to fix':'')
+  line.className='labMuted';line.textContent=(s.seen?s.seen+' of '+(n==='grammar'?'1,764':n==='speaking'?210:n==='writing'?300:500)+' practised':'Ready to start')+(s.due?' · '+s.due+' due':'')+(s.res.length?' · '+s.res.length+' to fix':'')
   a.append(line)
  }
  let s=stats()

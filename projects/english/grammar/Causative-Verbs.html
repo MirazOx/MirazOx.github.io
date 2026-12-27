@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Causative verbs · English Lab</title>
+<style>
+:root{--ink:#192f2c;--muted:#566962;--green:#14644e;--deep:#104c3d;--soft:#e5f3e9;--paper:#fafaf6;--line:#dce3dc;--accent:#b24518;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button{font:inherit;font-weight:550;color:inherit;cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+button:disabled{cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #de8137;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,.brand,.sample,.prompt,.score{font-family:var(--serif);font-weight:normal;line-height:1.14}
+h1{font-size:clamp(2.8rem,5vw,4rem);letter-spacing:-.045em}
+h2{font-size:2.55rem;letter-spacing:-.035em}
+h3{font-size:1.15rem;letter-spacing:-.025em}
+.wrap{max-width:1136px;padding:0 36px;margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.top,.row,.brand,.tabs,.btn,.item,.badge,.stat,.switch,.navbtn,.space,.exbar{display:flex;align-items:center;gap:10px}
+.top{height:76px;justify-content:space-between;position:relative}
+.brand{font-size:1.55rem;letter-spacing:-.045em;font-weight:bold;gap:11px}
+.tabs{height:100%;gap:30px;position:absolute;left:50%;transform:translateX(-50%)}
+.navbtn{height:100%;position:relative;color:var(--muted);gap:8px}
+.navbtn[aria-pressed=true],.navbtn:hover,.link:hover{color:var(--green)}
+.navbtn[aria-pressed=true]:after{content:"";height:3px;background:var(--green);position:absolute;bottom:0;width:100%;border-radius:2px}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.stat{font-size:.88rem;color:var(--muted);gap:8px}.stat b{color:var(--ink)}
+.ring{width:24px;height:24px;display:grid;place-items:center;background:conic-gradient(var(--green) var(--angle),#e3e9e5 0);border-radius:50%}.ring:after{content:"";background:#fff;border-radius:50%;width:17px;height:17px}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:36px 0 33px;gap:16px}
+.hero p{margin-top:10px;color:var(--muted);font-size:1.05rem;max-width:660px}
+.art{width:270px;flex:none;margin:-16px 12px -12px 0}
+.layout{display:grid;grid-template-columns:222px minmax(0,1fr);gap:36px;align-items:start;padding-bottom:65px}
+aside{position:sticky;top:24px}
+.label{font-size:.775rem;letter-spacing:.135em;color:var(--muted);font-weight:700;text-transform:uppercase}
+aside .label{margin:11px 0 13px 12px}
+.item{width:100%;padding:12px 13px;gap:13px;margin-bottom:5px;border-radius:11px;text-align:left;font-weight:550;font-size:1.05rem;border:1px solid transparent}
+.item:hover,.flat:hover,.iconBtn:hover{background:#eef1eb}
+.item[aria-pressed=true]{background:var(--soft);color:var(--deep);border-color:#cce4d3;font-weight:670}
+.item .ico{width:21px;height:21px}.item[aria-pressed=true]:after{content:"";margin-left:auto;width:7px;height:7px;background:var(--green);border-radius:50%}
+.ref{border-top:1px solid var(--line);padding:17px 0;margin-top:17px}
+.flat,.link,.iconBtn{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:.925rem;border-radius:8px;padding:9px 11px}
+.link{padding:6px 0;text-decoration:underline;text-underline-offset:4px}
+.card{background:#fff;padding:30px 34px 25px;border:1px solid var(--line);border-radius:20px;box-shadow:0 3px 10px #1d493509}
+.space,.exbar{justify-content:space-between;flex-wrap:wrap}
+.badge{background:#f9eedc;color:#884a19;padding:4px 11px;line-height:1.45;border-radius:40px;font-size:.82rem;font-weight:600}
+.title{gap:15px;flex-wrap:wrap}
+.intro{color:#455d55;margin:9px 0 19px;font-size:1.06rem}
+.switch{gap:4px;padding:4px;background:#f0f3ef;border-radius:10px;width:fit-content;max-width:100%}
+.switch button{padding:6px 12px;font-size:.875rem;color:var(--muted);border-radius:7px}
+.switch button[aria-pressed=true]{color:var(--deep);background:#fff;box-shadow:0 1px 4px #15352320}
+.pattern{background:#eff7f1;padding:21px 24px 22px;border:1px solid #dcece0;border-radius:13px}
+.formula{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-weight:650;font-size:1.03rem}
+.plus{font-weight:400;color:#748a80}
+.cause{color:var(--green);font-weight:bold}.verb{color:var(--accent);font-weight:bold}
+.sample{font-size:clamp(1.5rem,2.6vw,1.94rem);margin-top:12px;line-height:1.35;letter-spacing:-.015em}
+.sample .verb{position:relative;display:inline-block}
+.sample .verb:after{content:"";position:absolute;bottom:-4px;left:0;right:0;height:5px;border-top:2px solid #e88848;transform:rotate(-1.6deg);border-radius:50%}
+.note{margin:17px 0 9px}
+details{margin:8px 0 21px}summary{display:flex;align-items:center;list-style:none;cursor:pointer;color:var(--green);font-size:.94rem;gap:6px;font-weight:600;padding:4px 0}
+summary::-webkit-details-marker{display:none}summary .ico{width:17px}details[open] summary .ico{transform:rotate(180deg)}
+.deep{padding:12px 16px;border-left:3px solid #e5c190;margin:8px 0;background:#fffbf4}.deep p+p{margin-top:9px}
+.exbar{border-top:1px solid var(--line);padding:19px 0 9px;gap:6px}
+.exbar .flat{font-size:.875rem;padding:6px}.flat .ico{width:18px}
+.examples{list-style:none;margin:0;padding:0;counter-reset:ex}
+.examples li{counter-increment:ex;display:flex;gap:15px;align-items:baseline;padding:13px 0;border-bottom:1px solid #edf0ec;font-size:1.055rem}
+.examples li:before{content:counter(ex,decimal-leading-zero);color:#748279;font-size:.81rem;min-width:1.25rem;font-variant-numeric:tabular-nums}
+.examples .cause{font-weight:600}
+.blank{color:var(--accent);font-size:.95rem;border-bottom:1px dashed currentColor;background:#fff4ea;padding:0 9px;border-radius:4px}
+.actions{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{background:var(--green);color:white;padding:11px 18px;border-radius:10px;justify-content:center;font-size:.95rem}
+.btn:hover{background:var(--deep)}
+.outline{background:#fff;color:var(--ink);border:1px solid #d6ded7}
+.outline:hover,.option:enabled:hover,.map button:hover{background:#f3f8f4;border-color:#74a895}
+.btn:disabled{opacity:.48}.small{font-size:.88rem;color:var(--muted)}
+dialog{position:fixed;border:none;max-width:min(92vw,650px);width:100%;max-height:88dvh;padding:26px;border-radius:18px;color:inherit;box-shadow:0 16px 58px #19332d2a}
+dialog::backdrop{background:#10292172}dialog h2{font-size:1.9rem}dialog .space{margin-bottom:12px}
+.rule{display:block;width:100%;text-align:left;padding:12px 3px;border-top:1px solid var(--line)}
+.rule:hover{background:var(--paper)}.rule .formula{font-size:.97rem;gap:7px}.rule .small{margin-top:3px}
+.quiz{max-width:800px;margin:36px auto 65px}
+.quiz h2{font-size:2.1rem}
+.bar{height:7px;margin:14px 0 23px;border-radius:7px;background:#e7eee9;overflow:hidden}.bar div{height:100%;background:#278267}
+.prompt{font-size:clamp(1.65rem,3vw,2rem);line-height:1.45;margin:14px 0 25px;letter-spacing:-.02em}
+.gap{display:inline-block;border-bottom:2px solid #bb6b3c;width:3.5em;vertical-align:baseline}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{display:flex;align-items:center;gap:12px;border:1px solid #d8dfd9;text-align:left;padding:14px;border-radius:12px;min-height:62px;font-size:1.06rem;font-weight:500}
+.key,.map button{display:grid;place-items:center;border-radius:7px;min-width:32px;height:32px;padding:2px;background:#f1f3ef;font-size:.87rem;font-weight:600}
+.option .ico{margin-left:auto}
+.good{background:#e8f6ed!important;color:#16583d!important;border-color:#87c5a0!important}
+.bad{background:#fff0eb!important;color:#9c391f!important;border-color:#e7ae9a!important}
+.feedback{border:1px solid;border-radius:12px;padding:16px;margin-top:20px}.feedback p{margin-top:5px}.feedback .link{color:inherit}
+.map{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:18px 0}
+.map button{border:1px solid transparent;height:39px;min-width:0}.current{outline:2px solid var(--green);outline-offset:1px}
+.quiztop{margin-bottom:18px}.quizfoot{margin-top:13px}
+.score{font-size:3.3rem;color:var(--green);margin:10px 0}
+.review{padding:16px 0;border-top:1px solid var(--line)}.review p{margin-bottom:4px}
+@media(max-width:900px){
+.wrap{padding:0 24px}.layout{gap:22px;grid-template-columns:180px minmax(0,1fr)}.art{width:204px;margin-right:0}.hero{padding:29px 0}.card{padding:24px}.switch{margin-top:2px}.brand{font-size:1.32rem}.tabs{gap:22px}.stat{font-size:.81rem}
+}
+@media(max-width:720px){
+.wrap{padding:0 16px}.layout{display:block}.top{height:auto;flex-wrap:wrap;padding-top:13px;gap:4px}
+.tabs{position:static;transform:none;width:100%;height:48px;justify-content:center;gap:40px}.brand svg{width:31px;height:31px}
+.hero{position:relative;display:block;padding:24px 0 19px}.hero h1{font-size:clamp(1.85rem,7.75vw,2.8rem)}
+.art{position:absolute;width:23%;right:0;top:14px;max-width:107px;margin:0}
+.hero p{font-size:.95rem;line-height:1.45;margin-top:17px}
+aside{position:static;display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:14px}
+aside .label,.item .ico,.item[aria-pressed=true]:after,.ref span{display:none}
+.item{font-size:clamp(.8rem,3.65vw,1rem);display:block;width:auto;flex-grow:1;margin:0;padding:9px 1px}
+.ref{border:0;padding:0;margin:0}.ref .flat{padding:9px 5px}
+.card{padding:20px 17px;border-radius:16px}.pattern{padding:15px}
+h2{font-size:2.1rem}.intro,.note,.examples li{font-size:1rem}.formula{font-size:.93rem;gap:6px}
+.examples li{gap:8px}.exbar h3{font-size:1rem}.exbar .flat{font-size:.82rem}
+.quiz{margin-top:22px}.quiz h2{font-size:1.8rem}.quiztop{gap:12px}
+.options{grid-template-columns:1fr;gap:9px}.option{padding:10px 12px;min-height:52px}
+.map{grid-template-columns:repeat(5,1fr)}dialog{padding:20px}
+.btn{padding:10px 13px;font-size:.9rem}.quiz .flat{padding:7px 3px}
+}
+@media(max-width:365px){.art{display:none}.hero h1{font-size:2.1rem}.hero p{margin-top:8px}.exbar .ico{display:none}.card{padding:16px 12px}.switch button{padding:6px 9px}}
+.layout{grid-template-columns:264px minmax(0,1fr);gap:28px}
+aside{position:static}
+.group{margin:0 0 13px}
+.group .label{margin:0 0 5px 9px;font-size:.74rem}
+.patternLink{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;border-radius:9px;padding:9px 10px;font-size:.93rem;line-height:1.35;font-weight:500}
+.patternLink:hover,.match:hover{background:#eef3ed}
+.patternLink[aria-pressed=true],.match.here{color:var(--deep);font-weight:650;background:var(--soft)}
+.contrast{margin:21px 0 18px}.contrast h3{margin:0 0 8px}
+.match{width:100%;display:grid;grid-template-columns:70px 1fr;align-items:baseline;text-align:left;padding:8px 10px;font-weight:400;font-size:1rem;border-radius:8px}
+.formtag{font-weight:600;font-size:.84rem;color:var(--muted)}
+.contrast p{margin-top:10px;font-size:.95rem}
+dialog .group{margin-top:17px}
+@media(max-width:900px){.layout{grid-template-columns:215px minmax(0,1fr);gap:16px}.patternLink{font-size:.88rem}}
+@media(max-width:720px){
+aside{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+aside .group{margin:0}aside .group .label{display:block;margin:0 0 4px 4px;font-size:.7rem;letter-spacing:.07em}
+aside .group:first-child{grid-row:1/3}
+aside .ref{grid-column:1/-1}aside .ref span{display:inline}aside .ref button.flat{padding:2px 5px}
+aside .patternLink{line-height:1.24;font-size:.83rem;padding:7px 5px}
+.match{grid-template-columns:54px 1fr;font-size:.95rem;padding:8px}.formtag{font-size:.75rem}
+.quiztop{align-items:center;gap:8px}.quiztop .btn{padding:8px 11px}
+}
+.navbtn{white-space:nowrap}.errBadge{font-size:.76rem;line-height:1.6;padding:0 6px;border-radius:20px;color:#943811;background:#ffecdf}
+.logLead{color:var(--muted);margin:16px 0}
+.filterRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600}
+.filterRow select{padding:10px 12px;max-width:100%;border:1px solid var(--line);background:white;color:var(--ink);font:inherit;font-weight:500;border-radius:9px}
+.logAction{margin:20px 0 26px}.empty{text-align:center;padding:24px 0 14px;border-top:1px solid var(--line)}
+.empty p{color:var(--muted);margin:8px auto 18px;max-width:460px}.empty button{margin:auto}
+.resume{padding:12px 16px;background:var(--soft);border-radius:12px;margin:0 0 16px}
+.logItem{padding:22px 0 12px}.logItem .small{margin:4px 0 12px}.logSentence{font:1.33rem/1.5 var(--serif)}
+.logItem details{margin:12px 0 4px}.picks{display:flex;flex-wrap:wrap;gap:5px 22px;font-size:.92rem;color:var(--muted);margin:12px 0 6px}.picks b{margin-left:6px;font-size:1.02rem}
+@media(max-width:940px){.tabs{gap:16px}.navbtn{gap:5px}.navbtn .ico{display:none}}
+@media(max-width:720px){.tabs{gap:0;justify-content:space-around}.navbtn{font-size:.93rem}.stat{font-size:.78rem}.stat .ring{display:none}.top{padding-left:12px;padding-right:12px}.logItem strong{font-size:.97rem}.filterRow{gap:4px}.filterRow select{width:100%}.switch button{padding:7px 9px}.logAction .btn{width:100%}}
+@media(max-width:360px){.navbtn{font-size:.85rem}.brand{font-size:1.14rem;gap:5px}.stat{font-size:.73rem}.switch button{font-size:.81rem}}
+a.brand{color:var(--ink);text-decoration:none}
+a.brand:hover{color:var(--green)}
+.tabs{gap:20px}
+.labStats,.labDue,.labTools{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.labStats>div{flex:1;font-size:.86rem;color:var(--muted)}
+.labStats b{display:block;color:var(--green);font-weight:normal;font-size:clamp(1.3rem,4vw,2.15rem);font-family:var(--serif);line-height:1.35}
+.labDue{background:var(--soft);border-radius:14px;padding:18px 20px;margin:18px 0 24px;justify-content:space-between}
+.labDue>div{flex:1 1 240px}.labDue p,.labBackup p{font-size:.94rem;line-height:1.5;margin-top:5px}
+.labDue strong{color:var(--deep);font-size:1.08rem}
+.labRows{margin-top:18px}.labRows button{display:grid;grid-template-columns:1fr 23% 65px;gap:16px;align-items:center;width:100%;border-top:1px solid var(--line);padding:14px 0;text-align:left}
+.labRows button:hover span:first-child{color:var(--green);text-decoration:underline}
+.labRows button span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-size:.9rem}
+.labRows small{display:block;color:var(--accent)}.labMeter{border-radius:5px;overflow:hidden;background:var(--line);height:7px}.labMeter i{display:block;background:var(--green);height:100%}
+.labBackup{margin-top:20px}.labTools{margin:16px 0 0;gap:10px}.labTools input[hidden]{display:none}
+@media(max-width:1100px){.tabs{gap:16px}.navbtn .ico{display:none}}
+@media(max-width:830px){.top{height:auto;flex-wrap:wrap;padding-top:12px;gap:4px}.tabs{order:3;position:static;transform:none;width:100%;height:46px;justify-content:space-around;gap:0}}
+@media(max-width:480px){.labRows button{grid-template-columns:1fr 16% 55px;gap:8px}.labDue{padding:14px}.labStats{gap:10px}.labStats>div{font-size:.78rem}.navbtn{gap:3px;font-size:clamp(.74rem,3.6vw,.92rem)}.errBadge{padding:0 4px}.labStats b{font-size:clamp(1.05rem,4.5vw,1.4rem);white-space:nowrap}}
+</style></head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="./index.html" aria-label="English Lab home"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#155e49"/><path d="M7 10q7-1 12 3v17q-6-4-12-3zm26 0q-7-1-12 3v17q6-4 12-3z" fill="#fcfcf0"/><path d="M25 8v12l2.5-2 2.5 1V7z" fill="#f4a54c"/></svg>English Lab</a>
+<nav class="tabs" aria-label="Study mode" id="tabs"></nav><div id="stat" class="stat"></div></div></header>
+<main class="wrap" id="main"></main><dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<template id="illustration">
+<svg class="art" aria-hidden="true" viewBox="0 0 310 166">
+<defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0V4" stroke="#173e32" stroke-width=".65" opacity=".4"/></pattern></defs>
+<ellipse cx="163" cy="147" rx="130" ry="8" fill="#e3e9df"/>
+<g stroke="#183e33" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<g fill="#72a88a"><path d="M86 135Q44 128 27 86Q70 87 86 135Z"/><path d="M76 127Q40 101 53 53Q83 75 76 127Z" fill="#a6c9a0"/><path d="M83 141Q54 115 15 125Q51 152 83 141Z" fill="#347759"/><path d="M96 144Q60 107 69 85M78 137L41 131M75 123L41 97M72 110L57 70" fill="none" stroke-width="1.4"/></g>
+<g transform="rotate(-2 155 130)">
+<path fill="#32765b" d="M256 111H95q-18 0-18 17t18 17h161v-5l-7-11 7-13z"/>
+<path fill="#fffae8" d="M254 116H118q-13 11 0 24h136q-7-12 0-24Z"/>
+<path d="M124 121h120m-111 5h102m-115 8h125" stroke="#c9bfa2" stroke-width="1"/>
+<path d="M94 112q-11 16 0 32m7-32q-11 16 0 32" stroke="#f6cf79" fill="none"/>
+<path d="M179 126h17l-2 29-8-7-9 7z" fill="#e97743"/>
+</g>
+<g transform="rotate(3 155 95)">
+<path d="M66 82H222q19 0 19 15t-19 15H66v-5l6-10-6-10z" fill="#eda749"/>
+<path d="M68 87h141q10 10 0 20H68q6-11 0-20z" fill="#fff9e6"/>
+<path d="M76 92h127M85 97h115M74 102h122" stroke="#caba99" stroke-width="1"/>
+<path d="M221 83q11 13 0 28m6-28q11 13 0 28" stroke="#8c5423" fill="none"/>
+</g>
+<g transform="rotate(-5 150 69)">
+<path d="M244 51H107Q87 51 87 68t20 17h137v-5l-6-11 6-13z" fill="#9ac6a8"/>
+<path d="M242 56H129q-12 12 0 24h113q-7-12 0-24z" fill="#fffae8"/>
+<path d="M133 61h99m-91 6h91m-102 7h95" stroke="#c9bfa2" stroke-width="1"/>
+<path d="M102 52q-12 16 0 32h11q-12-16 0-32z" fill="url(#hatch)"/>
+</g>
+<g transform="rotate(-33 185 43)">
+<path d="M108 42l23-8h110v16H131z" fill="#ffdc9e"/>
+<path d="M131 34h95v16h-95l3-4-3-4 3-4z" fill="#f39540"/>
+<path d="M135 39h90m-90 6h90" stroke-width="1.2" fill="none"/>
+<path d="M108 42l9-3v6z" fill="#173e32"/><path d="M225 34h9v16h-9z" fill="#a8c3b6"/><path d="M234 34h7q9 8 0 16h-7z" fill="#ec8361"/>
+</g>
+<path fill="#efad42" d="M76 14q1 13 10 14-9 1-10 14-2-13-11-14 9-1 11-14Zm193 53q2 10 9 11-7 1-9 11-1-10-8-11 7-1 8-11Z"/>
+<path d="M102 15v10m-5-5h10m154 17v12m-6-6h12" fill="none"/>
+</g></svg></template>
+<script>
+'use strict';
+
+const names=['Let','Make','Help','Have / Had','Get'];
+const lessons=[];
+function lesson(topic,variant,tag,description,pattern,sample,rule,deeper,compare,examples){
+ lessons.push({topic,variant,tag,description,pattern,sample,rule,deeper,compare,examples:examples.trim().split('\n')})
+}
+lesson(0,'','Permission','Use let when someone gives permission or allows something to happen.','let|someone|base verb','My parents |let| me |stay| up late.',
+'Use the base form of the next verb, like stay, go or read. Leave out “to”, even when you’re talking about the past.',
+'The base form is the one you find in a dictionary. Let stays the same in the past. In the present, it becomes lets after “he”, “she” or “it”. Only the first verb changes. The word between the verbs tells you who performs the second action.',
+'She lets me drive every Friday. Yesterday, she let me drive. In both sentences, I’m the driver.',
+`Please |let| me |finish| my sentence.
+Our teacher |lets| us |choose| our own books.
+Yesterday, Dad |let| me |borrow| his bike.
+Will you |let| her |join| the team?
+They didn’t |let| us |enter| the hall.
+The editor |let| him |write| the headline.
+My brother |lets| me |use| his camera.
+We |let| the children |play| outside.
+Don’t |let| the tea |get| cold.
+The guard |let| everyone |leave| early.`)
+lesson(1,'Active','Force or cause','Use make when someone requires an action or something causes a reaction.','make|someone|base verb','The coach |made| us |run| another lap.',
+'Use the base verb (V1) after the person. Made already shows the past, so the next verb stays in its base form.',
+'A person can require an action, but a sound, a smell or a story can also cause a reaction. In “The joke made me laugh”, nobody ordered me to laugh.',
+'The teacher makes him read aloud. Yesterday, she made him read aloud. The verb after him stays the same.',
+`The cold air |made| me |shiver|.
+Our editor |makes| us |check| every name.
+That film |made| my sister |cry|.
+The coach |made| the players |repeat| the drill.
+The smell of coffee |makes| me |feel| awake.
+Did they |make| you |wait| outside?
+A sudden noise |made| the baby |wake| up.
+Don’t |make| him |apologise| in public.
+A good question can |make| people |think|.
+The new evidence |made| us |change| our minds.`)
+lesson(1,'Passive','Being required','Use be made to when the person who has to act comes first.','be made|to + base verb','We |were made| |to run| another lap.',
+'In the passive, put “to” back before the next verb. Choose am, is, are, was or were to match the subject and time.',
+'Ask who has to act. In “The coach made us run”, the coach gives the order. In “We were made to run”, we still do the running, but the sentence begins with “we”.',
+'They made Sami wait. Sami was made to wait. Both describe the same event.',
+`I |was made| |to rewrite| the report.
+The students |were made| |to stand| in line.
+Every visitor |is made| |to show| an ID card.
+We |were made| |to leave| our bags outside.
+She |was made| |to repeat| the test.
+New staff |are made| |to attend| a briefing.
+He |was made| |to pay| for the damage.
+The children |were made| |to put| their toys away.
+You may |be made| |to wait| until noon.
+The company |was made| |to replace| the faulty parts.`)
+lesson(2,'Without to','Assistance','Use help when you make an action easier for someone.','help|someone|base verb','Mina |helped| me |carry| the boxes.',
+'You can use the base verb directly after the person. With help, adding “to” is also correct.',
+'This shorter pattern is common in conversation. The person can be left out if the meaning is clear. In “We helped clean the room”, we took part in the cleaning.',
+'She helped me solve the problem. She helped me to solve the problem. Both mean she gave me assistance.',
+`Can you |help| me |find| my keys?
+My sister |helped| me |pack| my bag.
+Reading |helps| children |learn| new words.
+We |helped| our neighbours |move| house.
+The map |helped| us |avoid| traffic.
+A short walk |helps| me |relax|.
+The teacher |helped| him |understand| fractions.
+I’ll |help| you |prepare| for the interview.
+The guide |helped| them |cross| the river.
+These notes |help| me |remember| the rules.`)
+lesson(2,'With to','Assistance','With help, you can also put to before the action.','help|someone|to + base verb','Mina |helped| me |to carry| the boxes.',
+'After “to”, use the base form. Helped me to carry and helped me carry have the same meaning.',
+'Keep the little word “to” attached to the action. In this pattern, “to” introduces an infinitive. The time is already clear from helps, helped or will help.',
+'He helps me to write. He helped me to write. He will help me to write. The words “to write” stay the same.',
+`The tutor |helped| me |to plan| my essay.
+The diagram |helps| us |to see| the difference.
+Could you |help| her |to open| the window?
+My uncle |helped| me |to learn| Spanish.
+Music |helps| him |to concentrate|.
+We |helped| the visitors |to find| their seats.
+The course |helped| her |to speak| more clearly.
+Fresh examples |help| students |to recognise| the pattern.
+The nurse |helped| him |to sit| up.
+Your advice |helped| me |to decide| what to do.`)
+lesson(3,'Who does it','Instructions','Use have or had to arrange for a person to do a task.','have / had|someone|base verb','I |had| a mechanic |check| the brakes.',
+'Put the person who does the work after have or had. Follow that person with the base verb, without “to”.',
+'Had is the past form of have. In this sentence it means you arranged the work. The mechanic does the checking. You can use has for a regular arrangement with a singular subject such as “he” or “she”.',
+'She has a driver collect her each day. Yesterday, she had a driver collect her at six.',
+`I |had| my assistant |book| a room.
+She |has| a tutor |review| her essays.
+We |had| the waiter |bring| more water.
+The editor |had| me |call| the witness.
+I’ll |have| our team |send| you a copy.
+He |had| a plumber |fix| the leak.
+The director |had| the actors |repeat| the scene.
+We |have| a cleaner |come| every Friday.
+Did you |have| the technician |test| the microphone?
+The school |had| a local artist |paint| a mural.`)
+lesson(3,'What gets done','Arranged service','Use have something done when the work matters more than who does it.','have / had|something|past participle','I |had| the brakes |checked| yesterday.',
+'The brakes receive the action. Use a past participle, sometimes called V3. Regular forms end in -ed, but others change, as in write → written or take → taken.',
+'Ask whether the noun after had does the work or receives it. A person can receive an action too. In “I had my son examined”, a doctor examined him.',
+'I had a photographer take my picture. I had my picture taken. The second version leaves out the photographer.',
+`She |had| her phone |repaired| on Monday.
+I |have| my eyes |tested| every year.
+We |had| the kitchen |painted| blue.
+He |had| a new suit |made| for the wedding.
+You should |have| that tooth |examined|.
+They |had| the documents |translated| into Bangla.
+She |had| her portrait |drawn| at the fair.
+We’ll |have| the locks |changed| tomorrow.
+My father |has| his car |serviced| twice a year.
+I |had| my photograph |taken| at the studio.`)
+lesson(4,'Who does it','Persuasion','Use get when you persuade someone or manage to arrange for them to act.','get|someone|to + base verb','I |got| my brother |to help| me.',
+'After the person, use “to” and the base verb. The past tense of get is got. The words after the person keep the same form.',
+'Get often suggests that it took some effort to arrange the action. Have can sound more like a straightforward instruction. Notice how that small change affects the next verb.',
+'I had Sara check the figures. I got Sara to check the figures. Sara does the checking in both sentences.',
+`Can you |get| him |to call| me?
+We |got| the driver |to stop| near the bridge.
+I finally |got| my laptop |to work|.
+She |got| the children |to tidy| their room.
+How did you |get| them |to agree|?
+He |gets| his friends |to join| him for a run.
+The reporter |got| the minister |to answer| the question.
+I’ll |get| a neighbour |to feed| the cat.
+The teacher |got| everyone |to participate|.
+They couldn’t |get| the shopkeeper |to lower| the price.`)
+lesson(4,'What gets done','Completed work','Use get something done to focus on the result of a task.','get / got|something|past participle','I |got| my phone |repaired| yesterday.',
+'The phone receives the action, so use a past participle (V3) such as repaired, fixed or replaced. The word “to” disappears in this pattern.',
+'Get something done is common in everyday speech. It can describe a service or a task you manage to finish yourself. “I got my work done” leaves open who helped.',
+'I got a technician to fix the screen. I got the screen fixed. Look at the noun after got to decide which pattern fits.',
+`She |got| her watch |fixed| at the market.
+We need to |get| the tickets |printed|.
+He |got| his bicycle |repaired| yesterday.
+I finally |got| the forms |signed|.
+They |got| the windows |cleaned| before the party.
+Can you |get| this letter |translated|?
+She |got| a new key |made| for the flat.
+I |got| my passport |renewed| last week.
+We |got| our family photo |taken| in the park.
+He |gets| his shirts |ironed| at the laundry.`)
+
+// Each row contains the lesson, sentence, answer and three alternatives.
+const bank = `0|My aunt let me ___ her car yesterday.|drive|to drive|drove|driving
+1|The funny headline made us ___ out loud.|laugh|to laugh|laughed|laughing
+7|We got the landlord ___ the broken window.|to replace|replace|replaced|replaces
+2|The runners were made ___ the race again.|to start|start|started|starting
+3|The librarian helped me ___ a reliable source.|find|found|finding|finds
+8|She got her wedding dress ___ by a local tailor.|made|make|to make|makes
+0|Our lecturer lets each student ___ one topic.|choose|chooses|chose|to choose
+7|Can you get your sister ___ us at the station?|to meet|meet|met|meets
+1|Heavy rain made the organisers ___ the match.|cancel|to cancel|cancelled|cancelling
+4|The examples helped me to ___ the rule.|remember|remembered|remembering|remembers
+0|Will the guard let us ___ our bikes inside?|bring|to bring|brought|bringing
+8|I got the report ___ into English by a translator.|translated|translate|to translate|translates
+2|Every applicant is made ___ a short essay.|to write|write|wrote|writing
+1|The bright light makes him ___ his eyes.|close|closes|closed|to close
+3|Which pair gives two correct ways to complete “My friend helped me ___ the tent”?|pitch / to pitch|pitch / pitched|to pitch / pitching|pitched / pitches
+7|How did you get the witness ___ on camera?|to speak|speak|spoke|speaks
+0|My parents didn’t let me ___ out alone.|go|went|to go|going
+8|We got the invitations ___ by a calligrapher.|written|write|wrote|to write
+1|The smell of fresh bread made me ___ hungry.|feel|felt|to feel|feeling
+4|The subtitles help her to ___ the dialogue.|follow|following|follows|followed
+2|The players were made ___ their phones at the door.|to leave|leave|left|leaving
+7|The producer got a singer ___ the opening song.|to record|record|recorded|records
+0|Let the children ___ for themselves.|decide|to decide|decided|deciding
+3|Can you help me ___ these chairs upstairs?|carry|carried|carrying|carries
+8|He got his glasses ___ by an optician.|adjusted|adjust|to adjust|adjusts
+1|Did the editor make you ___ the whole story?|rewrite|rewrote|to rewrite|rewriting
+0|Our manager lets one employee ___ from home each week.|work|works|to work|worked
+7|I couldn’t get the presenter ___ my question.|to answer|answer|answered|answers
+2|The driver was made ___ the damaged gate.|to repair|repair|repaired|repairing
+4|The coach helped us to ___ our balance.|improve|improving|improved|improves
+8|They got the new sign ___ by a professional painter.|painted|paint|to paint|paints
+0|She let her little brother ___ the first piece of cake.|take|took|to take|taking
+1|The alarm made everyone ___ up at once.|stand|stood|to stand|standing
+7|Our teacher gets us ___ a new word every day.|to use|use|used|uses
+3|The timeline helped the jury ___ what happened.|understand|understood|understands|understanding
+0|Please don’t let the door ___ behind you.|slam|slams|to slam|slammed
+2|We may be made ___ the full fee.|to pay|pay|paid|paying
+8|I got my passport photo ___ by a photographer.|taken|took|take|to take
+1|The manager will make the team ___ the plan.|revise|to revise|revised|revising
+4|Which pair gives two correct ways to complete “The nurse helped him ___ up”?|to sit / sit|sit / sat|to sit / sitting|sits / sat
+0|The school let the students ___ their own uniforms last year.|design|designed|to design|designing
+7|She finally got the council ___ the proposal.|to approve|approve|approved|approves
+1|The documentary made her ___ her assumptions.|question|to question|questioned|questioning
+3|A calendar helps my father ___ his appointments.|track|tracks|tracked|tracking
+8|Can we get this certificate ___ by the registrar today?|signed|sign|to sign|signs
+0|The referee wouldn’t let the injured player ___ to the field.|return|returned|to return|returning
+2|At the border, we were made ___ our suitcases.|to open|open|opened|opening
+4|She helped her brother to ___ his first speech.|give|gave|given|giving
+0|Who let the dog ___ into the kitchen?|run|ran|running|to run
+1|The judge made the witness ___ the question directly.|answer|answered|to answer|answering
+5|I had a technician ___ my computer yesterday.|repair|repaired|to repair|repairs
+6|I had my computer ___ by a technician yesterday.|repaired|repair|to repair|repairs
+5|The director had us ___ the final scene again.|perform|performed|to perform|performs
+6|She had her application ___ by a careers adviser.|reviewed|review|to review|reviews
+5|I’ll have the receptionist ___ a taxi for you.|book|booked|to book|books
+6|We had the family portrait ___ by an artist.|drawn|draw|drew|to draw
+5|The editor has a reporter ___ the court every Friday.|visit|visits|visited|to visit
+6|You should have the wiring ___ by an electrician.|checked|check|checks|to check
+5|Did you have the waiter ___ a fresh pot of tea?|bring|brought|to bring|brings
+6|The manager had the notice ___ in three languages by the team.|written|write|wrote|to write`.split('\n').map(line=>{
+ const [id,sentence,answer,...wrong]=line.split('|'); return {id:+id,sentence,answer,wrong};
+});
+
+
+// Extra examples keep the action constant across the three patterns.
+const comparisons = [
+['write','written','the speech'],['take','taken','the photographs'],['draw','drawn','the floor plan'],['print','printed','the posters'],['translate','translated','the article'],['repair','repaired','the bicycle'],['make','made','the costumes'],['send','sent','the invitations'],['check','checked','the figures'],['choose','chosen','the colours']
+];
+for(const [base,v3,obj] of comparisons){
+ lessons[4].examples.push('A friend |helped| me |to '+base+'| '+obj+'.');
+ const by={write:'a speechwriter',take:'a photographer',draw:'an architect',print:'a local print shop',translate:'a colleague',repair:'a mechanic',make:'a tailor',send:'my assistant',check:'an accountant',choose:'a designer'};
+ lessons[6].examples.push('I |had| '+obj+' |'+v3+'| by '+by[base]+'.');
+ lessons[8].examples.push('I |got| '+obj+' |'+v3+'| before Friday.');
+}
+const ruleTitles=['Let + person + V1','Make + person + V1','Be made + to + V1','Help + person + V1','Help + person + to + V1','Have / had + person + V1','Have / had + object + V3','Get + person + to + V1','Get / got + object + V3'];
+const families=[['Base verb · V1',[0,1,3,5]],['To + V1',[4,7,2]],['Past participle · V3',[6,8]]];
+const variants=['','Active · V1','Passive · to + V1','V1','To + V1','Person + V1','Object + V3','Person + to + V1','Object + V3'];
+lessons.forEach((l,i)=>{
+ l.variant=variants[i];
+ l.pattern=l.pattern.replace('past participle','V3 (past participle)').replace('base verb','V1 (base verb)');
+});
+const drills=`0|They let the youngest child ___ the first candle.|light
+0|Will you let me ___ the new recipe?|try
+0|The museum lets visitors ___ photos here.|take
+0|Nobody let her ___ her side of the story.|tell
+0|Their landlord let them ___ the walls green.|paint
+0|We never let customers ___ alone after dark.|walk
+0|Our school lets each class ___ a captain.|elect
+0|Please let the ink ___ before you fold the page.|dry
+0|Would you let a stranger ___ your laptop?|borrow
+0|The host let me ___ the last question.|ask
+1|His reply made the entire room ___ silent.|fall
+1|The tutor made each student ___ the answer aloud.|read
+1|The editor makes us ___ the original source.|cite
+1|The bright sun made me ___ my eyes.|cover
+1|The smell made the dog ___ towards the kitchen.|rush
+1|That song always makes her ___ of home.|think
+1|The council made the owner ___ the unsafe stairs.|replace
+1|The coach made each player ___ a partner.|pick
+1|The news made us ___ our plans.|reconsider
+1|The heat made the ice ___ quickly.|melt
+2|Visitors were made ___ their cameras outside.|leave
+2|The goalkeeper was made ___ the penalty again.|face
+2|All passengers are made ___ their seat belts.|fasten
+2|The landlord was made ___ the deposit.|return
+2|We were made ___ a second application.|submit
+2|Each intern is made ___ a safety video.|watch
+2|They were made ___ for the missing equipment.|pay
+2|The organisers were made ___ the start time.|change
+2|A witness was made ___ the same detail twice.|describe
+2|Late arrivals may be made ___ in the foyer.|wait
+3|Her notes helped me ___ the main argument.|identify
+3|The caretaker helped us ___ the cabinets.|move
+3|Will you help me ___ these receipts?|sort
+3|His advice helped her ___ a better deal.|negotiate
+3|The mentor helped us ___ a budget.|prepare
+3|These labels help children ___ different shapes.|recognise
+3|The new timetable helps me ___ my day.|plan
+3|Can you help the team ___ the stage?|build
+3|I helped my cousin ___ a flat in Dhaka.|find
+3|The dictionary helped me ___ the word correctly.|pronounce
+4|A classmate helped me ___ my first podcast.|record
+4|The glossary helped us ___ the technical terms.|understand
+4|Could you help her ___ these instructions?|translate
+4|The examples help readers ___ the two meanings.|distinguish
+4|The librarian helped him ___ a rare edition.|locate
+4|Her encouragement helped me ___ my confidence.|regain
+4|A good outline helps you ___ your ideas.|organise
+4|The volunteers helped families ___ the forms.|complete
+4|This diagram helps students ___ the water cycle.|visualise
+4|My neighbour helped me ___ a bookshelf.|assemble
+5|I had my colleague ___ the sales figures.|verify
+5|We had a lawyer ___ the contract.|review
+5|He has his assistant ___ a summary every morning.|prepare
+5|They had a driver ___ their guests from the airport.|collect
+5|The chef had the trainee ___ the onions.|chop
+5|I’ll have the hotel ___ your booking.|confirm
+5|She had a technician ___ the software.|install
+5|The headteacher had the pupils ___ in pairs.|work
+5|Can you have the printer technician ___ the rollers?|clean
+5|The producer had the presenter ___ the introduction.|repeat
+6|I had the proposal ___ by a grant writer.|write
+6|She had the wedding cake ___ by a local baker.|make
+6|We had the parcels ___ by courier.|send
+6|They had the damaged branch ___ by a tree surgeon.|remove
+6|I had my blood pressure ___ by a nurse.|take
+6|The architect had the plans ___ by a draughtsman.|draw
+6|We had the classroom walls ___ by a decorator.|paint
+6|He had his jacket ___ by a tailor.|shorten
+6|I’ll have the interview ___ by a colleague.|transcribe
+6|She has her jewellery ___ by a specialist every year.|clean
+7|I got my neighbour ___ for the parcel.|sign
+7|We got the manager ___ us a refund.|offer
+7|Can you get the band ___ one more song?|play
+7|She got the committee ___ her idea.|consider
+7|They got the chef ___ the recipe.|share
+7|I finally got my brother ___ the truth.|tell
+7|How did you get the children ___ their vegetables?|eat
+7|The host got the guests ___ their stories.|exchange
+7|I’ll get the technician ___ the projector.|test
+7|He got a colleague ___ his shift.|cover
+8|I got the introduction ___ by a new editor.|rewrite
+8|We got the photographs ___ by a professional.|take
+8|She got a new sign ___ by a local artist.|make
+8|He got the invitations ___ by express post.|send
+8|They got the fence ___ by a carpenter.|build
+8|We got the damaged tiles ___ by a contractor.|replace
+8|I got the interview ___ into English by a colleague.|translate
+8|She got her laptop ___ by a technician.|upgrade
+8|They got the curtains ___ by a tailor.|alter
+8|He got his watch ___ by a specialist.|repair`;
+const irregular={submit:'submitted',let:'let',write:'written',rewrite:'rewritten',take:'taken',draw:'drawn',make:'made',send:'sent',cut:'cut',build:'built',fall:'fallen',read:'read',think:'thought',find:'found',tell:'told',understand:'understood',pay:'paid',eat:'eaten',leave:'left',light:'lit',elect:'elected'};
+function forms(v){
+ const stem=v.replace(/e$/,'');
+ const v3=irregular[v]||({try:'tried',identify:'identified',verify:'verified',chop:'chopped',plan:'planned',dry:'dried'})[v]||stem+'ed';
+ const s= /[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':/(s|sh|ch|x|z)$/.test(v)?v+'es':v+'s';
+ const ing=({agree:'agreeing',plan:'planning',chop:'chopping',cut:'cutting',distinguish:'distinguishing'})[v]||stem+'ing';
+ return [v3,s,ing]
+}
+for(const line of drills.split('\n')){
+ const [rule,sentence,v]=line.split('|'),id=+rule,[v3,s,ing]=forms(v);
+ const to='to '+v, withTo=[2,4,7].includes(id), pass=[6,8].includes(id);
+ const answer=pass?v3:withTo?to:v;
+ let wrong=pass?[v,to,s]:withTo?[v,v3,s]:[to,ing,s];
+ if(id===3)wrong=[v3,ing,s];
+ if(id===5)wrong=[to,v3,s];
+ if(id===4)wrong=['to '+ing,'to '+s, v3];
+ if(id===7)wrong=[v,'to '+s,s];
+ wrong=[...new Set([...wrong,ing,'to '+ing,s,'to '+s].filter(x=>x!==answer))].slice(0,3);
+ bank.push({id,sentence,answer,wrong,base:v})
+}
+
+
+function guide(){
+ return families.map(([label,ids])=>`<div class="group"><div class="label">${label}</div>${ids.map(i=>`<button class="patternLink" ${press(i===state.lesson)} onclick="chooseLesson(${i})">${ruleTitles[i]}</button>`).join('')}</div>`).join('')
+}
+function compareForms(k){
+ const sets=[
+  ['V1','She |let| me |write| the story.',0],
+  ['V1','She |made| me |write| the story.',1],
+  ['to + V1','I |was made| |to write| the story.',2],
+  ['V1','She |helped| me |write| the story.',3],
+  ['to + V1','She |helped| me |to write| the story.',4],
+  ['V1','She |had| me |write| the story.',5],
+  ['V3','She |had| the story |written|.',6],
+  ['to + V1','She |got| me |to write| the story.',7],
+  ['V3','She |got| the story |written|.',8]
+ ];
+ const [list,hint]=k===0?[[0,1,3,5],'After the person, all four can take the base form.']:
+ k<3?[[1,2],'When the person receiving the order comes first, use “be made to”.']:
+ k===3||k===4?[[3,4,7],'With help, “to” is optional. With get someone to do something, “to” is required.']:
+ [[5,7,6,8],'I do the writing in the first two sentences. The story receives the action in the last two, so use written (V3).'];
+ return `<section class="contrast"><h3>Compare the forms</h3>${list.map(i=>`<button class="match ${i===k?'here':''}" onclick="chooseLesson(${i})"><span class="formtag">${sets[i][0]}</span><span>${marked(sets[i][1])}</span></button>`).join('')}<p class="small">${hint}</p></section>`
+}
+function selectSet(){
+ show('Choose a practice set',`<p class="small">Each rule has 10 questions. Choose a mixed set to practise switching between rules.</p>${[['Mixed practice',[0,1]],...families.map(([group,list])=>[group,list.map(i=>i+2)])].map(([label,ids])=>`<div class="group"><div class="label">${label}</div>${ids.map(m=>`<button class="patternLink space" ${press(m===state.mode)} onclick="mode(${m})">${setTitles[m]} <span class="small">${count(state.sets[m])} / ${state.sets[m].ids.length}</span></button>`).join('')}</div>`).join('')}`)
+}
+function mode(m){modal.close();state.mode=m;tab(1)}
+const extraItems=`5|Our editor had two reporters ___ the same claim independently.|investigate|investigated|to investigate|investigates
+6|I had my old photographs ___ by a specialist.|restored|restore|to restore|restores
+3|The librarian helped me ___ a newspaper from 1971.|locate|located|locating|locates
+2|The passengers were made ___ buses halfway through the journey.|to change|change|changed|changing
+7|Could you get the caretaker ___ the reading room early?|to unlock|unlock|unlocks|unlocked
+6|My sister had her graduation gown ___ to fit her.|altered|alter|to alter|alters
+4|The guide helped us ___ the names of the local birds.|to learn|to learning|learned|learns
+5|We had the caterer ___ a vegetarian menu.|design|designed|to design|designs
+8|The council got the bridge ___ by an independent engineer.|inspected|inspect|to inspect|inspects
+1|The unexpected question made the speaker ___ for a moment.|pause|to pause|paused|pauses
+6|They had the old roof ___ before the monsoon.|replaced|replace|to replace|replaces
+5|Our teacher had each group ___ its findings to the class.|present|presents|presented|to present
+3|The app helps commuters ___ the fastest route home.|choose|chose|choosing|chooses
+7|How did the reporter get the mayor ___ the budget figures?|to release|release|releases|released
+6|We had the opening speech ___ by a professional interpreter.|interpreted|interpret|to interpret|interprets
+2|Before entering the lab, I was made ___ a pair of gloves.|to put on|put on|putting on|puts on
+4|The training helped new teachers ___ large classes.|to manage|to managing|managed|manages
+5|The architect had a surveyor ___ the plot again.|measure|measured|to measure|measures
+8|I got the broken zip ___ by a tailor.|replaced|replace|to replace|replaces
+0|Her supervisor let her ___ the interview in Bangla.|conduct|to conduct|conducted|conducts
+5|The librarian will have a volunteer ___ these books upstairs.|carry|carried|to carry|carries
+6|I had the concert ___ by a sound engineer.|recorded|record|to record|records
+3|A clear introduction helps readers ___ your argument.|follow|following|followed|follows
+2|The visitors were made ___ their names in a register.|to enter|enter|entered|enters
+7|We finally got the airline ___ our tickets.|to refund|refund|refunded|refunds
+6|The publisher had the cover ___ by a student artist.|drawn|drew|draw|to draw
+4|The tutor helped me ___ my ideas more clearly.|to express|to expressing|expressed|expresses
+5|She has her accountant ___ the payroll every month.|check|checked|checks|to check
+8|The producer got the final scene ___ again by a different crew.|shot|shoot|shoots|to shoot
+1|What made you ___ your mind about the offer?|change|changed|to change|changes
+6|We had the article ___ into three shorter pieces by the editor.|divided|divide|to divide|divides
+5|Did you have a courier ___ the original documents?|deliver|delivered|delivers|to deliver
+3|Our neighbour helped us ___ the heavy table through the door.|lift|lifted|lifting|lifts
+7|Can you get the shop owner ___ a receipt?|to issue|issue|issued|issues
+6|The gallery had the paintings ___ to Dhaka by rail.|sent|send|sends|to send
+2|After the inspection, the factory was made ___ its waste properly.|to treat|treat|treated|treating
+4|The notes helped the actor ___ the lines in order.|to memorise|to memorising|memorised|memorises
+5|The principal had the entire class ___ the assembly.|attend|attends|attended|to attend
+8|She got the chairs ___ by a local furniture maker.|rebuilt|rebuild|rebuilds|to rebuild
+3|Her detailed comments helped me ___ the weak points in my essay.|spot|spotting|spotted|spots
+5|I’ll have my assistant ___ the two lists for duplicates.|compare|compared|compares|to compare
+6|She had a short biography ___ by a former colleague.|written|write|wrote|to write
+4|The revised timetable helped us ___ an extra session.|to schedule|to scheduling|scheduled|schedules
+2|Each team was made ___ its sources before the debate.|to name|name|named|naming
+5|The captain had the crew ___ the deck before dawn.|wash|washed|washes|to wash
+6|The librarian had the rare books ___ in a secure cabinet by the staff.|kept|keep|keeps|to keep
+3|These practice tests helped me ___ my time more effectively.|manage|managed|manages|managing
+5|I had the electrician ___ a new socket beside my desk.|fit|fitted|fits|to fit
+4|The checklist helps journalists ___ misleading claims.|to identify|to identifying|identified|identifies
+6|We had the school anthem ___ by the choir at the ceremony.|sung|sang|sing|to sing`.split('\n');
+for(const row of extraItems){
+ const [rule,sentence,answer,...wrong]=row.split('|');
+ bank.push({id:+rule,sentence,answer,wrong})
+}
+const setTitles=['Mixed · All nine rules · 100 MCQs','Mixed · Have and had',...ruleTitles];
+
+
+const icons={
+ chart:'M3 3v18h18M8 16v-4m5 4V6m5 10V9',
+ book:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14',
+ pen:'M15 5l4 4M4 20l4-1L21 6a1.5 1.5 0 0 0 0-2l-1-1a1.5 1.5 0 0 0-2 0L5 16zM13 20h8',
+ let:'M6 10V7a6 6 0 0 1 11.8-1.5M5 10h14q2 0 2 2v8q0 2-2 2H5q-2 0-2-2v-8q0-2 2-2M12 15v3',
+ make:'M13 2L4 14h7l-1 8 10-13h-8z',
+ help:'M12 21 3.5 12a5.6 5.6 0 1 1 8.5-7 5.6 5.6 0 1 1 8.5 7zM9 12h6m-3-3v6',
+ have:'M8 5H5a2 2 0 0 0-2 2v13q0 2 2 2h14q2 0 2-2V7q0-2-2-2h-3M8 3h8v4H8zM8 14l3 3 5-6',
+ get:'M21 11a9 9 0 1 1-8-8m3 9a4 4 0 1 1-4-4m0 4 6-6m-1 1V4l4-3v3h3l-4 3z',
+ grid:'M3 3h18v18H3zM3 9h18M3 15h18M10 3v18',
+ down:'M6 9l6 6 6-6',
+ eye:'M2 12q10-15 20 0-10 15-20 0zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ hide:'M3 3l18 18M9 5q7-2 13 7l-3 4M6 7l-4 5q6 10 15 6M10 10a3 3 0 0 0 4 4',
+ close:'M6 6l12 12M6 18 18 6',check:'M4 12l5 5L20 6',reset:'M3 5v6h6M3 11a9 9 0 1 1 2 7'
+};
+const $=id=>document.getElementById(id);
+const icon=id=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[id]}"/></svg>`;
+const press=x=>`aria-pressed="${x}"`;
+const indices=(n,offset=0)=>Array.from({length:n},(_,i)=>i+offset);
+function shuffle(items){
+ let out=items.slice();
+ for(let i=out.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}
+ return out
+}
+function round(ids){
+ const order=shuffle([0,1,2,3]);const positions=shuffle(ids.map((_,i)=>order[i%4]));
+ return {ids,pos:0,done:false,answers:ids.map(()=>null),options:ids.map((id,i)=>{
+ const row=shuffle(bank[id].wrong);row.splice(positions[i],0,bank[id].answer);return row
+ })}
+}
+
+const mainIDs=indices(50).flatMap(i=>[i,i+150]);
+const key='english-lab.causatives.v1';
+const fresh=()=>({tab:0,lesson:0,mode:0,sets:[round(mainIDs),round(indices(10,50))],retry:[null,null]});
+let state,canSave=true;
+try{state=JSON.parse(localStorage.getItem(key))}catch{canSave=false}
+if(!state?.sets)state=fresh();
+while(state.sets.length<setTitles.length){
+ state.sets.push(round(indices(10,60+(state.sets.length-2)*10)));state.retry.push(null)
+}
+const primary=state.sets[0];
+if(primary.ids.length===50){
+ const extra=round(indices(50,150));
+ for(const slot of ['ids','answers','options'])primary[slot].push(...extra[slot]);
+ if(primary.done||primary.answers.slice(0,50).every(a=>a!==null)){
+  primary.done=false;primary.pos=50;
+ }
+}
+function recordAttempt(id,pick,stamp=Date.now()){
+ const q=bank[id],item=state.errors[id];
+ labRecord(id,pick===q.answer);
+ if(pick===q.answer){
+  return
+ }
+ if(!q.wrong.includes(pick))return;
+ state.errors[id]={id,choice:q.wrong.indexOf(pick),misses:(item?.misses||0)+1,corrected:false,last:stamp}
+}
+if(!state.errors){
+ state.errors={};
+ for(const r of [...state.sets,...state.retry]){
+  if(r)r.answers.forEach((pick,i)=>{if(pick!==null)recordAttempt(r.ids[i],pick,0)})
+ }
+}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));canSave=true}catch{canSave=false}}
+let hidden=false,revealed=new Set(),showFixed=false,ruleFilter=-1;
+const focused=()=>state.tab===2&&state.inFocus&&!!state.focusRound;
+const active=()=>focused()?state.focusRound:state.retry[state.mode]||state.sets[state.mode];
+const count=r=>r.answers.filter(x=>x!==null).length;
+const correct=(r,i)=>r.answers[i]===bank[r.ids[i]].answer;
+const hits=r=>r.ids.filter((id,i)=>correct(r,i)).length;
+const logged=(fixed=false)=>Object.values(state.errors).filter(x=>x.corrected===fixed).sort((a,b)=>b.misses-a.misses||b.last-a.last);
+// A later-day check uses a different exercise and never changes the main set score.
+function labDay(offset=0){
+ const d=new Date(); d.setDate(d.getDate()+offset);
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+function labDue(e){return e.corrected&&!e.verified&&(!e.due||e.due<=labDay())}
+function labStatus(e){
+ return !e.corrected?'To review':e.verified?'Rechecked successfully':labDue(e)?'Ready for a new sentence':'Recheck on '+new Date(e.due+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})
+}
+function labRecord(id,ok){
+ const e=state.errors[id];
+ if(ok&&e&&!e.corrected){e.corrected=true;e.due=labDay(1);e.verified=false}
+ const old=state.tab===2&&state.inFocus&&state.focusRound?.links?.[id];
+ if(!Number.isInteger(old)||!state.errors[old]||!labDue(state.errors[old]))return;
+ const prev=state.errors[old];
+ if(ok)prev.verified=true;
+ else {prev.corrected=false;delete prev.due;prev.verified=false}
+}
+function labPanel(){
+ const corrected=logged(true),ready=corrected.filter(labDue).length;
+ const wait=corrected.filter(e=>!e.verified).length-ready,passed=corrected.filter(e=>e.verified).length;
+ const running=state.focusRound?.links&&!state.focusRound.done;
+ return `<section class="labDue"><div><strong>Daily review</strong><p>${ready} ready · ${wait} waiting · ${passed} passed</p>
+ <p>Correct a mistake, then try a different sentence on the same rule the next day.</p></div>
+ ${running?'<button class="btn" onclick="resumeFocus()">Resume recheck</button>':ready?'<button class="btn" onclick="labBegin()">Start recheck</button>':''}</section>`
+}
+function labBegin(){
+ if(state.focusRound&&!state.focusRound.done&&!confirm('Replace the unfinished review? Your recorded answers and scores will stay saved.'))return;
+ const links={},seen=new Set();
+ for(const r of state.sets)(r.all||r.ids).forEach((id,i)=>{if(r.items?r.items[id].done:r.answers[i]!==null)seen.add(id)});
+ for(const e of logged(true).filter(labDue)){
+  const a=bank[e.id];
+  const matches=bank.map((q,id)=>id).filter(id=>bank[id].id===a.id&&bank[id].sentence!==a.sentence&&!(id in links));
+  const score=id=>(state.errors[id]?16:0)+(seen.has(id)?8:0)+(bank[id].fmt===a.fmt?0:2)+(0);
+  const pick=shuffle(matches).sort((x,y)=>score(x)-score(y))[0];
+  if(pick!==undefined)links[pick]=e.id;
+  if(Object.keys(links).length===10)break
+ }
+ const ids=shuffle(Object.keys(links).map(Number));
+ if(ids.length){state.focusRound=round(ids);state.focusRound.links=links;resumeFocus()}
+}
+function labProgress(){
+ const rows=ruleTitles.map((title,id)=>({title,id,n:0,ok:0,open:0}));
+ for(const r of state.sets)(r.all||r.ids).forEach((id,i)=>{
+  const row=rows[bank[id].id],x=r.items?.[id];
+  if(x?x.done:r.answers[i]!==null){row.n++;if(x?x.ok:correct(r,i))row.ok++}
+ });
+ for(const e of logged())rows[bank[e.id].id].open++;
+ const n=rows.reduce((a,r)=>a+r.n,0),ok=rows.reduce((a,r)=>a+r.ok,0);
+ rows.sort((a,b)=>b.open-a.open||(a.n?a.ok/a.n:2)-(b.n?b.ok/b.n:2)||a.id-b.id);
+ return `<section class="quiz"><div class="space quiztop"><h2>Progress</h2><button class="flat" onclick="tab(2)">Error log · ${logged().length}</button></div>
+ <article class="card">
+ <div class="labStats"><div><b>${n} / ${bank.length}</b>Answered</div><div><b>${n?Math.round(ok*100/n)+'%':'—'}</b>Accuracy</div><div><b>${logged().length}</b>To review</div></div>
+ ${labPanel()}
+ <h3>Accuracy by rule</h3><p class="small">Current practice sets only. Select a rule to study it. Rules with the most outstanding mistakes appear first.</p>
+ <div class="labRows">${rows.map(r=>`<button onclick="chooseLesson(${r.id})"><span>${r.title}${r.open?`<small>${r.open} to review</small>`:''}</span><span class="labMeter"><i style="width:${r.n?100*r.ok/r.n:0}%"></i></span><span>${r.n?r.ok+' / '+r.n:'—'}</span></button>`).join('')}</div>
+ </article>
+ <article class="card labBackup"><h3>Backup</h3><p>${canSave?'Progress is saved in this browser.':'Browser storage is unavailable. Download your progress before closing this page.'} To move your work to another device or website, save a copy for this module and restore it there.</p>
+ <div class="labTools"><button class="btn" onclick="labBackup()">Download backup</button><button class="btn outline" onclick="$('labFile').click()">Restore from backup</button>
+ <input id="labFile" type="file" accept=".json,application/json" hidden onchange="labRestore(this)"></div><p role="status" id="labMessage"></p></article></section>`
+}
+function labBackup(){
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({module:key,version:1,state})],{type:'application/json'}));
+ link.href=url;link.download=key.split('.')[1]+'-'+labDay()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),2500)
+}
+function labValidate(data){
+ const s=data?.state,integer=(i,n)=>Number.isInteger(i)&&i>=0&&i<n,idx=i=>integer(i,bank.length),bool=x=>typeof x==='boolean';
+ const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+ if(data?.module!==key||data.version!==1||!obj(s)||!obj(s.errors)||!integer(s.mode,setTitles.length)||!integer(s.lesson,lessons.length)||!integer(s.tab,4))return false;
+ if(![s.sets,s.retry].every(x=>Array.isArray(x)&&x.length===setTitles.length))return false;
+ const same=(a,b)=>Array.isArray(a)&&a.length===b.length&&a.every(i=>b.includes(i))&&new Set(a).size===b.length;
+ const goodRound=(r,main=false)=>{
+  if(!obj(r)||!Array.isArray(r.ids)||!integer(r.pos,r.ids.length)||!bool(r.done))return false;
+  const ids=r.all||r.ids;
+  if(!Array.isArray(ids)||new Set(ids).size!==ids.length||!ids.every(idx))return false;
+  if(r.links&&(!obj(r.links)||!Object.entries(r.links).every(([k,v])=>ids.includes(+k)&&idx(v)&&+k!==v&&bank[k]?.id===bank[v].id)))return false;
+  if(false){
+   if(!obj(r.items)||!Array.isArray(r.all)||!Number.isInteger(r.filter)||r.filter< -1||r.filter>4||!obj(r.tabs))return false;
+   if(!same(r.ids,ids.filter(id=>r.filter===-1||bank[id].fmt===r.filter)))return false;
+   if(!Object.entries(r.tabs).every(([k,t])=>['-1','0','1','2','3','4'].includes(k)&&obj(t)&&integer(t.pos,ids.filter(id=>+k===-1||bank[id].fmt===+k).length)&&bool(t.done)))return false;
+   return ids.every(id=>{const x=r.items[id],q=bank[id];return obj(x)&&[x.done,x.ok,x.checking,x.manual].every(bool)&&typeof x.text==='string'&&(x.pick==null||integer(x.pick,tokens(q).length))&&same(x.opts,q.fmt===0?[q.answer,...q.wrong]:[])})
+  }
+  return !r.all&&[r.options,r.answers].every(a=>Array.isArray(a)&&a.length===ids.length)&&ids.every((id,i)=>same(r.options[i],[bank[id].answer,...bank[id].wrong])&&(r.answers[i]===null||r.options[i].includes(r.answers[i])))
+ };
+ if(!s.sets.every((r,i)=>goodRound(r,true)&&same(r.all||r.ids,state.sets[i].all||state.sets[i].ids)))return false;
+ if(!s.retry.every(r=>r===null||goodRound(r))||(s.focusRound!=null&&!goodRound(s.focusRound)))return false;
+ return Object.entries(s.errors).every(([k,e])=>obj(e)&&idx(e.id)&&String(e.id)===k&&bool(e.corrected)&&Number.isSafeInteger(e.misses)&&e.misses>0&&Number.isFinite(e.last)&&(!e.due||typeof e.due==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.due))&&(false?typeof e.text==='string':integer(e.choice,3)))
+}
+async function labRestore(input){
+ const file=input.files[0];if(!file)return;input.value='';
+ try{
+  const data=JSON.parse(await file.text());
+  if(!labValidate(data))throw Error();
+  if(!confirm('Replace this module’s progress with the selected backup?'))return;
+  state=data.state;state.tab=3;state.inFocus=false;hidden=false;revealed.clear();render();
+  $('labMessage').textContent=canSave?'Progress restored.':'Restored for this session only. Browser storage is unavailable.'
+ }catch{$('labMessage').textContent='Unable to restore. Choose a valid backup for this module.'}
+}
+
+function topbar(){
+ const nerr=logged().length+logged(true).filter(labDue).length;
+ $('tabs').innerHTML=['Learn','Practice','Error log','Progress'].map((t,i)=>`<button class="navbtn" ${press(state.tab===i)} onclick="tab(${i})">${icon(['book','pen','have','chart'][i])}${t}${i===2&&nerr?`<span class="errBadge">${nerr}</span>`:''}</button>`).join('');
+ const n=state.sets.reduce((sum,r)=>sum+count(r),0);
+ $('stat').innerHTML=`<span class="ring" style="--angle:${360*n/bank.length}deg"></span><span><b>${n} / ${bank.length}</b> answered</span>`;
+}
+function tab(i){
+ if(i===2){state.inFocus=false;ruleFilter=-1;showFixed=false}
+ state.tab=i;render()
+}
+function render(scroll=true){
+ save();topbar();
+ $('main').innerHTML=state.tab===3?labProgress():state.tab===0?learn():state.tab===2&&!focused()?errorLog():quiz();
+ if(scroll)window.scrollTo(0,0)
+}
+function changeView(fixed,filter=-1){
+ showFixed=fixed;ruleFilter=filter;render(false)
+}
+function filtered(){
+ return logged(showFixed).filter(e=>ruleFilter===-1||bank[e.id].id===ruleFilter)
+}
+function errorLog(){
+ const open=logged(),fixed=logged(true),list=logged(showFixed),entries=filtered();
+ const groups=[...new Set(list.map(x=>bank[x.id].id))].map(i=>[i,list.filter(e=>bank[e.id].id===i).length]).sort((a,b)=>b[1]-a[1]);
+ const saved=state.focusRound&&!state.focusRound.done;
+ return `<section class="quiz">
+ <div class="space quiztop"><h2>Error log</h2><button class="flat" onclick="tab(1)">${icon('pen')} Back to practice</button></div>
+ <article class="card">
+ <div class="space"><div class="switch"><button ${press(!showFixed)} onclick="changeView(false)">To review · ${open.length}</button><button ${press(showFixed)} onclick="changeView(true)">Corrected · ${fixed.length}</button></div></div>
+ ${labPanel()}
+ <p class="logLead">${showFixed?'These questions were answered correctly after a mistake. A new miss puts a question back in “To review”.':'Missed questions from every set appear here, with the most frequent mistakes first. Answer one correctly to move it to “Corrected”.'}</p>
+ ${saved?`<div class="resume space"><b>Review in progress · ${count(state.focusRound)} / ${state.focusRound.ids.length}</b><button class="btn outline" onclick="resumeFocus()">Resume review</button></div>`:''}
+ ${list.length?`
+ <div class="filterRow"><label for="rules">Filter by rule</label><select id="rules" onchange="changeView(showFixed,Number(this.value))"><option value="-1">All rules (${list.length})</option>${groups.map(([i,n])=>`<option value="${i}" ${ruleFilter===i?'selected':''}>${ruleTitles[i]} (${n})</option>`).join('')}</select></div>
+ <div class="space logAction"><button class="btn" onclick="startFocus()">${saved?'Start new review':'Practise'} · ${entries.length} ${entries.length===1?'question':'questions'}</button><span class="small">Your original scores stay the same.</span></div>
+ ${entries.map(e=>logItem(e)).join('')}`:
+ `<div class="empty"><h3>${showFixed?'No corrections yet':fixed.length?'All caught up':'No mistakes logged yet'}</h3><p>${showFixed?'Correct a missed question to see it here.':fixed.length?'Every logged question has been answered correctly since its last miss.':'Start a practice set. Any wrong answers will be saved here automatically.'}</p><button class="btn" onclick="tab(1)">Go to practice</button></div>`}
+ </article>
+ <div class="small quizfoot">${canSave?'Saved in this browser. Restarting a set keeps your error log.':'Browser storage is unavailable. The log lasts only until you reload or close this page.'}</div></section>`
+}
+function logItem(e){
+ const q=bank[e.id],m=state.sets.findIndex(r=>r.ids.includes(e.id)),number=state.sets[m].ids.indexOf(e.id)+1;
+ const origin=m===0?'Mixed set':m===1?'Have and had':'Rule drill';
+ const date=e.last?new Date(e.last).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'Earlier practice';
+ return `<section class="review logItem">
+ <div class="space"><strong>${ruleTitles[q.id]}</strong><span class="badge">Missed ${e.misses} ${e.misses===1?'time':'times'}</span></div>
+ <p class="small">${labStatus(e)} · ${origin} · Q${number} · ${date}</p>
+ <p class="logSentence">${q.sentence}</p>
+ <div class="picks"><span>Last mistake <b class="verb">${q.wrong[e.choice]}</b></span><span>Correct answer <b class="cause">${q.answer}</b></span></div>
+ <details><summary>Why this answer? ${icon('down')}</summary><div class="deep">${explanation(q)}</div></details>
+ </section>`
+}
+function resumeFocus(){
+ state.tab=2;state.inFocus=true;render()
+}
+function startFocus(){
+ const entries=filtered();
+ if(!entries.length)return;
+ if(state.focusRound&&!state.focusRound.done){
+  show('Start a new review?',`<p>This replaces your unfinished review. Your logged mistakes, corrections and practice scores will stay saved.</p><div class="actions"><button class="btn outline" onclick="modal.close()">Cancel</button><button class="btn" onclick="beginFocus()">Start new review</button></div>`)
+ }else beginFocus()
+}
+function beginFocus(){
+ modal.close();state.focusRound=round(shuffle(filtered().map(e=>e.id)));resumeFocus()
+}
+function focusResults(r){
+ if(r.links)return `<div class="label">Daily review</div><div class="score">${hits(r)} / ${r.ids.length}</div><p>${hits(r)===r.ids.length?'You passed every recheck.':'Missed rules are back in your error log.'} Your original practice scores are unchanged.</p><div class="actions"><button class="btn" onclick="tab(2)">Open error log</button><button class="btn outline" onclick="tab(3)">View progress</button></div>`;
+ const missed=r.ids.filter((id,i)=>!correct(r,i));
+ return `<div class="label">Review score</div><div class="score">${hits(r)} / ${r.ids.length}</div><p>${missed.length?'Try the questions you missed in this review again.':'You answered every question in this review correctly.'} Your original practice scores are unchanged.</p>
+ <div class="actions" style="margin-bottom:20px">${missed.length?'<button class="btn" onclick="retryFocus()">Retry missed · '+missed.length+'</button>':''}<button class="btn outline" onclick="tab(2)">Open error log</button></div>
+ ${r.ids.map((id,i)=>correct(r,i)?'':logItem(state.errors[id])).join('')}`
+}
+function retryFocus(){
+ const r=state.focusRound;state.focusRound=round(shuffle(r.ids.filter((id,i)=>!correct(r,i))));resumeFocus()
+}
+
+function chooseLesson(i){
+ $('modal').close();hidden=false;revealed.clear();state.lesson=i;tab(0);
+ if(typeof matchMedia==='function'&&matchMedia('(max-width:720px)').matches)document.querySelector('article').scrollIntoView({block:'start'})
+}
+function formula(l){
+ const list=l.pattern.split('|');
+ return `<div class="formula">${list.map((part,i)=>`<span class="${i===0?'cause':i===list.length-1?'verb':''}">${part}</span>`).join('<span class="plus">+</span>')}</div>`
+}
+function marked(sentence,i=-1){
+ const [before,cause,middle,verb,end]=sentence.split('|');
+ const part=(i>=0&&hidden&&!revealed.has(i))?`<button class="blank" onclick="reveal(${i},this)" aria-label="Reveal verb in example ${i+1}">reveal</button>`:`<span class="verb">${verb}</span>`;
+ return `${before}<span class="cause">${cause}</span>${middle}${part}${end}`;
+}
+function reveal(i,el){
+ revealed.add(i);
+ const v=document.createElement('span');v.className='verb';v.textContent=lessons[state.lesson].examples[i].split('|')[3];el.replaceWith(v)
+}
+function toggleVerbs(){
+ hidden=!hidden;revealed.clear();
+ $('ex').innerHTML=exampleRows();
+ $('hide').innerHTML=hideText()
+}
+const hideText=()=>icon(hidden?'eye':'hide')+(hidden?'Show all verbs':'Hide verbs');
+const exampleRows=()=>lessons[state.lesson].examples.map((x,i)=>`<li><div>${marked(x,i)}</div></li>`).join('');
+function learn(){
+ const k=state.lesson,l=lessons[k],t=l.topic;
+ return `<section class="hero"><div><h1>Causative verbs</h1>
+ <p>V1 is the base verb (write). V3 is the past participle (written). Choose a pattern to see when to use each form.</p></div>
+ ${$('illustration').innerHTML}</section>
+ <div class="layout"><aside aria-label="Choose a rule">${guide()}
+ <div class="ref"><button class="flat" aria-label="Quick reference" onclick="reference()">${icon('grid')}<span>Quick reference</span></button></div>
+ </aside>
+ <article class="card">
+ <div class="space"><div class="row title"><h2>${names[t]}</h2><span class="badge">${l.tag}</span></div>
+ ${l.variant?`<div class="switch" role="group" aria-label="Verb pattern">${lessons.map((x,i)=>x.topic===t?`<button ${press(k===i)} onclick="chooseLesson(${i})">${x.variant}</button>`:'').join('')}</div>`:''}</div>
+ <p class="intro">${l.description}</p>
+ <div class="pattern">${formula(l)}<div class="sample">${marked(l.sample)}</div></div>
+ <p class="note">${l.rule}</p>
+ ${compareForms(k)}
+ <details><summary>A closer look ${icon('down')}</summary><div class="deep"><p>${l.deeper}</p><p><b>Compare</b> &nbsp;${l.compare}</p></div></details>
+ <div class="space" style="margin-bottom:18px"><button class="btn" onclick="mode(${k+2})">Practise this rule · 10 MCQs</button><span class="small">${count(state.sets[k+2])} / 10 answered</span></div>
+ <div class="exbar"><h3>${l.examples.length} examples</h3><button class="flat" id="hide" onclick="toggleVerbs()">${hideText()}</button></div>
+ <ol class="examples" id="ex">${exampleRows()}</ol>
+ <div class="actions"><span class="small">Pattern ${k+1} of ${lessons.length}</span>
+ ${k<lessons.length-1?`<button class="btn" onclick="chooseLesson(${k+1})">Next · ${names[lessons[k+1].topic]}${lessons[k+1].variant?' ('+lessons[k+1].variant.toLowerCase()+')':''}</button>`:`<button class="btn" onclick="tab(1)">Practise now</button>`}</div>
+ </article></div>`
+}
+const modal=$('modal');
+function show(title,content){
+ modal.innerHTML=`<div class="space"><h2 id="modalTitle">${title}</h2><button class="iconBtn" onclick="modal.close()" aria-label="Close">${icon('close')}</button></div>${content}`;
+ modal.showModal();modal.scrollTop=0
+}
+modal.addEventListener('click',e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientY<b.top||e.clientX>b.right||e.clientY>b.bottom)modal.close()}});
+function reference(){
+ show('Quick reference',`<p class="small" style="margin-bottom:14px">Choose a pattern to open its lesson. In orange, look for the verb form that follows.</p>${lessons.map((l,i)=>`<button class="rule" onclick="chooseLesson(${i})">${formula(l)}<div class="small">${marked(l.sample)}</div></button>`).join('')}`)
+}
+
+
+const reasons=[
+ 'After let or lets, use the base verb without “to”. Let has the same form in the past.',
+ 'In an active sentence, make, makes and made take a person followed by the base verb without “to”.',
+ 'In the passive, be made takes “to” plus the base verb. Here the person who has to act comes first.',
+ 'Help allows both the base verb and “to” plus the base verb. Both forms express assistance.',
+ 'Help allows either form. When “to” is present, the verb immediately after it must be in the base form.',
+ 'The person after have or had does the task. Use the base verb without “to”.',
+ 'The noun after have or had receives the action. Use the past participle (V3).',
+ 'The person or thing after get performs the action. Use “to” plus the base verb.',
+ 'The thing after get or got receives the action. Use the past participle (V3) to show what was done.'
+];
+function solution(q){
+ if(q.sentence.startsWith('Which pair'))return q.sentence.split('“')[1].split('”')[0].replace('___',`<strong>${q.answer.split(' / ')[0]}</strong>`)+'. '+q.sentence.split('“')[1].split('”')[0].replace('___',`<strong>${q.answer.split(' / ')[1]}</strong>`)+'.';
+ return q.sentence.replace('___',`<strong>${q.answer}</strong>`).split(' Choose the option')[0]
+}
+function explanation(q){
+ const second=q.base&&q.id===4?' You can also say “'+q.sentence.replace('___',q.base)+'”':q.id===3&&!q.answer.includes('/')?` “To ${q.answer}” would work here too.`:'';
+ return `<p>${solution(q)}</p><p>${reasons[q.id]}${second}</p><button class="link" onclick="chooseLesson(${q.id})">Review the rule</button>`
+}
+function quiz(){
+ const focus=focused(),m=focus?-1:state.mode,r=active(),retry=!focus&&!!state.retry[m];
+ const i=r.pos,n=r.ids.length,q=bank[r.ids[i]],a=r.answers[i],answered=a!==null,ok=correct(r,i);
+ const all=count(r)===n;
+ return `<section class="quiz">
+ <div class="space quiztop"><h2>${focus?'Review':'Practice'}</h2>${focus?'<button class="btn outline" onclick="tab(2)">Back to log</button>':`<button class="btn outline" onclick="selectSet()">${icon('grid')} Change set</button>`}</div>
+ <div class="space" style="margin-bottom:12px"><h3>${focus?(r.links?"Daily review · a different sentence":'Questions from your error log'):setTitles[m]}</h3>${m>=2?`<button class="link" onclick="chooseLesson(${m-2})">View lesson</button>`:''}</div>
+   <article class="card">
+ ${r.done?(focus?focusResults(r):results(r,retry)):`
+ <div class="space"><b>${retry?'Retry':'Question'} ${i+1} of ${n}</b>
+ <button class="flat" onclick="questionMap()">${icon('grid')}All questions</button></div>
+ <div class="bar" role="progressbar" aria-valuenow="${count(r)}" aria-valuemax="${n}" aria-label="Questions answered"><div style="width:${count(r)*100/n}%"></div></div>
+ <div class="small">${q.base&&q.id===4?'Choose the correct form with “to”.':q.base&&q.id===3?'Choose the correct form without “to”.':'Choose the correct form.'}</div>
+ <p class="prompt">${q.sentence.replace('___',answered&&!q.answer.includes('/')?`<span class="cause">${q.answer}</span>`:'<span class="gap" role="img" aria-label="blank"></span>')}</p>
+ <div class="options">${r.options[i].map((opt,j)=>{
+ const right=answered&&q.answer===opt,wrong=answered&&a===opt&&!ok;
+ return `<button class="option ${right?'good':wrong?'bad':''}" onclick="answer(${j})" ${answered?'disabled':''}><span class="key">${'ABCD'[j]}</span>${opt}${right?icon('check'):wrong?icon('close'):''}</button>`
+ }).join('')}</div>
+ ${answered?`<div class="feedback ${ok?'good':'bad'}" role="status"><b>${ok?'Correct!':'The correct answer is “'+q.answer+'”.'}</b>${explanation(q)}</div>`:''}
+ <div class="actions"><button class="btn outline" ${i===0?'disabled':''} onclick="jump(${i-1})">Previous</button>
+ <span class="small">${hits(r)} correct · ${count(r)} answered</span>
+ <button class="btn" id="next" onclick="advance()">${all?'See results':i===n-1?'Next unanswered':answered?'Next question':'Skip'}</button></div>`}
+ </article>
+ <div class="space quizfoot"><span class="small">${canSave?'Progress saved in this browser.':'Progress lasts until you close or reload this page.'}</span>
+ ${focus?'':retry?'<button class="flat" onclick="endRetry()">Back to results</button>':`<button class="flat" onclick="restart()">${icon('reset')}Restart set</button>`}</div>
+ </section>`
+}
+function results(r,retry){
+ const mistakes=r.ids.map((id,i)=>correct(r,i)?'':`<div class="review"><p><b>Question ${i+1}</b> · You chose “${r.answers[i]}”</p>${explanation(bank[id])}</div>`).join('');
+ return `<div class="label">${retry?'Retry results':'Your score'}</div><div class="score">${hits(r)} / ${r.ids.length}</div>
+ <p>${mistakes?'Read the corrected sentences below, then try the missed questions again.':'Every answer was correct.'}</p>
+ <div class="actions" style="margin-bottom:22px">
+ ${mistakes?'<button class="btn" onclick="retryWrong()">Retry mistakes</button>':retry?'<button class="btn" onclick="endRetry()">Back to results</button>':`<button class="btn" onclick="selectSet()">Choose another set</button>`}
+ <button class="btn outline" onclick="questionMap()">Review answers</button><button class="btn outline" onclick="tab(2)">Error log · ${logged().length} to review</button></div>${mistakes}`
+}
+
+function jump(i){
+ modal.close();const r=active();r.pos=i;r.done=false;render()
+}
+function answer(j){
+ const r=active(),i=r.pos;
+ if(r.done||r.answers[i]!==null)return;
+ r.answers[i]=r.options[i][j];recordAttempt(r.ids[i],r.answers[i]);render(false);
+ $('next').focus({preventScroll:true});
+ if($('next').getBoundingClientRect().bottom>innerHeight)$('next').scrollIntoView({block:'nearest'})
+}
+function advance(){
+ const r=active();
+ if(count(r)===r.ids.length){r.done=true;render();return}
+ jump(r.pos===r.ids.length-1?r.answers.indexOf(null):r.pos+1)
+}
+function questionMap(){
+ const r=active();
+ show('All questions',`<p class="small">${count(r)} of ${r.ids.length} answered · ${hits(r)} correct</p>
+ <div class="map">${r.ids.map((id,i)=>{
+ const status=r.answers[i]===null?'':correct(r,i)?'good':'bad';
+ return `<button class="${status} ${!r.done&&i===r.pos?'current':''}" aria-label="Question ${i+1}, ${status==='good'?'correct':status==='bad'?'incorrect':'unanswered'}" onclick="jump(${i})">${i+1}</button>`
+ }).join('')}</div>
+ <div class="row small"><span class="good" style="padding:3px 8px">Correct</span><span class="bad" style="padding:3px 8px">Incorrect</span>Unanswered</div>
+ <div class="actions">${r.answers.includes(null)?`<button class="btn" onclick="jump(${r.answers.indexOf(null)})">Next unanswered</button>`:'<button class="btn" onclick="modal.close();advance()">See results</button>'}</div>`)
+}
+function retryWrong(){
+ const r=active(),miss=r.ids.filter((id,i)=>!correct(r,i));
+ if(miss.length){state.retry[state.mode]=round(shuffle(miss));render()}
+}
+function endRetry(){state.retry[state.mode]=null;render()}
+function restart(){
+ show('Restart this set?',`<p>Your answers for these ${active().ids.length} questions will be cleared. Your error log and progress in the other sets will stay the same.</p><div class="actions"><button class="btn outline" onclick="modal.close()">Cancel</button><button class="btn" onclick="resetRound()">Restart</button></div>`)
+}
+function resetRound(){
+ modal.close();state.sets[state.mode]=round(active().ids);render()
+}
+document.addEventListener('keydown',e=>{
+ if(modal.open||(state.tab!==1&&!focused())||e.ctrlKey||e.altKey||e.metaKey||e.repeat||active().done)return;
+ const k=e.key.toLowerCase();
+ if(['a','b','c','d','1','2','3','4'].includes(k))answer('abcd1234'.indexOf(k)%4)
+});
+render()
+</script></body></html>

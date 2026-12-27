@@ -1,14 +1,18 @@
 # Development status
 
-Last updated: 27 December 2026
+Last updated: 28 December 2026
 
 ## Working
 
 - Dashboard with progress, resume link, Mixed practice, My errors and Reported items.
 - Seven 500-item trainers with scheduled reviews and extra drills. Six have mock tests; GRE Vocabulary does not.
 - The Speaking Lab with 210 frames, reviews, challenges, a weekly test, a corrections log, device transfer and offline use.
-- Trainer-specific guidance in all nine trainers.
+- Trainer-specific guidance in all ten dashboard trainers.
 - `scripts/check-english-lab.mjs` for data and guidance.
+
+## Grammar practice
+
+The new grammar collection includes tenses (500), causatives (200), conditionals (500) and voice (564). The dashboard and trainer menus link to the collection. Reviews and backups live inside each module.
 
 ## Speaking Lab
 
@@ -33,7 +37,7 @@ The data check verifies counts and duplicate strings. It cannot assess every sen
 ## Known limitations
 
 - Typed answers are matched against a list, so a valid answer can be marked wrong. Learners can report it.
-- Progress stays in one browser. Only the Speaking Lab can transfer it.
+- Progress stays in one browser. The Speaking Lab and the four grammar modules support transfer by file.
 - The Speaking Lab with automatic sync is a separate copy hosted on `chatgpt.site`. It is not deployed from this repository, so changes here do not reach it.
 - Trainer engines are duplicated across files.
 - The Speaking Lab has no dark theme and is absent from `sitemap.xml`.
