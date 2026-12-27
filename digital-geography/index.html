@@ -587,6 +587,10 @@ header.top nav:empty,header.top button[hidden]{display:none}
 #web-options summary{padding:12px 0;cursor:pointer;font-weight:700}
 #web-options summary::marker{color:var(--good)}#web-options h2{font-size:1.55rem}
 #web-options [hidden]{display:none}
+#new-version{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;padding:12px 16px;border-radius:14px;background:#111125;color:#faf9ff;box-shadow:0 6px 28px #0007;font-weight:600}
+#new-version button:not(.go){background:none;color:inherit;border-color:#ffffff66}
+@media(max-width:899px){.has-chapter #new-version{bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media print{#new-version{display:none}}
 #web-options{padding-bottom:max(32px,env(safe-area-inset-bottom))}</style></head><body><header class="top"><nav aria-label="অংশ"></nav><button id="snd" aria-label="শব্দ চালু করো" aria-pressed="false"></button><button id="fs" aria-label="বড় পর্দা"></button></header>
 <main>
 <div class="view" id="v-geo"><div class="band head"><div class="in"><h1>ভূগোল কী</h1><p>যিনি শব্দটি প্রথম লিখলেন, তিনি লাঠির ছায়া দিয়ে পৃথিবীও মেপেছিলেন।</p></div></div>
@@ -1805,6 +1809,8 @@ const phoneUI=(()=>{
   zoom:'M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0m-9 0h6m-3-3v6m5 2 6 6',
   shrink:'M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0m-9 0h6m2 5 6 6',
   compass:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 8l-2.5 5.5L8 16l2.5-5.5z',
+  earth:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q8 9 0 18-8-9 0-18',
+  star:'M12 3.5l2.6 5.6 6 .7-4.4 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.4 9.8l6-.7z',
   back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7'
  };
  const icon=k=>`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`;
@@ -1856,10 +1862,13 @@ const phoneUI=(()=>{
   const chapters=type==='chapters',full=CHS.length>1,c=cur;
   let title,rows;
   if(chapters){
+   const beyond=location.hash==='#book/beyond';
    title=full?'সব অধ্যায়':'সূচি';
-   rows=`<a class="book-start" href="#book"${mark(view==='book')}>${icon('home')}${full?'প্রচ্ছদ':'পুরো বইয়ের পরিকল্পনা'}</a>`;
+   rows=`<a class="book-start" href="#book"${mark(view==='book'&&!beyond)}>${icon('home')}${full?'প্রচ্ছদ':'পুরো বইয়ের পরিকল্পনা'}</a>`;
+   if(full&&CHS.some(x=>x.n===1))rows+=`<a class="book-start" href="#earth-system"${mark(view==='earth-system')}>${icon('earth')}পৃথিবীর পাঁচ মণ্ডল</a>`;
+   if(full&&CHS.some(x=>x.EXTRA))rows+=`<a class="book-start" href="#book/beyond"${mark(beyond)}>${icon('star')}বইয়ের বাইরে</a>`;
    if(full)rows+=`<a class="book-start" href="#book-words"${mark(view==='book-words')}>${icon('words')}শব্দভান্ডার A–Z</a>`;
-   rows+=CHS.map(x=>`<a href="#c${x.n}-home"${mark(c===x&&view!=='book')}><span class="ch-num">${bn(x.n)}</span><span>${x.t}</span></a>`).join('')
+   rows+=CHS.map(x=>`<a href="#c${x.n}-home"${mark(c===x&&view!=='book'&&!(full&&view==='earth-system'))}><span class="ch-num">${bn(x.n)}</span><span>${x.t}</span></a>`).join('')
   }else{
    if(!c)return;
    const lab=type==='tools';
@@ -7047,6 +7056,21 @@ boot();
  if(!('serviceWorker'in navigator)){label.textContent='এই ব্রাউজারে অনলাইনে পড়ো।';return}
  label.textContent='অফলাইনে পড়ার জন্য বইটি রাখা হচ্ছে…';
  const fail=()=>label.textContent='অফলাইন কপি নিশ্চিত করা যায়নি। ইন্টারনেট নিয়ে আবার খোলো।';
+ // Update: reload by itself only if the page was just opened and nobody has touched it. Otherwise offer a button.
+ const updating=!!navigator.serviceWorker.controller,opened=Date.now();
+ let touched=false,told=false;
+ for(const ev of ['pointerdown','keydown','wheel','touchstart'])addEventListener(ev,()=>{touched=true},{once:true,passive:true});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(!updating||told)return;
+  told=true;
+  if(!touched&&Date.now()-opened<60000){location.reload();return}
+  const note=document.createElement('div');
+  note.id='new-version';note.setAttribute('role','status');
+  note.innerHTML='<span>বইটির নতুন সংস্করণ এসেছে।</span><button class="go">এখন দেখো</button><button>পরে</button>';
+  const [now,later]=note.querySelectorAll('button');
+  now.onclick=()=>location.reload();later.onclick=()=>note.remove();
+  document.body.append(note)
+ });
  const timer=setTimeout(fail,45000);
  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{
   clearTimeout(timer);label.textContent='অফলাইনে পড়ার জন্য বই ও ১৪টি কর্মপত্র এই ব্রাউজারে রাখা হয়েছে।'
