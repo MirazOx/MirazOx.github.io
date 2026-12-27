@@ -119,17 +119,11 @@ p{margin:.4em 0;max-width:68ch}ul,ol{margin:.4em 0;padding-inline-start:1.3em}li
 .band{padding:clamp(24px,3.4vw,52px) max(4vw,16px)}
 .in{max-width:1320px;margin-inline:auto}
 .soft{color:var(--soft)}.small{font-size:.875rem}
-header.top{position:sticky;top:0;z-index:9;background:var(--sun);color:var(--sunink);display:flex;align-items:center;gap:6px;padding-inline:max(1vw,8px)}
-nav{display:flex;overflow-x:auto;flex:1;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
-@media(max-width:1500px){nav a{padding:0 .62em!important}}
-nav a{flex:none;color:inherit;text-decoration:none;padding:0 .8em;min-height:52px;display:flex;align-items:center;font-weight:600;border-bottom:4px solid transparent}
-nav a[aria-current]{background:var(--sunink);color:var(--sun)}
 button,select,input{font:inherit;color:inherit}
 button,.btn{min-height:44px;padding:.35em 1em;border:2px solid var(--ink);background:var(--panel);border-radius:8px;cursor:pointer;font-weight:600}
 button:hover,.btn:hover{background:var(--tint)}
 .btn{display:inline-flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none}
 button[aria-pressed=true],button.go,.btn.go{background:var(--sun);color:var(--sunink);border-color:var(--sun)}
-header.top button{flex:none;white-space:nowrap;background:transparent;border-color:var(--sunink)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 select,input[type=number],input[type=text]{min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--panel);padding:.2em .6em;max-width:100%}
 input[type=range]{width:100%;height:44px;accent-color:var(--sun);margin:0}
@@ -195,7 +189,6 @@ table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--li
 .toc{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:22px}.toc button{border:0;background:none;padding:.2em 0;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:4px}
 /* বাছাইয়ের খেলা */
 .sort{display:grid;gap:14px}.sort .card{font:700 clamp(1.25rem,2.4vw,1.7rem)/1.4 "Noto Sans Bengali","Hind Siliguri","Noto Sans Bengali",sans-serif;min-height:2.8em;display:flex;align-items:center}.sort .bks{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}.sort .bks button{min-height:60px;font-size:1.1rem}.sort .bks button.ok{background:#0d7a4a;color:#fff;border-color:#0d7a4a}.sort .bks button.no{background:#a3241d;color:#fff;border-color:#a3241d}.sort .fb{min-height:3.4em}
-header.top #snd[aria-pressed=true]{background:var(--sunink);color:var(--sun)}
 .swatch{box-shadow:0 0 0 1.5px #17141f55;display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-inline-end:.45em}
 .done-ch{display:flex;gap:8px;flex-wrap:wrap}
 
@@ -247,10 +240,6 @@ main ol{list-style-type:bengali}
 dialog{border:0;padding:0}#cov-d{width:min(760px,calc(100vw - 24px));max-height:86vh;overflow:auto;background:var(--panel);color:var(--ink);padding:20px 24px 24px;border-radius:8px}#cov-d::backdrop{background:#0c0a18b3}.dh{display:flex;gap:12px;align-items:start;justify-content:space-between}.dh button{flex:none}#cov-d h3{margin-top:16px}#cov-d ul{list-style:none;padding:0;margin:4px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 22px}#cov-d li{margin:0;border-top:1px solid var(--line)}#cov-d li a{display:block;padding:9px 0;color:inherit;font-weight:600;text-decoration:none}#cov-d li a:hover{text-decoration:underline var(--sun) 3px;text-underline-offset:5px}
 .beyond{background:var(--sunink);color:var(--sun);border-radius:6px;padding:.15em .7em;font-weight:600;font-size:.95rem;justify-self:start}
 /* Shared, print-friendly reading and navigation controls */
-header.top #finder{display:flex;align-items:center;gap:.42em;background:var(--space);color:var(--sun);border-color:var(--space);padding-inline:.8em}
-header.top #finder:hover{color:white}
-header.top nav{mask-image:linear-gradient(to left,transparent,#000 18px);padding-right:18px}
-nav a:hover{box-shadow:inset 0 -4px currentColor}
 .edition{display:flex;align-items:center;gap:.65em;color:var(--sun);font-size:1.05rem;font-weight:700}
 .edition:before{content:"";height:3px;width:2em;background:currentColor}
 .cv h1{font-size:clamp(2.75rem,5.35vw,5rem);line-height:1.23}
@@ -311,12 +300,6 @@ body:has(dialog[open]){overflow:hidden}
  .hero p{font-size:1rem}
 }
 @media(max-width:650px){
- header.top{flex-wrap:wrap;justify-content:space-between;gap:0 6px;padding:5px 8px 0}
- header.top nav{order:5;flex:0 0 100%;margin-top:4px;border-top:1px solid #15152a33}
- header.top nav a{min-height:42px}
- html{scroll-padding-top:108px}
- header.top button{font-size:.92rem;padding-inline:.68em;min-height:40px}
- header.top #finder{margin-inline-end:auto}
  .find-list,.find-head{padding-inline:14px}
  .find-list a{display:grid;gap:0}
  .find-list small{text-align:start}
@@ -327,7 +310,6 @@ body:has(dialog[open]){overflow:hidden}
  .qstage .opts button{padding:.5em .75em}
  .tile .no{line-height:1}
 }
-@media(max-width:355px){header.top #finder span{display:none}}
 @media(prefers-reduced-motion:reduce){.tile:hover canvas{transform:none}*{transition:none!important}}
 @media print{header.top,.toc,.read-meter,.read-actions,.study-bar{display:none!important}.read section{break-before:auto}.read h2{break-after:avoid}}
 .inquiry,.notebook{background:var(--tint);color:var(--ink)}
@@ -346,7 +328,7 @@ body:has(dialog[open]){overflow:hidden}
 .notebook .see{color:inherit;font-weight:bold}
 @media(max-width:740px){.inquiry .in{display:grid;gap:12px;justify-items:start}.inquiry .btn{max-width:100%}}
 /* Mobile interface, activated only after the navigation is built. */
-.phone-only,#phone-bar,.diagram-actions{display:none}
+#phone-bar,.diagram-actions{display:none}
 .diagram,.diagram-view{display:contents}
 #send-link{display:inline-grid;place-items:center;width:44px;min-height:44px;padding:0}
 #tool-menu{background:var(--panel);color:var(--ink);width:min(92vw,540px);max-height:80vh;max-height:80dvh;border-radius:16px}
@@ -364,6 +346,43 @@ button,a,summary{touch-action:manipulation}
 .scroll{overscroll-behavior-inline:contain}
 :root{--bottom-ui:0px;--top-ui:52px}
 html{scroll-padding-block:calc(var(--top-ui) + 8px) calc(var(--bottom-ui) + 12px)}
+/* One book picker and a compact row of actions. */
+header.top{display:flex;align-items:center;position:sticky;top:0;z-index:9;background:#111125;color:#faf9ff;min-height:var(--top-ui);padding:env(safe-area-inset-top) max(1.4vw,8px,env(safe-area-inset-right)) 0 max(1.4vw,8px,env(safe-area-inset-left));box-shadow:inset 0 -1px #ffffff24}
+header.top :is(button,a){display:inline-flex;align-items:center;justify-content:center;padding:0;border:none;background:none;color:inherit;font-weight:600;white-space:nowrap;text-decoration:none;flex:none;min-height:44px;gap:5px}
+header.top>button{width:44px;border-radius:10px}
+header.top #finder{margin-left:auto}
+header.top #chapters{width:auto;padding:0 8px;gap:8px}
+#chapters svg:first-child{color:var(--sun);width:26px;height:26px}
+#chapters svg:last-child,header.top nav svg{width:16px;height:16px;opacity:.8}
+header.top nav{display:flex;align-items:center;margin-left:clamp(8px,1.5vw,26px);gap:2px}
+header.top nav:before{content:'';height:22px;border-left:1px solid #ffffff40;margin-right:clamp(8px,1.5vw,26px)}
+header.top nav :is(button,a){padding:0 clamp(9px,1.1vw,22px);min-height:var(--top-ui);border-radius:0;font-size:.95rem}
+header.top :is(button,a):is(:hover,:active){background:#ffffff15}
+header.top :focus-visible{outline:2px solid var(--sun);outline-offset:-3px}
+header.top button[aria-pressed=true],header.top nav [aria-current]{color:var(--sun)}
+header.top nav [aria-current]{box-shadow:inset 0 -3px var(--sun)}
+header.top nav:empty,header.top button[hidden]{display:none}
+#tool-menu .dh{padding:8px 14px 8px 22px}
+#tool-menu .dh button{border:0;padding:0;width:44px;display:grid;place-items:center}
+#tool-menu .find-list a{justify-content:flex-start;padding:10px 6px;min-height:50px;line-height:1.45}
+#tool-menu .find-list a small{margin-left:auto}
+#tool-menu .ch-num{width:30px;height:30px;display:grid;place-items:center;background:var(--tint);border-radius:50%;font-weight:600;font-size:.92rem;flex:none}
+#tool-menu [aria-current] .ch-num{background:var(--sun);color:var(--sunink)}
+#tool-menu .book-start{font-weight:700}
+#tool-menu .book-start svg{margin-inline:4px}
+@media(min-width:760px){
+ #tool-menu.chapter-list{width:min(92vw,860px)}
+ #tool-menu.chapter-list .find-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+}
+@media(max-width:899px){
+ header.top nav{display:none}
+ header.top #chapters{padding-inline:4px;gap:5px}
+}
+@media(max-width:350px){
+ header.top #chapters{font-size:.92rem;padding:0}
+ #chapters svg:last-child{display:none}
+}
+
 @media(min-width:900px){
  .lab>.diagram>.diagram-view>canvas{height:max(calc(100vh - 138px),460px);position:sticky;top:52px}
  .lab>.diagram>.diagram-view>canvas.low{height:max(56vh,380px)}
@@ -372,17 +391,6 @@ html{scroll-padding-block:calc(var(--top-ui) + 8px) calc(var(--bottom-ui) + 12px
  :root{--top-ui:calc(56px + env(safe-area-inset-top));-webkit-text-size-adjust:100%;text-size-adjust:100%}
  html:has(.has-chapter),body.has-chapter{--bottom-ui:calc(61px + env(safe-area-inset-bottom))}
  body{overflow-wrap:break-word;padding-bottom:var(--bottom-ui)}
- .phone-only{display:flex}
- header.top{background:#111125;color:#fff;padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));flex-wrap:nowrap;gap:2px;height:var(--top-ui);border-bottom:1px solid #ffffff24;justify-content:start}
- header.top nav,header.top #fs,header.top #snd,header.top #finder span{display:none}
- header.top button,header.top #finder,header.top .home-mark,header.top #send-link{margin:0;align-items:center;justify-content:center;padding:0;min-height:44px;height:44px;width:44px;flex:none;border:0;border-radius:10px;background:none;color:inherit;display:flex}
- header.top #phone-menu{margin-right:auto;gap:7px;padding:0 8px;width:auto;font-size:1rem;flex-shrink:1}
- #phone-menu span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
- header.top svg{flex:none}
- header.top .home-mark,.home-mark svg{color:var(--sun)}
- .home-mark svg{width:31px;height:31px}
- header.top #phone-sound[aria-pressed=true]{color:var(--sun);background:#ffffff17}
- header.top :is(button,a):active{background:#ffffff21}
  body.has-chapter #phone-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);z-index:10;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
  #phone-bar :is(a,button){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--soft);min-height:60px;font:600 .87rem/1.4 "Noto Sans Bengali",sans-serif;border:0;border-radius:0;padding:4px 0;text-decoration:none;background:none}
  #phone-bar [aria-current]{color:var(--ink);box-shadow:inset 0 4px var(--sun);background:var(--tint)}
@@ -490,7 +498,7 @@ html{scroll-padding-block:calc(var(--top-ui) + 8px) calc(var(--bottom-ui) + 12px
  .study-bar .in{font-size:.97rem}
  .less .body{padding:0 0 14px}
 }
-@media(max-width:355px){header.top #phone-menu{font-size:.88rem;padding:0 2px;gap:4px}.cv .cov-t .row>*{font-size:.91rem}.cov-t .totals{font-size:.85rem}}
+@media(max-width:355px){.cv .cov-t .row>*{font-size:.91rem}.cov-t .totals{font-size:.85rem}}
 @media(max-height:500px) and (orientation:landscape) and (max-width:999px){
  header.top{position:relative}
  body.has-chapter #phone-bar{position:static}
@@ -569,7 +577,7 @@ html{scroll-padding-block:calc(var(--top-ui) + 8px) calc(var(--bottom-ui) + 12px
 #web-options summary{padding:12px 0;cursor:pointer;font-weight:700}
 #web-options summary::marker{color:var(--good)}#web-options h2{font-size:1.55rem}
 #web-options [hidden]{display:none}
-#web-options{padding-bottom:max(32px,env(safe-area-inset-bottom))}</style></head><body><header class="top"><nav aria-label="অংশ"></nav><button id="snd" aria-pressed="false">শব্দ বন্ধ</button><button id="fs">বড় পর্দা</button></header>
+#web-options{padding-bottom:max(32px,env(safe-area-inset-bottom))}</style></head><body><header class="top"><nav aria-label="অংশ"></nav><button id="snd" aria-label="শব্দ চালু করো" aria-pressed="false"></button><button id="fs" aria-label="বড় পর্দা"></button></header>
 <main>
 <div class="view" id="v-geo"><div class="band head"><div class="in"><h1>ভূগোল কী</h1><p>যিনি শব্দটি প্রথম লিখলেন, তিনি লাঠির ছায়া দিয়ে পৃথিবীও মেপেছিলেন।</p></div></div>
 <div class="lab"><canvas id="ge-c" role="img" aria-label="সায়িনির কুয়া ও আলেকজান্দ্রিয়ার লাঠিতে একই সময়ের সূর্যরশ্মি"></canvas><div class="side"><h2>ইরাটসথেনিসের মাপ</h2><p>একই দিনে, একই দুপুরে: সায়িনিতে ছায়া নেই, উত্তরের আলেকজান্দ্রিয়ায় আছে। কেন?</p><label for="ge-d">দুই শহরের দূরত্ব: <b id="ge-do"></b></label><input type="range" id="ge-d" min="300" max="3000" step="50" value="800"><div class="row"><button class="go" id="ge-f"></button><button id="ge-r">আসল মাপে ফেরো</button></div><div id="ge-o" role="status"></div><p class="note">সংখ্যাগুলো সহজ করে গোল করা। আসল কোণ ছিল প্রায় ৭.২°, দূরত্ব ৫,০০০ স্টাডিয়া। এক স্টাডিয়া ঠিক কত মিটার, তা নিয়ে মতভেদ আছে। ছবির মাপ স্কেল অনুযায়ী নয়।</p><p><b>আমাদের দেশে:</b> ঢাকা কর্কটক্রান্তির খুব কাছে। ২১ জুন দুপুর ১২টার দিকে এখানেও লাঠির ছায়া প্রায় মিলিয়ে যায়।</p></div></div>
@@ -1371,11 +1379,10 @@ function build(ch){
 function bookView(){if(CHS.length>1)return cover();const have=Object.fromEntries(CHS.map(c=>[c.n,c])),d=document.createElement('div');d.className='view';d.id='v-book';
   d.innerHTML=headBand('পুরো বইয়ের পরিকল্পনা',`১৪টি অধ্যায়, আনুমানিক ${bn(BOOK.reduce((s,b)=>s+b[4],0))}টি ক্লাস।`)+`<div class="band"><div class="in">${BOOK.map((b,i)=>{const c=have[i+1];return`<div class="chap${c?' now':''}"><span class="n">${b[0]}</span><span><h3>${b[1]}</h3><span class="soft">পৃষ্ঠা ${b[2]}</span></span><span>${c?`${c.tools.map(t=>`<a href="#${t[0]}" style="color:inherit">${t[1]}</a>`).join(', ')}, ${bn(c.QS.length)}টি কুইজ প্রশ্ন<br><a class="btn go" href="#c${c.n}-home" style="margin-top:8px">অধ্যায় খোলো</a>${c.WORDS?` <a class="btn" href="#c${c.n}-words" style="margin-top:8px">Word Bank</a>`:''}`:b[3]}</span><span class="soft">${bn(c?c.LESSONS.length:b[4])}টি ক্লাস</span></div>`}).join('')}</div></div>`;$('main').append(d)}
 function show(){const [h,partID]=location.hash.slice(1).split('/'),has=k=>k&&document.getElementById('v-'+k),first=CHS.length>1?'book':`c${CHS[0].n}-home`;let id=has(h)?h:has(`c${(cur||CHS[0]).n}-${h}`)?`c${(cur||CHS[0]).n}-${h}`:first;view=id;
-  const c=CHS.find(x=>x.n===+$('#v-'+id).dataset.ch)||(CHS.length>1?null:CHS[0]);if(c!==cur||!$('nav a')){cur=c;$('nav').innerHTML=(CHS.length>1?'<a href="#book">সব অধ্যায়</a>':'')+(c?c.tabs.map(([k,t])=>`<a href="#${k}">${t}</a>`).join(''):CHS.map(x=>`<a href="#c${x.n}-home">${bn(x.n)}. ${x.t}</a>`).join('')+(CHS.length>1?'<a href="#book-words">Word Bank A–Z</a>':''))+(CHS.length>1?'':'<a href="#book">পুরো বই</a>')}
-  if(c&&CHS.length>1)store.set('last',c.n);Snd.amb();$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));$$('nav a').forEach(a=>{const on=a.hash==='#'+view;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)a.scrollIntoView({block:'nearest',inline:'center'})});scrollTo(0,0);onShow[view]?.();phoneUI.refresh(c,id);studyLocation(c,id,partID)}
+  const c=CHS.find(x=>x.n===+$('#v-'+id).dataset.ch)||(CHS.length>1?null:CHS[0]);cur=c;
+  if(c&&CHS.length>1)store.set('last',c.n);Snd.amb();$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));scrollTo(0,0);onShow[view]?.();phoneUI.refresh(c,id);studyLocation(c,id,partID)}
 function boot(){CHS.forEach(build);bookView();if(CHS.length>1)allWords();const say=t=>{let d=$('#toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');document.body.append(d)}d.textContent=t;d.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>d.classList.remove('on'),6000)},noFs=()=>say('এই জানালায় বোতাম দিয়ে পর্দা বড় করা যায় না। কিবোর্ডে F11 চাপো; ম্যাকে Control + Command + F।');
-  $('#fs').onclick=()=>{if(document.fullscreenElement)return document.exitFullscreen();const r=document.documentElement.requestFullscreen;r?r.call(document.documentElement).catch(noFs):noFs()};document.addEventListener('fullscreenchange',()=>$('#fs').textContent=document.fullscreenElement?'ছোট পর্দা':'বড় পর্দা');
-  $('#snd').onclick=e=>{const on=Snd.toggle();e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'শব্দ চালু':'শব্দ বন্ধ'};
+  $('#fs').onclick=()=>{if(document.fullscreenElement)return document.exitFullscreen().catch(noFs);const r=document.documentElement.requestFullscreen;r?r.call(document.documentElement).catch(noFs):noFs()};
   /* সংখ্যার ফন্ট পরে এলে ছবিগুলো আবার আঁকা হয় */
   if(document.fonts){for(const w of[600,700])document.fonts.load(`${w} 16px "Noto Sans Bengali"`,'০১২৩৪৫৬৭৮৯').catch(()=>{});for(const f of['600 16px "Hind Siliguri"'])document.fonts.load(f,'ক').catch(()=>{});let ft;document.fonts.addEventListener('loadingdone',()=>{clearTimeout(ft);ft=setTimeout(()=>stages.forEach(s=>{if(s.w)s.draw()}),60)})}
   /* পাশের লেখা লম্বা হলে ছবিও বাড়ে, পর্দার চেয়ে বড় নয় */
@@ -1630,7 +1637,7 @@ function studyLocation(c,id,partID){
 }
 function initStudy(){
  const magnifier='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2.2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>';
- $('header.top').insertAdjacentHTML('afterbegin',`<button id="finder" aria-haspopup="dialog" aria-label="সূচি ও অনুসন্ধান">${magnifier}<span>সূচি ও খোঁজ</span></button>`);
+ $('header.top').insertAdjacentHTML('afterbegin',`<button id="finder" aria-haspopup="dialog" aria-label="সূচি ও অনুসন্ধান">${magnifier}</button>`);
  const D=document.createElement('dialog');D.id='finder-box';D.setAttribute('aria-labelledby','finder-title');
  D.innerHTML=`<div class="find-head"><div class="dh"><h2 id="finder-title">সূচি ও অনুসন্ধান</h2><button data-dismiss>বন্ধ করো</button></div>
  <input type="search" enterkeyhint="search" aria-label="বইয়ে খোঁজো" placeholder="অধ্যায়, পাঠ, টুল বা শব্দ খোঁজো…" autocomplete="off">
@@ -1679,7 +1686,6 @@ function initStudy(){
   out.scrollTop=0
  }
  const open=(focus=true)=>{input.value='';draw();D.showModal();if(focus)input.focus();else $('[data-dismiss]',D).focus()};
- $('#finder').openList=()=>open(false);
  $('#finder').onclick=open;input.oninput=draw;
  input.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'&&input.value.trim())$('a',out)?.click();if(e.key==='ArrowDown')$('a',out)?.focus()};
  D.onclick=e=>{const a=e.target.closest('a');if(a||e.target===D||e.target.closest('[data-dismiss]'))D.close();if(a&&a.hash===location.hash)show()};
@@ -1770,7 +1776,10 @@ const phoneUI=(()=>{
   tools:'M9 3h6m-5 0v7L4 20q-.5 1 1 1h14q1.5 0 1-1l-6-10V3M8 14h8',
   quiz:'M8 3h8v4H8zM8 5H5v16h14V5h-3M8 14l3 3 5-6',
   words:'M3 18l5-13 5 13M5 14h6M15 9h6l-6 9h6',
-  menu:'M4 6h16M4 12h16M4 18h16',
+  down:'M6 9l6 6 6-6',close:'M6 6l12 12M6 18 18 6',
+  expand:'M9 4H4v5M15 4h5v5M4 15v5h5M15 20h5v-5',
+  exit:'M4 9h5V4M15 4v5h5M4 15h5v5M15 20v-5h5',
+  more:'M4 12h1M11.5 12h1M19 12h1',
   volume:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14',
   silent:'M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6',
   share:'M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2',
@@ -1781,25 +1790,30 @@ const phoneUI=(()=>{
  };
  const icon=k=>`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`;
  const web=location.protocol==='https:'||location.protocol==='http:';
- let menu,bar,tools,phoneSound;
+ let bar,tools,nav;
  function init(){
-  const top=$('header.top'),target=CHS.length>1?'book':'c'+CHS[0].n+'-home';
-  top.insertAdjacentHTML('afterbegin',`<a class="phone-only home-mark" href="#${target}" aria-label="প্রচ্ছদ">${icon('compass')}</a><button class="phone-only" id="phone-menu" aria-haspopup="dialog">${icon('menu')}<span>সব অধ্যায়</span></button>`);
-  top.insertAdjacentHTML('beforeend',`<button id="phone-sound" class="phone-only" aria-label="শব্দ চালু করো" aria-pressed="false">${icon('silent')}</button>${web?`<button id="send-link" aria-label="এই অংশের লিংক শেয়ার করো" title="লিংক শেয়ার করো">${icon('share')}</button>`:''}`);
-  if(!document.fullscreenEnabled)$('#fs').hidden=true;
-  menu=$('#phone-menu');phoneSound=$('#phone-sound');
-  const sound=$('#snd');
-  phoneSound.onclick=()=>sound.click();
-  sound.addEventListener('click',()=>{
-   const on=sound.getAttribute('aria-pressed')==='true';
-   phoneSound.setAttribute('aria-pressed',on);phoneSound.setAttribute('aria-label',on?'শব্দ বন্ধ করো':'শব্দ চালু করো');
-   phoneSound.innerHTML=icon(on?'volume':'silent')
-  });
-  menu.onclick=()=>$('#finder').openList();
+  const top=$('header.top'),sound=$('#snd'),screen=$('#fs'),find=$('#finder');
+  nav=$('nav',top);
+  top.insertAdjacentHTML('afterbegin',`<button id="chapters" aria-haspopup="dialog" aria-controls="tool-menu" title="${CHS.length>1?'প্রচ্ছদ ও সব অধ্যায়':'অধ্যায়ের সূচি'}">${icon('compass')}<span>${CHS.length>1?'সব অধ্যায়':'সূচি'}</span>${icon('down')}</button>`);
+  top.insertBefore(find,sound);
+  find.title='সূচি ও খোঁজ (/)';
+  if(web)top.insertAdjacentHTML('beforeend',`<button id="send-link" aria-label="এই অংশের লিংক শেয়ার করো" title="লিংক শেয়ার করো">${icon('share')}</button>`);
+  function action(el,name,label,active){
+   el.innerHTML=icon(name);el.title=label;el.setAttribute('aria-label',label);
+   el.setAttribute('aria-pressed',String(active))
+  }
+  const paintSound=on=>action(sound,on?'volume':'silent',on?'শব্দ বন্ধ করো':'শব্দ চালু করো',on);
+  const paintScreen=()=>{const on=!!document.fullscreenElement;action(screen,on?'exit':'expand',on?'ছোট পর্দা':'বড় পর্দা',on)};
+  paintSound(false);sound.onclick=()=>paintSound(Snd.toggle());
+  screen.hidden=!document.fullscreenEnabled;paintScreen();
+  document.addEventListener('fullscreenchange',paintScreen);
   document.body.insertAdjacentHTML('beforeend',`<div id="phone-bar" role="navigation" aria-label="অধ্যায়ের শর্টকাট"></div>
-   <dialog id="tool-menu" aria-labelledby="tool-title"><div class="dh"><h2 id="tool-title">নিজে করে দেখো</h2><button>বন্ধ করো</button></div><div class="find-list"></div></dialog>`);
+   <dialog id="tool-menu" aria-labelledby="tool-title"><div class="dh"><h2 id="tool-title"></h2><button type="button" aria-label="বন্ধ করো" title="বন্ধ করো">${icon('close')}</button></div><div class="find-list"></div></dialog>`);
   bar=$('#phone-bar');tools=$('#tool-menu');
   tools.onclick=e=>{if(e.target===tools||e.target.closest('button,a'))tools.close()};
+  $('#chapters').onclick=()=>listMenu('chapters');
+  for(const el of [nav,bar])el.onclick=e=>{const b=e.target.closest('[data-panel]');if(b)listMenu(b.dataset.panel,el===bar)};
+
   if(web)$('#send-link').onclick=share;
   for(const c of $$('.lab>canvas'))frame(c);
   for(const t of $$('main table')){
@@ -1814,26 +1828,47 @@ const phoneUI=(()=>{
   }
   if('scrollRestoration'in history)history.scrollRestoration='manual';
   document.addEventListener('click',e=>{
-    const a=e.target.closest('#phone-bar a,.home-mark,#tool-menu a');
+    const a=e.target.closest('#phone-bar a,header.top nav a,#tool-menu a');
     if(a&&a.hash===location.hash){e.preventDefault();show()}
   });
+ }
+ const mark=on=>on?' aria-current="page"':'';
+ function listMenu(type,phone=false){
+  const chapters=type==='chapters',full=CHS.length>1,c=cur;
+  let title,rows;
+  if(chapters){
+   title=full?'সব অধ্যায়':'সূচি';
+   rows=`<a class="book-start" href="#book"${mark(view==='book')}>${icon('home')}${full?'প্রচ্ছদ':'পুরো বইয়ের পরিকল্পনা'}</a>`;
+   if(full)rows+=`<a class="book-start" href="#book-words"${mark(view==='book-words')}>${icon('words')}শব্দভান্ডার A–Z</a>`;
+   rows+=CHS.map(x=>`<a href="#c${x.n}-home"${mark(c===x&&view!=='book')}><span class="ch-num">${bn(x.n)}</span><span>${x.t}</span></a>`).join('')
+  }else{
+   if(!c)return;
+   const lab=type==='tools';
+   title='অধ্যায় '+bn(c.n)+' · '+(lab?'টুল':'আরও');
+   const list=lab?[...c.tools,...(c.EXTRA?[[c.EXTRA[0],c.EXTRA[1]]]:[])]:
+    c.tabs.filter(([id])=>['creative','videos','notes',...(phone?['words']:[])].some(k=>id==='c'+c.n+'-'+k));
+   rows=list.map(([id,t],i)=>`<a href="#${id}"${mark(view===id)}><span class="ch-num">${bn(i+1)}</span><span>${id.endsWith('-words')?'শব্দভান্ডার':t}</span>${id===c.EXTRA?.[0]?'<small>বইয়ের বাইরে</small>':''}</a>`).join('')
+  }
+  tools.classList.toggle('chapter-list',chapters&&full);
+  $('#tool-title').textContent=title;
+  const list=$('.find-list',tools);
+  list.innerHTML=rows;tools.showModal();list.scrollTop=0;
+  $('a[aria-current]',list)?.scrollIntoView({block:'nearest'})
  }
  function refresh(c,id){
   const inChapter=c&&id!=='book';
   document.body.classList.toggle('has-chapter',!!inChapter);
-  $('span',menu).textContent=inChapter?'অধ্যায় '+bn(c.n):'সব অধ্যায়';
-  menu.setAttribute('aria-label',inChapter?c.t+' · অধ্যায়ের সূচি':'সব অধ্যায়ের সূচি');
-  if(!inChapter){bar.replaceChildren();return}
-  const prefix='c'+c.n+'-',current=c.tabs.find(t=>t[0]===id);
-  const item=(k,t,ic=k)=>`<a href="#${prefix+k}"${id===prefix+k?' aria-current="page"':''}>${icon(ic)}<span>${t}</span></a>`;
-  const labs=[...c.tools,...(c.EXTRA?[[c.EXTRA[0],c.EXTRA[1]]]:[])];
-  const active=labs.some(t=>t[0]===id);
-  bar.innerHTML=item('home','শুরু')+item('read','পাঠ','book')+`<button aria-haspopup="dialog" ${active?'aria-current="page"':''}>${icon('tools')}<span>টুল</span></button>`+item('quiz','কুইজ')+item('words','শব্দ');
-  $('button',bar).onclick=()=>{
-   $('.find-list',tools).innerHTML=labs.map(([k,t],i)=>`<a href="#${k}" ${k===id?'aria-current="page"':''}><b>${bn(i+1)}. ${t}</b><small>${k===c.EXTRA?.[0]?'বইয়ের বাইরে':k===current?.[0]?'এখন দেখছ':'→'}</small></a>`).join('');
-   tools.showModal();$('.find-list',tools).scrollTop=0
-  }
+  if(!inChapter){bar.replaceChildren();nav.replaceChildren();return}
+  const prefix='c'+c.n+'-',lab=c.tools.some(([k])=>id===k)||c.EXTRA?.[0]===id;
+  const extra=['creative','videos','notes'].some(k=>id===prefix+k),word=id===prefix+'words';
+  const link=(k,t,ic)=>`<a href="#${prefix+k}"${mark(id===prefix+k)}>${ic?icon(ic):''}<span>${t}</span></a>`;
+  const panel=(k,t,active,ic)=>`<button aria-haspopup="dialog" aria-controls="tool-menu" data-panel="${k}"${mark(active)}>${ic?icon(ic):''}<span>${t}</span>${ic?'':icon('down')}</button>`;
+  const chapter='অধ্যায় '+bn(c.n);
+  nav.setAttribute('aria-label',chapter+' · '+c.t);
+  nav.innerHTML=link('home',chapter)+link('read','পাঠ')+panel('tools','টুল',lab)+link('quiz','কুইজ')+link('words','শব্দভান্ডার')+panel('more','আরও',extra);
+  bar.innerHTML=link('home',chapter,'home')+link('read','পাঠ','book')+panel('tools','টুল',lab,'tools')+link('quiz','কুইজ','quiz')+panel('more','আরও',extra||word,'more')
  }
+
  async function share(){
   const u=new URL(location.href);
   if(cur&&view==='c'+cur.n+'-read')u.hash=view+'/'+cur.atRead;
