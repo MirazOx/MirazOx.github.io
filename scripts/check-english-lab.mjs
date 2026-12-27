@@ -17,6 +17,17 @@ for(const n of ['articles','prepositions','collocations','confusables','idioms',
   check(bank.length===500,`${n}: ${bank.length} items`)
   check(!duplicates(bank.map((b,i)=>b.id??b.word??i))&&!duplicates(q),n+': no duplicate ids or questions')
   check(q.every(x=>/_{2,}/.test(x||''))&&bank.every(b=>(b.accept||b.a||[b.fit]).every(Boolean)),n+': every item has a gap and an answer')
+  if(n==='vocabulary'){
+    const block=html.slice(html.indexOf('const writingTopics ='),html.indexOf('let shown=false;'))
+    const {writingTopics, yourTurn}=new Function(block+';return {writingTopics,yourTurn}')()
+    const all=bank.flatMap(w=>writingTopics[w.word]||[])
+    check(all.length===1000&&!duplicates(all)&&bank.every(w=>writingTopics[w.word]?.length===2),
+      'vocabulary: two distinct writing situations for each headword')
+    check(bank.every(({word})=>{
+      const prompts=Array.from({length:6},(_,i)=>yourTurn(word,i))
+      return !duplicates(prompts)&&prompts.every((p,i)=>p.includes(word)&&p.includes(writingTopics[word][i%2]))
+    })&&html.includes('esc(yourTurn(W.word,s.seen))'),'vocabulary: prompts rotate by attempts independently of the streak')
+  }
   guide(n,html)
 }
 const s=new Function(fs.readFileSync('projects/my200/data.js','utf8')+';return {cards,topics,extraExamples}')()

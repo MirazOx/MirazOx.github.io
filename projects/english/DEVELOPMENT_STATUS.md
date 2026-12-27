@@ -10,6 +10,10 @@ Last updated: 28 December 2026
 - Trainer-specific guidance in all ten dashboard trainers.
 - `scripts/check-english-lab.mjs` for data and guidance.
 
+## GRE Vocabulary
+
+Each of the 500 headwords has two writing situations in `writingTopics`. The “Your turn” prompt alternates between them using the existing attempt count. Across six attempts learners write two sentences, two questions and two sentences of up to 15 words. A missed answer resets the streak but keeps the prompt rotation going.
+
 ## Grammar practice
 
 The new grammar collection includes tenses (500), causatives (200), conditionals (500) and voice (564). The dashboard and trainer menus link to the collection. Reviews and backups live inside each module.
