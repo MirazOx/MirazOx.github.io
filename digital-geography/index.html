@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ভূগোল">
 <meta property="og:title" content="ডিজিটাল ভূগোল · নবম–দশম শ্রেণি">
-<meta property="og:description" content="১৪টি অধ্যায়, ৮৯টি টুল ও ৬২৯টি কুইজ প্রশ্ন। মানচিত্র আঁকো, পৃথিবী ঘোরাও আর কর্মপত্রে অনুশীলন করো।">
+<meta property="og:description" content="১৪টি অধ্যায়, ৯০টি টুল ও ৬২৯টি কুইজ প্রশ্ন। মানচিত্র আঁকো, পৃথিবী ঘোরাও আর কর্মপত্রে অনুশীলন করো।">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-180.png">
@@ -504,6 +504,68 @@ html{scroll-padding-block:calc(var(--top-ui) + 8px) calc(var(--bottom-ui) + 12px
  .lab>.diagram>.diagram-view>canvas{position:static;height:max(295px,88svh)}
 }
 @media print{#phone-bar,.diagram-actions,#web-options{display:none!important}}
+
+
+/* Five spheres */
+.es-wrap{width:min(94%,1190px);margin:20px auto 50px}
+#es-mode,.es-stories,.es-trail,.es-bridge .in,.es-bridge .in div,#es-chapters article div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#es-mode{margin:0 0 16px}
+#es-mode button,.es-stories button,.es-trail button{border:1px solid var(--line);border-radius:22px;padding:.42em 1.1em;font-weight:700}
+#es-mode button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#es-body{display:grid;grid-template-columns:1.12fr 1fr;align-items:start;gap:clamp(20px,3.5vw,52px)}
+.es-sky{background:radial-gradient(circle at 50% 48%,#1b4664,#151c3b 52%,#090c21);border-radius:24px;overflow:hidden;position:relative;color:#fff}
+.es-sky:before{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 21% 35%,#fff9,transparent) 0 0/69px 51px,radial-gradient(1.4px 1.4px at 63% 72%,#c4ecff90,transparent) 0 0/117px 93px}
+#es-wheel{position:relative;aspect-ratio:1;width:100%;max-width:620px;margin:auto;container-type:inline-size}
+#es-rim{position:absolute;inset:0;width:100%;height:100%}
+#es-core,#es-wheel .es-node{position:absolute;display:block;padding:0;border:0;background:none;transform:translate(-50%,-50%);line-height:1.25;touch-action:manipulation}
+#es-core{top:50%;left:50%;width:32%;aspect-ratio:1;border-radius:50%;background:#386388;box-shadow:0 0 24px #73d7ff66}
+#es-earth{display:block;width:100%;height:100%}
+#es-wheel .es-node{width:31%;top:var(--y);left:var(--x);color:white;text-align:center;min-height:0}
+.es-node svg{width:57%;aspect-ratio:1;display:block;margin:auto;border:3px solid #fff8;border-radius:50%;overflow:hidden;box-shadow:0 3px 20px #0005}
+.es-node span{display:inline-block;font-size:clamp(14px,3.65cqw,21px);font-weight:700;background:#10182f;border-radius:1.2em;padding:.2em .5em;margin-top:-.28em;vertical-align:top;position:relative;white-space:nowrap}
+.es-node[aria-pressed=true] span{background:#ffcb1f;color:#17141f}
+#es-wheel button:focus-visible{outline:3px solid white;outline-offset:3px;border-radius:12px}
+.es-node[aria-pressed=true] svg,.es-node:hover svg,.es-node.es-from svg{border-color:var(--es-color);box-shadow:0 0 0 3px #122444,0 0 0 6px var(--es-color),0 0 26px var(--es-color)}
+.es-hint{text-align:center;font-size:.875rem;color:#e2eaff;padding:0 10px 14px;margin-top:-.25em}
+#es-info{padding:10px 0}
+#es-info h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.36}
+#es-info p{margin:.65rem 0 1.05rem}
+#es-info .small{margin:16px 0;color:var(--soft)}
+.es-en{font-size:.94rem;letter-spacing:.05em;color:var(--good);font-weight:750;margin-bottom:.45rem}
+.es-why,#es-prompt{border-left:5px solid var(--sun);background:var(--tint);border-radius:0 14px 14px 0;padding:15px 18px;margin-bottom:18px}
+#es-prompt{font-size:1.15rem;scroll-margin-top:70px}
+#es-prompt b{margin-right:.55em}
+.es-why h3,.es-lessons h3{line-height:1.45}
+#es-info .es-why p{margin:6px 0 0}
+.es-lesson{display:flex;align-items:center;gap:13px;padding:12px 2px;color:inherit;border-bottom:1px solid var(--line);line-height:1.4;text-decoration:none}
+.es-lesson>span:first-child{border-radius:50%;background:var(--tint);height:36px;width:36px;display:grid;place-items:center;flex-shrink:0;font-weight:700}
+.es-lesson small{display:block;color:var(--soft);font-size:.9em;margin-top:3px}
+.es-lesson i{margin-left:auto;font-style:normal}
+.es-lesson:hover b{text-decoration:underline}
+.es-atlas{margin-top:24px;border-block:1px solid var(--line);padding-block:14px}
+.es-atlas summary{font-weight:750;cursor:pointer;font-size:1.15rem;padding:.3em 0}
+#es-chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;margin-top:16px}
+#es-chapters article{border-top:3px solid var(--sun);background:var(--panel);padding:16px}
+.es-cite{margin-top:16px}
+.es-bridge{background:var(--tint);padding:16px max(4vw,16px)}
+.es-bridge .in{gap:6px 20px}
+.es-bridge .in div{margin-left:auto}
+.es-bridge a,#es-chapters article div a{color:var(--ink);font-weight:600}
+.es-bridge a.es-brand{font-weight:800}
+.es-bridge .in div a,#es-chapters article div a{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid var(--line);border-radius:8px;min-height:42px;background:var(--panel);text-decoration:none;font-size:.93rem}
+.es-bridge a:hover,#es-chapters a:hover{text-decoration:underline}
+.es-stories,.es-trail{margin-bottom:18px;gap:7px}
+.es-stories button,.es-trail button{font-size:.94rem;padding:.35em .8em}
+@media(min-width:880px){.es-sky{position:sticky;top:72px}}
+@media(max-width:879px){.es-wrap{width:min(92%,560px);margin-top:14px}#es-body{display:block}#es-info{padding-top:20px}.es-bridge .in div{margin-left:0}.es-hint{font-size:.8rem;padding-bottom:10px}#es-mode{gap:4px;margin-bottom:12px}#es-mode button{padding:.25em .28em;font-size:clamp(.82rem,3.8vw,1rem);flex:auto;white-space:nowrap}.es-node svg{border-width:2px}.es-sky{border-radius:17px}#es-prompt{padding:10px;margin-bottom:12px;font-size:1rem}#es-body[data-mode=quiz] .es-hint{display:none}#es-body[data-mode=quiz] #es-info h2{font-size:1.3rem}#es-body[data-mode=quiz] #es-info{padding-top:12px}}
+
+
+#es-result{scroll-margin-block:6px 8px}
+#es-prompt{scroll-margin-top:0}
+.es-sky,#es-info{scroll-margin-top:6px}
+.es-node:hover:not([aria-pressed=true]):not(.es-from) svg{box-shadow:0 0 0 2px var(--es-color)}
+#es-body[data-mode=quiz] .es-node[aria-pressed=true] svg{box-shadow:0 0 0 3px #122444,0 0 0 5px var(--es-color)}
+@media(max-width:879px){#es-body[data-mode=story] .es-stories{margin-bottom:7px}#es-body[data-mode=story] #es-info{padding-top:10px}#es-body[data-mode=story] #es-info h2{font-size:1.36rem}#es-body[data-mode=story] .es-stories button{font-size:.85rem;padding:5px 7px}#es-info .es-why p{margin-bottom:0}}
 #web-options summary{padding:12px 0;cursor:pointer;font-weight:700}
 #web-options summary::marker{color:var(--good)}#web-options h2{font-size:1.55rem}
 #web-options [hidden]{display:none}
@@ -543,6 +605,22 @@ html{scroll-padding-block:calc(var(--top-ui) + 8px) calc(var(--bottom-ui) + 12px
 <div class="band"><div class="in"><h2>ভূগোল কেন পড়ি?</h2><p>বইয়ের নয়টি কারণ সংক্ষেপে। উদাহরণ নিজেরা ভাবো, তারপর ঘর খোলো।</p><div class="row"><button data-all="#ls-tab">সব উত্তর দেখাও</button></div><table id="ls-tab"><thead><tr><th style="width:42%">কারণ</th><th style="width:40%">উদাহরণ</th><th>কোন অধ্যায়ে</th></tr></thead><tbody></tbody></table></div></div>
 <div class="band" style="background:var(--tint)"><div class="in"><h2>আরও দেখো</h2><div id="lk-lens"></div></div></div></div>
 
+
+<div class="view" id="v-earth-system">
+<div class="band head"><div class="in"><h1>পৃথিবীর পাঁচ মণ্ডল</h1><p>এক মণ্ডলে কিছু বদলালে আর কোথায় তার প্রভাব পড়ে?</p></div></div>
+<div class="es-wrap">
+<div id="es-mode" role="group" aria-label="শেখার ধরন"><button data-es-mode="explore">মণ্ডল চেনো</button><button data-es-mode="story">যোগসূত্র দেখো</button><button data-es-mode="quiz">নিজে চেষ্টা করো</button></div>
+<div id="es-prompt" aria-live="polite" hidden></div>
+<div id="es-body">
+<div class="es-sky"><div id="es-wheel" role="group" aria-label="পৃথিবী ও তার পাঁচটি মণ্ডল">
+<svg id="es-rim" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="none" stroke="#a1ccf573" stroke-width=".38"/><g id="es-rays"></g></svg>
+<button id="es-core" data-es-mode="explore" aria-label="পৃথিবী • শুরুতে ফেরো"><canvas id="es-earth" aria-hidden="true"></canvas></button>
+</div><div class="es-hint">পৃথিবীতে হলুদ বিন্দুটি বাংলাদেশ</div></div>
+<div id="es-info" aria-live="polite"></div></div>
+<details class="es-atlas"><summary>কোন অধ্যায়ের সঙ্গে কোন মণ্ডলের যোগ?</summary>
+<p>অধ্যায়ের নামে চাপলে অধ্যায় খুলবে। মণ্ডলের নামে চাপলে সেই অধ্যায়ের একটি টুলে যাবে। কিছু অধ্যায়ে সরাসরি মণ্ডল নিয়ে পড়বে। অন্যগুলোতে সেই জ্ঞান কাজে লাগাবে।</p>
+<div id="es-chapters"></div></details>
+<p class="small soft es-cite">আরও জানো &nbsp; <a href="https://science.nasa.gov/svs/the-earth-system-science-spheres/" target="_blank" rel="noopener">NASA · Earth System</a> &nbsp; · &nbsp; <a href="https://www.usgs.gov/centers/new-york-water-science-center/science/hydrologic-cycle" target="_blank" rel="noopener">USGS · পানিচক্র</a></p></div></div>
 <div class="view" id="v-universe"><div class="band head"><div class="in"><h1>মহাকাশ</h1><p>আকাশের কোনটা কী? কার নিজের আলো আছে?</p></div></div>
 <div class="lab"><canvas id="uni-c" role="img" aria-label="নির্বাচিত জ্যোতিষ্কের ছবি"></canvas><div class="side"><div class="row" id="uni-pick"></div><div id="uni-info"></div></div></div>
 <div class="band"><div class="in" id="who"></div></div>
@@ -1461,7 +1539,7 @@ function cover(){
  const have=Object.fromEntries(CHS.map(c=>[c.n,c])),PART=[['পৃথিবী আর মহাবিশ্ব',[1,2,3,4,5,6]],['মানুষ আর তার কাজ',[7,8,9]],['আমাদের বাংলাদেশ',[10,11,12,13,14]]],EX=CHS.filter(c=>c.EXTRA),sum=f=>num(CHS.reduce((s,c)=>s+f(c),0));
  const hero=n=>stages.find(s=>s.c===$(`#v-c${n}-home canvas`)),d=document.createElement('div');d.className='view';d.id='v-book';
  const tile=c=>`<article class="tile t${c.n}"><canvas aria-hidden="true"></canvas><div class="tx"><span class="no">${bn(c.n)}</span><div><h3><a href="#c${c.n}-home">${c.t}</a></h3><p data-p="${c.n}"></p></div></div><button data-in="${c.n}" aria-label="${c.t}: ভেতরে কী আছে">ভেতরে কী</button></article>`;
- d.innerHTML=`<section class="cv"><canvas id="cov-c" class="grab" role="img" aria-label="এই মুহূর্তের পৃথিবী: কোথায় দিন, কোথায় রাত, আর তার মধ্যে বাংলাদেশ"></canvas><div class="cov-t"><div class="edition">নবম–দশম শ্রেণি &nbsp; / &nbsp; ভূগোল ও পরিবেশ</div><h1>ডিজিটাল ভূগোল</h1><p>পৃথিবীটা ঘুরিয়ে দেখো। বাংলাদেশে এখন দিন, নাকি রাত? একই সময়ে পৃথিবীর উল্টো পিঠে কী হচ্ছে?</p><div class="totals">${bn(CHS.length)}টি অধ্যায় &nbsp; · &nbsp; ${sum(c=>c.tools.length)}টি টুল &nbsp; · &nbsp; ${sum(c=>c.QS.length)}টি প্রশ্ন</div><div class="row"><button class="go" data-go="cov-ch">অধ্যায় বেছে নাও</button>${EX.length?'<button data-go="cov-x">বইয়ের বাইরে</button>':''}<a class="btn" href="#book-words">শব্দভান্ডার A–Z</a></div><div id="cov-l"></div></div><p id="cov-n"></p></section>
+ d.innerHTML=`<section class="cv"><canvas id="cov-c" class="grab" role="img" aria-label="এই মুহূর্তের পৃথিবী: কোথায় দিন, কোথায় রাত, আর তার মধ্যে বাংলাদেশ"></canvas><div class="cov-t"><div class="edition">নবম–দশম শ্রেণি &nbsp; / &nbsp; ভূগোল ও পরিবেশ</div><h1>ডিজিটাল ভূগোল</h1><p>পৃথিবীটা ঘুরিয়ে দেখো। বাংলাদেশে এখন দিন, নাকি রাত? একই সময়ে পৃথিবীর উল্টো পিঠে কী হচ্ছে?</p><div class="totals">${bn(CHS.length)}টি অধ্যায় &nbsp; · &nbsp; ${sum(c=>c.tools.length)}টি টুল &nbsp; · &nbsp; ${sum(c=>c.QS.length)}টি প্রশ্ন</div><div class="row"><button class="go" data-go="cov-ch">অধ্যায় বেছে নাও</button>${have[1]?'<a class="btn" href="#earth-system">পৃথিবীর পাঁচ মণ্ডল</a>':''}${EX.length?'<button data-go="cov-x">বইয়ের বাইরে</button>':''}<a class="btn" href="#book-words">শব্দভান্ডার A–Z</a></div><div id="cov-l"></div></div><p id="cov-n"></p></section>
  <div id="cov-ch">${PART.map(([t,a])=>[t,a.filter(n=>have[n])]).filter(x=>x[1].length).map(([t,a])=>`<section><h2 class="pt">${t}</h2><div class="wall">${a.map(n=>tile(have[n])).join('')}</div></section>`).join('')}</div>
  ${EX.length?`<section id="cov-x" class="cx"><div class="cxi"><div class="cxl"><h2>বইয়ে নেই, তবু জানতে ইচ্ছে করে?</h2><p>প্রতিটি অধ্যায়ের সঙ্গে একটি করে বাড়তি টুল। পড়া শেষে, কিংবা ক্লাসের শেষ দশ মিনিটে।</p><canvas id="cov-p" aria-hidden="true"></canvas></div><ul class="ql">${EX.map(c=>`<li><a href="#${c.EXTRA[0]}"><b>${c.EXTRA[2]}</b><span>${bn(c.n)}. ${c.t}</span></a></li>`).join('')}</ul></div></section>`:''}
  <dialog id="cov-d" aria-labelledby="cov-dt"></dialog>`;$('main').append(d);
@@ -1568,7 +1646,7 @@ function initStudy(){
   chapters.push(entry(c,prefix+'home',c.t,'অধ্যায় '+bn(c.n),'অধ্যায় '+c.n+' chapter '+c.n));
   for(const [id,t] of c.tabs.slice(1)){
    const lab=$('#v-'+id+' h1')?.textContent||'';
-   entry(c,id,t,id.startsWith(prefix)?'অংশ':'টুল',lab+' '+(c.linkNames[id]||'')+' '+(id===c.EXTRA?.[0]?c.EXTRA[2]:''))
+   entry(c,id,t,id.startsWith(prefix)?'অংশ':'টুল',lab+(id==='earth-system'?' Earth system atmosphere hydrosphere geosphere biosphere cryosphere বায়ুমণ্ডল বারিমণ্ডল ভূমণ্ডল জীবমণ্ডল হিমমণ্ডল তুষার বরফ':'' )+' '+(c.linkNames[id]||'')+' '+(id===c.EXTRA?.[0]?c.EXTRA[2]:''))
   }
   c.READ.forEach(([t,en,p,,html],i)=>entry(c,prefix+'read/'+i,t,'পাঠ · পৃ. '+p,en+' '+html.replace(/<[^>]*>/g,' ')));
   c.vocab=c.WORDS?parseWords(c.WORDS).flatMap(g=>g.w):[];
@@ -1901,6 +1979,158 @@ function village(g,w,h,t,dusk=0){const u=Math.min(w/900,h/600),X=v=>v*w,Y=v=>v*h
   q=g.createLinearGradient(0,Y(.87),0,h);q.addColorStop(0,'#8a6238');q.addColorStop(1,'#4f351d');g.fillStyle=q;g.beginPath();g.moveTo(0,Y(.92));g.bezierCurveTo(X(.35),Y(.86),X(.65),Y(.93),w,Y(.9));g.lineTo(w,h);g.lineTo(0,h);g.fill();g.fillStyle='#ffffff18';const r=rng(9);for(let i=0;i<60;i++){g.beginPath();g.arc(r()*w,Y(.94+r()*.06),(1+r()*3)*u,0,TAU);g.fill()}g.strokeStyle=mixc('#5fa648','#2c4a25',dusk);g.lineWidth=2.5*u;for(let i=0;i<70;i++){const x=i/70*w+4,y=Y(.905)+Math.sin(i/70*6.3)*-9*u+4*u;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.sin(t*1.4+i)*3*u,y-12*u);g.stroke()}
   for(let i=0;i<4;i++)gull(g,X(mod(.4+i*.035+t*.012,1.1)-.05),Y(.235+(i%2)*.035)+Math.sin(t+i)*4*u,13*u,t)}
 
+/* Earth system: the overview, chapter links and mini-lesson use the same mapping. */
+{
+const root=$('#v-earth-system'), key='earth-system';
+const zones={
+ air:['বায়ুমণ্ডল','Atmosphere','#ffcf55','পৃথিবীকে ঘিরে থাকা গ্যাসের আবরণ। এখানেই বাতাস বয়, মেঘ তৈরি হয় আর বৃষ্টি নামে।','বর্ষায় বাতাসের দিক জানা দরকার কেন?','বঙ্গোপসাগর থেকে আর্দ্র বায়ু স্থলভাগে আসে। ওপরে উঠে ঠান্ডা হলে জলীয় বাষ্প ঘনীভূত হয়ে মেঘ তৈরি করতে পারে। তাই বৃষ্টি বুঝতে বায়ুর গতিও জানতে হয়।'],
+ water:['বারিমণ্ডল','Hydrosphere','#49dcf3','সমুদ্র, নদী, হ্রদ, ভূগর্ভের পানি, জলীয় বাষ্প ও বরফ মিলিয়ে পৃথিবীর সব পানি।','বৃষ্টি থামলেও নদীর পানি কীভাবে বাড়ে?','উজানের বৃষ্টির পানি খাল আর নদী বেয়ে নিচের দিকে নামে। তোমার এলাকায় রোদ থাকলেও উজানের সেই পানি পরে এসে নদীর স্তর বাড়াতে পারে।'],
+ ice:['হিমমণ্ডল','Cryosphere','#b7c9ff','পৃথিবীর যেসব জায়গায় পানি জমে থাকে, সেগুলো নিয়ে হিমমণ্ডল। যেমন তুষার, হিমবাহ, সমুদ্রের বরফ আর মাটির ভেতরের বরফ।','বরফও পানি। তবে আলাদা করে পড়ি কেন?','তুষার সূর্যের অনেক আলো ফিরিয়ে দেয়। পাহাড়ে জমে থাকা তুষার দেরিতে গলে নদীতে পানি জোগায়। পানি কখন জমছে আর কখন গলছে, তাতে নদীর প্রবাহের সময় বদলায়।'],
+ land:['ভূমণ্ডল','Geosphere','#ff9b68','পৃথিবীর শিলা, মাটি, ভূমিরূপ ও ভেতরের স্তরগুলো নিয়ে ভূমণ্ডল। এর বাইরের শক্ত স্তরটির নাম অশ্মমণ্ডল।','একই বৃষ্টিতে কোথাও পানি জমে, কোথাও জমে না কেন?','ঢাল বেয়ে পানি নিচে নামে। বালুময় মাটিতে সাধারণত পানি সহজে ঢোকে, এঁটেল মাটিতে ঢোকে ধীরে। তাই জমির উচ্চতা আর মাটির ধরনও দেখতে হয়।'],
+ life:['জীবমণ্ডল','Biosphere','#81e1a5','অণুজীব থেকে মানুষ, গাছপালা থেকে প্রাণী, পৃথিবীর সব জীব আর যেসব জায়গায় জীবন আছে, সেগুলো নিয়ে জীবমণ্ডল।','একটি পুকুর ভরাট করলে পাখির কী ক্ষতি?','পুকুরে ছোট মাছ আর জলজ পোকা থাকে। পুকুর হারালে মাছরাঙার মতো পাখির খাবার খোঁজার জায়গাও কমে যায়। এভাবেই পানির পরিবর্তন জীবনে প্রভাব ফেলে।']
+};
+// Per chapter: a question, then [sphere, target tool, how the tool connects, optional primary topic].
+const paths=[
+ null,
+ ['একটি পুকুর শুকিয়ে গেলে আশপাশের কী কী বদলাবে?',['water','web','পানি সরালে কী বদলায়'],['life','env','জীব ও জড় উপাদান চেনো'],['land','change','ভূমি ব্যবহারের পরিবর্তন'],['air','web','বায়ু ও জীবের সম্পর্ক']],
+ ['ঋতু বদলালে রোদ আর তুষারের কী হয়?',['air','seasons','ঋতুভেদে সূর্যের তাপের তারতম্য'],['ice','seasons','রোদ ও ঋতুর সঙ্গে তুষার গলার যোগ']],
+ ['মানচিত্রে নদী আর উঁচু জমি কীভাবে চিনবে?',['land','maptypes','ভূমিরূপ দেখানোর মানচিত্র'],['water','signs','নদী ও জলাশয়ের প্রতীক']],
+ ['নদী কোথায় মাটি কাটে আর কোথায় জমায়?',['land','inside','পৃথিবীর ভেতরের স্তর',1],['water','rivers','নদীর ক্ষয় ও পলি জমা']],
+ ['মৌসুমি বায়ু কীভাবে বৃষ্টি আনে?',['air','monsoon','মৌসুমি বায়ুর দিক ও বৃষ্টি',1],['water','water','পানিচক্রে বাষ্প আর বৃষ্টি'],['ice','warming','উষ্ণায়নের সঙ্গে বরফের সম্পর্ক']],
+ ['পৃথিবীর এত পানির কতটা বরফে আটকে আছে?',['water','waters','পৃথিবীর পানির বণ্টন',1],['ice','waters','হিমবাহে জমা মিঠা পানি',1],['land','seafloor','সমুদ্রের তলদেশের গঠন']],
+ ['নদীর সমভূমিতে কেন এত মানুষ বসবাস করে?',['life','density','মানুষের বসবাস ও জনঘনত্ব'],['land','density','ভূমিরূপের সঙ্গে জনবণ্টনের যোগ']],
+ ['বাড়ি বানাতে গেলে কোথায় পানি ওঠে তা জানবে কেন?',['land','site','বসতির জন্য উঁচু জমি বাছাই'],['water','site','পানির উৎস ও বন্যার ঝুঁকি'],['life','village','বসতি ও মানুষের জীবন']],
+ ['একটি গাছ আর একটি শিলা কখন সম্পদ হয়?',['life','resources','বন ও জীবজ সম্পদ'],['land','reserve','খনিজের মজুত ও ব্যবহার']],
+ ['বাংলাদেশে বর্ষার পানি কোন পথে সাগরে যায়?',['water','rivernet','নদীর উৎস থেকে মোহনা'],['land','relief','পাহাড়, সোপান ও সমভূমি'],['air','bdclimate','বাংলাদেশের ঋতু ও বৃষ্টিপাত']],
+ ['একই ফসল সব জায়গায় ভালো হয় না কেন?',['life','woods','বাংলাদেশের তিন রকম বন',1],['land','minerals','মাটির নিচের খনিজ সম্পদ'],['air','crops','জলবায়ুর সঙ্গে ফসলের যোগ'],['water','crops','ফসলের জন্য পানির চাহিদা']],
+ ['শুকনো মৌসুমে নৌপথ বদলে যায় কেন?',['water','riverway','নাব্যতা ও নদীপথ'],['land','roadlay','ভূমিরূপ অনুযায়ী রাস্তা তৈরি']],
+ ['নদীতে কারখানার বর্জ্য পড়লে মাছের কী হয়?',['life','foodweb','খাদ্যজালের পারস্পরিক নির্ভরতা',1],['water','riverdye','দূষণ ও পানিতে অক্সিজেন'],['air','smokecity','শহরের বাতাসে ধোঁয়া']],
+ ['ঘূর্ণিঝড়ের সময় উপকূলে পানি ওঠে কেন?',['air','cyclone','ঘূর্ণিঝড়ের বাতাস'],['water','floods','বন্যার ধরন'],['land','bankfall','নদীভাঙন ও চর']]
+];
+const scenes=[
+ ['বর্ষার ধানখেত',[['water','রোদে বঙ্গোপসাগরের পানি বাষ্প হয়ে বাতাসে মেশে।'],['air','আর্দ্র মৌসুমি বায়ু স্থলভাগে আসে। বায়ু ওপরে উঠে ঠান্ডা হলে মেঘ হয়। মেঘের জলকণা বড় হলে বৃষ্টি নামতে পারে।'],['land','বৃষ্টির কিছু পানি মাটিতে ঢোকে। কিছু পানি ঢাল বেয়ে নিচু জমিতে পৌঁছায়।'],['life','ধানগাছ শিকড় দিয়ে পানি নেয়। পাতার মাধ্যমে সেই পানির কিছু অংশ আবার বাষ্প হয়ে বাতাসে ফেরে।']]],
+ ['হিমালয়ের তুষার',[['ice','শীতের তুষার পাহাড়ে জমে থাকে। তখনই সব পানি নদীতে আসে না।'],['water','তাপমাত্রা বাড়লে তুষারের কিছু অংশ গলে ঝরনা ও নদীতে মেশে। হিমালয় থেকে আসা নদীগুলোতে বৃষ্টির পানিও যোগ হয়।'],['life','ভাটিতে মানুষ নদীর পানি দিয়ে ক্ষেতে সেচ দেয়। তাই উজানের তুষার কখন গলে নদীতে মেশে, তা কৃষকের কাছেও গুরুত্বপূর্ণ।']]],
+ ['নদীতে নতুন চর',[['water','বর্ষায় নদী বালি আর পলি বয়ে আনে। স্রোত ধীর হলে তার কিছু অংশ তলায় জমে।'],['land','বছরের পর বছর পলি জমে একসময় পানির ওপর চর জেগে উঠতে পারে।'],['life','চরে ঘাস জন্মায়। ঘাসের শিকড় মাটি আঁকড়ে ধরে। তবে পরের বর্ষায় স্রোত আবার চর ভাঙতেও পারে।']]]
+];
+const quiz=[
+ ['বঙ্গোপসাগর থেকে কোন দিকে বাতাস বইছে, তা কোন মণ্ডলের বিষয়?','air','বাতাসের দিক ও গতি বায়ুমণ্ডলের বৈশিষ্ট্য।'],
+ ['নদীপথে নৌকা চলবে কি না দেখতে পানির গভীরতা মাপলে। কোন মণ্ডল নিয়ে কাজ করলে?','water','নদীর পানি বারিমণ্ডলের অংশ।'],
+ ['পাহাড়ে সারা বছর কতটা বরফ জমে থাকে, তা বিশেষভাবে কোন মণ্ডলে পড়ি?','ice','জমাট পানি বারিমণ্ডলের অংশ হলেও বরফের পরিবর্তন আলাদা করে বুঝতে হিমমণ্ডল পড়ি।'],
+ ['একই বৃষ্টিতে কোন জমিতে বেশি পানি ঢোকে জানতে মাটির দানা পরীক্ষা করলে। মাটি কোন মণ্ডলের অংশ?','land','মাটির দানা ও শিলা ভূমণ্ডলের অংশ।'],
+ ['পুকুরে দূষণের পর কয় ধরনের মাছ বেঁচে আছে, তা গুনলে। কোন মণ্ডলের পরিবর্তন মাপলে?','life','পানি দূষিত হয়েছে, কিন্তু এখানে তুমি গুনছ জীবিত মাছ। তাই তোমার পর্যবেক্ষণ জীবমণ্ডল নিয়ে।']
+];
+const art={
+ air:'<rect width="100" height="100" fill="#91daff"/><circle cx="61" cy="34" r="23" fill="#ffb11f"/><circle cx="60" cy="32" r="18" fill="#ffe175"/><path d="M-2 78V51Q9 40 20 45C26 18 55 28 54 50Q69 50 71 66H106V103H-2" fill="#daefff"/><path d="M-3 98V76Q8 60 27 71C28 54 45 49 57 61C63 39 85 41 91 60L106 63V101" fill="#fff"/><path d="M17 21h19M8 29h15M61 85h31M74 78h22" stroke="#c1e4ff" stroke-linecap="round" stroke-width="4"/>',
+ water:'<rect width="100" height="100" fill="#b2f2ff"/><path fill="#16b2ce" d="M0 55Q22 44 45 57T100 52V100H0Z"/><path fill="#0286b7" d="M0 69Q21 79 43 68T100 66V102H0"/><path fill="#0d4f89" d="M0 81Q24 73 53 85T100 75V103H0"/><path d="M50 7C46 20 30 35 30 46A20 20 0 0 0 70 46C70 35 54 20 50 7" fill="#008acc" stroke="white" stroke-width="3"/><path d="M45 32Q33 46 45 53M16 63h9m42 13h14" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ land:'<rect width="100" height="100" fill="#ffdda3"/><circle cx="72" cy="27" r="13" fill="#fff4d5"/><path fill="#de7843" d="M0 51L24 27 48 60 80 37 100 63V100H0"/><path fill="#804049" d="M0 83L47 16 82 76 100 58V105H0"/><path fill="#f59548" d="M47 16L36 51 46 47 35 85 80 82"/><path fill="#fff1d8" d="M47 16L29 42 40 38 46 44 51 33 61 40Z"/><path fill="#b34d2e" d="M0 61Q24 80 52 69T100 70V105H0"/><path fill="#572d39" d="M0 71Q37 92 61 80T100 84V105H0"/>',
+ ice:'<rect width="100" height="100" fill="#91c5fa"/><path fill="#e9f9ff" d="M0 60L29 18 49 42 71 12 100 61V88H0"/><path fill="#5682c4" d="M29 18L24 38 29 36 21 63 48 65 61 42 71 12 85 66 61 73"/><path fill="#00aacc" d="M0 62H100V100H0"/><path d="M6 67L24 52 51 59 78 51 96 68 63 83 34 78Z" fill="#fff"/><path d="M6 67L38 71 60 75 96 68 85 86 52 97 22 88Z" fill="#90e2ff"/><path fill="#4b98d6" d="M38 71L60 75 52 97M78 71L96 68 85 86"/><g fill="#fff"><circle cx="43" cy="12" r="3"/><circle cx="13" cy="33" r="3"/><circle cx="51" cy="25" r="2"/></g>',
+ life:'<rect width="100" height="100" fill="#d4f4ca"/><circle cx="30" cy="24" r="13" fill="#fff19a"/><path d="M-3 58Q28 45 65 67L104 57V104H0" fill="#72ba61"/><path d="M-3 88Q58 58 106 59V105H-3" fill="#158367"/><path d="M47 78Q59 58 52 32M53 62L32 46M54 49L73 30" fill="none" stroke="#194e3b" stroke-width="5" stroke-linecap="round"/><path fill="#116344" d="M51 62Q26 67 17 37Q47 36 51 62M54 47Q56 14 85 19Q84 45 54 47"/><path fill="#45a853" d="M52 40Q30 34 35 12Q59 15 52 40M57 65Q61 45 85 49Q76 69 57 65"/><path d="M15 31Q21 26 26 33Q28 26 35 27" stroke="#243654" fill="none" stroke-width="3" stroke-linecap="round"/>'
+};
+const pos={air:[50,14],life:[83,39],land:[70,80],ice:[30,80],water:[17,39]};
+const order=Object.keys(pos);
+const ns=k=>zones[k][0],idx=k=>order.indexOf(k);
+const node=k=>`<button class="es-node" data-zone="${k}" aria-pressed="false" style="--x:${pos[k][0]}%;--y:${pos[k][1]}%;--es-color:${zones[k][2]}"><svg viewBox="0 0 100 100" aria-hidden="true">${art[k]}</svg><span>${ns(k)}</span></button>`;
+const wheel=$('#es-wheel');
+wheel.insertAdjacentHTML('beforeend',order.map(node).join(''));
+const canvas=$('#es-earth');
+stage(canvas,(g,w,h)=>{
+ const v={x:w/2,y:h/2,r:Math.min(w,h)*.477,...lookAt(86,22)};
+ Earth(g,v,vec(53,40));
+ const p=proj(v,90.4,23.8);
+ g.fillStyle='#ffcf21';g.strokeStyle='#332018';g.lineWidth=1.2;g.beginPath();g.arc(p.x,p.y,Math.max(2.6,w*.024),0,TAU);g.fill();g.stroke()
+});
+const info=$('#es-info'),bar=$('#es-mode'),prompt=$('#es-prompt'),system=$('#es-body');
+let mode='explore',story=0,qNo=0,correct=false;
+const zonesOf=n=>paths[n].slice(1);
+function lesson(n,a){
+ const c=CHS.find(c=>c.n===n);
+ return `<a class="es-lesson" href="#${c?a[1]:'c1-home'}"><span>${bn(n)}</span><span><b>${c?.t||''}</b><small>${a[2]}${a[3]?' · মূল পাঠ':''}</small></span><i>↗</i></a>`
+}
+function chapterLinks(k){
+ const links=CHS.flatMap(c=>zonesOf(c.n).filter(a=>a[0]===k).map(a=>[c.n,a])).sort((a,b)=>(b[1][3]||0)-(a[1][3]||0));
+ return links.length?`<div class="es-lessons"><h3>যে অধ্যায়গুলো মিলিয়ে পড়বে</h3>${links.map(([n,a])=>lesson(n,a)).join('')}</div>`:'<p class="soft">অধ্যায় ৫ ও ৬ দেখতে পুরো বইটি খোলো।</p>'
+}
+function paint(k,previous=''){
+
+ for(const b of $$('[data-zone]',wheel)){
+  b.setAttribute('aria-pressed',String(b.dataset.zone===k));
+  b.classList.toggle('es-from',b.dataset.zone===previous)
+ }
+ const rays=$('#es-rays');
+ rays.innerHTML=order.map(a=>`<line x1="50" y1="50" x2="${pos[a][0]}" y2="${pos[a][1]}" stroke="${a===k?'#ffcf27':'#9ac0ec88'}" stroke-width="${a===k ? .85 : .38}" stroke-dasharray="${a===k?'none':'1 1.1'}"/>`).join('');
+ if(previous){
+  const [x,y]=pos[previous],[u,v]=pos[k],sx=(x+u)/2-50,sy=(y+v)/2-50,r=Math.hypot(sx,sy);
+  rays.innerHTML+=`<path d="M${x} ${y} Q${50+sx*43/r} ${50+sy*43/r} ${u} ${v}" fill="none" stroke="#ffcf27" stroke-width=".85" stroke-dasharray="1.5 1"/>`
+ }
+}
+function showMode(m){
+ mode=m;
+ for(const b of $$('[data-es-mode]',bar))b.setAttribute('aria-pressed',String(b.dataset.esMode===mode));
+ prompt.hidden=m!=='quiz';system.dataset.mode=m;
+}
+function explain(k){
+ showMode('explore');paint(k);
+ if(!k){
+  info.innerHTML=`<div class="es-en">Earth system</div><h2>ধানখেতে পানি এল কোথা থেকে?</h2><p>বৃষ্টি আনে যে বাতাস, সেই বাতাসে জলীয় বাষ্প এল কোথা থেকে? বৃষ্টির পানি মাটিতে পড়ার পর ধানগাছই বা কীভাবে তা পায়?</p><p>একটা ধানখেত বুঝতেই তোমার বাতাস, পানি, মাটি আর জীবের কথা জানতে হচ্ছে। পাহাড়ে পানি বরফ হয়ে জমে থাকলে তার গল্পটাও আলাদা। এই পাঁচ মণ্ডল একসঙ্গে মিলে কাজ করে।</p><button class="go" data-story="0">সাগর থেকে ধানখেত পর্যন্ত দেখো →</button><p class="small soft">মণ্ডলের ছবি চাপলে তার পরিচয় ও বইয়ের সংশ্লিষ্ট অধ্যায় পাবে। মাঝের পৃথিবী চাপলে এখানে ফিরবে।</p>`;
+  return
+ }
+ const [name,en,color,def,why,ans]=zones[k];
+ info.innerHTML=`<div class="es-en">${en}</div><h2>${name}</h2><p>${def}</p><div class="es-why"><h3>${why}</h3><p>${ans}</p></div>${chapterLinks(k)}`
+}
+function tell(s,j){
+ showMode('story');story=s;
+ const [label,steps]=scenes[s],[k,detail]=steps[j],prev=steps[j-1]?.[0];
+ paint(k,prev);
+ info.innerHTML=`<div class="es-stories">${scenes.map(([a],i)=>`<button data-story="${i}" aria-pressed="${i===s}">${a}</button>`).join('')}</div>
+ <div class="es-en">ধাপ ${bn(j+1)} / ${bn(steps.length)}</div><h2>${prev?ns(prev)+' → ':''}${ns(k)}</h2>
+ <p>${detail}</p><div class="es-trail">${steps.map(([id],i)=>`<button data-step="${i}" aria-pressed="${i===j}">${bn(i+1)}. ${ns(id)}</button>`).join('')}</div>
+ <div class="row">${j?'<button data-step="'+(j-1)+'">← আগের ধাপ</button>':''}${j<steps.length-1?'<button class="go" data-step="'+(j+1)+'">পরের ধাপ →</button>':'<button class="go" data-es-mode="quiz">নিজে চেষ্টা করো →</button>'}</div>`
+}
+function ask(n){
+ showMode('quiz');qNo=n;correct=false;paint('');
+ prompt.innerHTML=`<b>${bn(n+1)} / ${bn(quiz.length)}</b> ${quiz[n][0]}`;
+ info.innerHTML='<h2>ছবি থেকে উত্তর দাও</h2><p>মণ্ডলের নাম বা ছবিতে চাপো।</p><div id="es-result" role="status"></div>'
+}
+function answer(k){
+ if(correct){$('#es-result').scrollIntoView({block:'nearest'});return}
+ const [,target,why]=quiz[qNo];correct=k===target;paint(k);
+ const done=qNo===quiz.length-1;
+ for(const el of $$('h2, p',info))if(el.parentElement===info)el.hidden=true;
+ $('#es-result').innerHTML=correct?`<div class="es-why"><h3>ঠিক ধরেছ! ${ns(k)}</h3><p>${why}</p></div>${done?'<p>পাঁচটি মণ্ডলই চিনতে পেরেছ। এবার তোমার পাড়ার একটা ঘটনা দিয়ে দুটি মণ্ডলের সম্পর্ক বোঝাও।</p>':''}<button class="go" data-ask="${done?0:qNo+1}">${done?'আবার খেলো':'পরের প্রশ্ন →'}</button>`:`<p>তুমি বেছেছ ${ns(k)}। এখানে ${['বাতাস','জীব','মাটি','বরফ','পানির গভীরতা'][idx(target)]} নিয়ে ভাবো। আবার চেষ্টা করো।</p>`
+}
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const a=b.dataset;
+ if(a.zone){if(mode==='quiz')answer(a.zone);else explain(a.zone)}
+ else if(a.esMode==='explore')explain('');
+ else if(a.esMode==='story')tell(0,0);
+ else if(a.esMode==='quiz')ask(0);
+ else if(a.story!=null)tell(+a.story,0);
+ else if(a.step!=null)tell(story,+a.step);
+ else if(a.ask!=null){ask(+a.ask);prompt.scrollIntoView({block:'nearest'})}
+ else return;
+ if(matchMedia('(max-width:879px)').matches){
+  if(a.zone&&mode==='quiz')$('#es-result').scrollIntoView({block:'nearest'});
+  else if(mode==='quiz')prompt.scrollIntoView({block:'start'});
+  else if(a.zone||a.esMode||a.story!=null||a.step!=null){
+   const sky=$('.es-sky',root);
+   if(innerHeight>=sky.clientHeight+215)sky.scrollIntoView({block:'start'});
+   else info.scrollIntoView({block:'start'})
+  }
+ }
+ if(!b.isConnected){const go=$('button.go',info)||$('button',info);go?.focus({preventScroll:true})}
+});
+onShow[key]=()=>{const sub=location.hash.split('/')[1];explain(order.includes(sub)?sub:'')};
+function connect(c){
+ const target=$('#v-c'+c.n+'-home .study-bar');if(!target)return;
+ const links=zonesOf(c.n).map(a=>`<a href="#earth-system/${a[0]}">${ns(a[0])} ↗</a>`).join('');
+ target.insertAdjacentHTML('afterend',`<div class="es-bridge"><div class="in"><a class="es-brand" href="#earth-system">পৃথিবীর পাঁচ মণ্ডল</a><strong>${paths[c.n][0]}</strong><div>${links}</div></div></div>`)
+}
+document.addEventListener('DOMContentLoaded',()=>{CHS.forEach(connect);
+ const list=$('#es-chapters');
+ list.innerHTML=CHS.map(c=>`<article><h3><a href="#c${c.n}-home">${bn(c.n)}. ${c.t}</a></h3><p>${paths[c.n][0]}</p><div>${zonesOf(c.n).map(a=>`<a href="#${a[1]}">${ns(a[0])} ↗</a>`).join('')}</div></article>`).join('')
+});
+}
+
 /* ---------- ভূগোল কী: ইরাটসথেনিসের মাপ, শব্দ বানানো, সংজ্ঞা ---------- */
 {
 const R=$('#ge-d');let round=true;
@@ -2107,9 +2337,9 @@ $('#ls-tab tbody').innerHTML=[['কোনো জায়গার প্রক�
 }
 
 chapter({n:1,t:'ভূগোল ও পরিবেশ',p:'১–৭',LESSONS,QS,TOP,CQS,ERR,LINKS,READ,
-tools:[['geo','ভূগোল কী'],['env','উপাদান'],['web','সম্পর্কের জাল'],['change','বদল'],['branches','শাখার গাছ'],['lens','অনেক চোখ']],
+tools:[['earth-system','পৃথিবীর পাঁচ মণ্ডল'],['geo','ভূগোল কী'],['env','উপাদান'],['web','সম্পর্কের জাল'],['change','বদল'],['branches','শাখার গাছ'],['lens','অনেক চোখ']],
 linkNames:{geo:'ভূগোল কী ও পৃথিবী মাপা',env:'পরিবেশের উপাদান',web:'উপাদানের আন্তঃসম্পর্ক',change:'মানুষ ও বদলানো পরিবেশ',branches:'ভূগোলের শাখা',lens:'ভূগোলের গুরুত্ব',quiz:'পুরো অধ্যায় ও অনুশীলন'},
-hero:{label:'নদীপাড়ের গ্রাম, দিন থেকে সন্ধ্যা',html:'<h1>ভূগোল ও পরিবেশ</h1><p>নবম-দশম শ্রেণি, ভূগোল ও পরিবেশ, প্রথম অধ্যায়।</p><p style="font-weight:700">এই ছবি থেকে একটি জিনিস সরিয়ে নিলে আর কী কী বদলে যাবে?</p><div class="row"><a class="btn" href="#web">সরিয়ে দেখো</a><a class="btn alt" href="#c1-quiz">কুইজ</a></div>'},
+hero:{label:'নদীপাড়ের গ্রাম, দিন থেকে সন্ধ্যা',html:'<h1>ভূগোল ও পরিবেশ</h1><p>নবম-দশম শ্রেণি, ভূগোল ও পরিবেশ, প্রথম অধ্যায়।</p><p style="font-weight:700">এই ছবি থেকে একটি জিনিস সরিয়ে নিলে আর কী কী বদলে যাবে?</p><div class="row"><a class="btn" href="#earth-system">পৃথিবীর পাঁচ মণ্ডল</a><a class="btn alt" href="#web">সরিয়ে দেখো</a><a class="btn alt" href="#c1-quiz">কুইজ</a></div>'},
 kit:'<ul><li>এক মিটার লাঠি, ফিতা, রোদ: ছায়া মাপা। ২১ জুন দুপুর ১২টার দিকে ঢাকায় ছায়া প্রায় মিলিয়ে যায়। অন্য দিনে সকাল ও দুপুরের ছায়া তুলনা করুন।</li><li>কমলা, দুটি টুথপিক, টর্চ: গোল পৃথিবীতে দুই জায়গায় দুই মাপের ছায়া। সমতল কাগজে একই কাজ করলে ছায়া সমান।</li><li>সুতার বল, আটটি নামের কার্ড: সম্পর্কের জাল। একজন সুতা টানলে সবাই টের পায়।</li><li>দুটি ট্রে, স্পঞ্জ, পলিথিন, পানি: স্পঞ্জ হলো বিল, পলিথিন হলো কংক্রিট। সমান পানি ঢাললে কোন ট্রেতে পানি উপচায়?</li><li>কাগজ, রং: পাড়ার মানচিত্র। জড় নীল, জীব সবুজ, মানুষের তৈরি হলুদ।</li><li>বাড়ির কাজ: দাদা-দাদি বা প্রবীণ কারও কাছে জেনে লেখা, ৪০ বছর আগে এই জায়গা কেমন ছিল।</li></ul><p>“শব্দ” বোতাম চালু করলে নদী, পাখি, বৃষ্টি, গাড়ির হর্ন শোনা যায়। শুরুতে বন্ধ থাকে।</p>',
 ready(home){let t=0;const hero=stage($('canvas',home),(g,w,h)=>{const k=(1-Math.cos(t*.07))/2;village(g,w,h,t,k*.85);const q=g.createLinearGradient(0,0,w>760?w*.62:0,w>760?0:h*.75);q.addColorStop(0,'#071226e0');q.addColorStop(.55,w>760?'#07122699':'#071226b0');q.addColorStop(1,'#07122600');g.fillStyle=q;g.fillRect(0,0,w,h)});
 let ac=0;onTick['c1-home']=dt=>{if(calm)return;ac+=dt;if(ac>.03){t+=ac;ac=0;hero.draw()}};onShow['c1-home']=()=>Snd.amb({stream:.4,wind:.12});
