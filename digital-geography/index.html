@@ -224,7 +224,7 @@ main ol{list-style-type:bengali}
 .cv h1{font-size:clamp(2.9rem,7.6vw,6rem);line-height:1.08}.cv .btn,.cv button:not(.go){background:transparent;color:#fff;border-color:#fff}.cv .btn:hover,.cv button:not(.go):hover{background:#fff;color:var(--sunink)}.cv button.go:hover{background:#fff;border-color:#fff}
 #cov-l:empty{display:none}#cov-l a{color:var(--sun);font-weight:700}#cov-n{position:absolute;inset:auto max(4vw,16px) 16px;margin:0;font-size:.95rem;color:#d9d3ea;max-width:none}
 @media(min-width:821px){.cov-t{inset:0 auto 0 0;width:min(43%,820px);padding-inline-end:0;align-content:center;padding-bottom:40px;background:none}}
-.pt{font-size:clamp(2rem,4.6vw,3.6rem);padding:clamp(36px,5vw,80px) max(4vw,16px) clamp(14px,1.6vw,24px)}#cov-ch{scroll-margin-top:40px}#cov-x{scroll-margin-top:52px}
+.pt{font-size:clamp(2rem,4.6vw,3.6rem);padding:clamp(36px,5vw,80px) max(4vw,16px) clamp(14px,1.6vw,24px)}#cov-ch{scroll-margin-top:40px}#cov-x{scroll-margin-top:0}
 .wall{display:grid;gap:6px;grid-template-columns:minmax(0,1fr);grid-auto-rows:clamp(230px,60vw,340px)}
 .tile{position:relative;overflow:hidden;background:var(--space);color:#fff}.tile canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s cubic-bezier(.16,1,.3,1)}.tile:hover canvas{transform:scale(1.045)}
 .tile .tx{position:absolute;inset:auto 0 0 0;display:flex;align-items:flex-end;gap:14px;padding:56px 18px 16px;background:linear-gradient(transparent,#0c0a18b8 70%);text-shadow:0 1px 8px #0c0a18}.tile .no{flex:none;font:800 clamp(3.4rem,5.4vw,6rem)/.86 "Noto Sans Bengali","Baloo Da 2",sans-serif;color:var(--sun)}
@@ -377,6 +377,16 @@ header.top nav:empty,header.top button[hidden]{display:none}
 @media(max-width:899px){
  header.top nav{display:none}
  header.top #chapters{padding-inline:4px;gap:5px}
+}
+/* Keep the three book shortcuts visible without squeezing the action icons. */
+.has-opening header.top nav{display:flex}
+@media(max-width:759px){
+ html:has(.has-opening),body.has-opening{--top-ui:calc(100px + env(safe-area-inset-top))}
+ .has-opening header.top{flex-wrap:wrap}
+ .has-opening header.top>button{height:56px}
+ .has-opening header.top nav{order:5;margin:0;flex:0 0 100%;justify-content:space-evenly;box-shadow:inset 0 1px #ffffff20;gap:0}
+ .has-opening header.top nav:before{display:none}
+ .has-opening header.top nav a{flex:1 1 auto;padding:0 2px;min-height:44px;font-size:clamp(.8rem,3.9vw,1rem);white-space:normal;text-align:center;line-height:1.3}
 }
 @media(max-width:350px){
  header.top #chapters{font-size:.92rem;padding:0}
@@ -1546,7 +1556,7 @@ function cover(){
  const have=Object.fromEntries(CHS.map(c=>[c.n,c])),PART=[['পৃথিবী আর মহাবিশ্ব',[1,2,3,4,5,6]],['মানুষ আর তার কাজ',[7,8,9]],['আমাদের বাংলাদেশ',[10,11,12,13,14]]],EX=CHS.filter(c=>c.EXTRA),sum=f=>num(CHS.reduce((s,c)=>s+f(c),0));
  const hero=n=>stages.find(s=>s.c===$(`#v-c${n}-home canvas`)),d=document.createElement('div');d.className='view';d.id='v-book';
  const tile=c=>`<article class="tile t${c.n}"><canvas aria-hidden="true"></canvas><div class="tx"><span class="no">${bn(c.n)}</span><div><h3><a href="#c${c.n}-home">${c.t}</a></h3><p data-p="${c.n}"></p></div></div><button data-in="${c.n}" aria-label="${c.t}: ভেতরে কী আছে">ভেতরে কী</button></article>`;
- d.innerHTML=`<section class="cv"><canvas id="cov-c" class="grab" role="img" aria-label="এই মুহূর্তের পৃথিবী: কোথায় দিন, কোথায় রাত, আর তার মধ্যে বাংলাদেশ"></canvas><div class="cov-t"><div class="edition">নবম–দশম শ্রেণি &nbsp; / &nbsp; ভূগোল ও পরিবেশ</div><h1>ডিজিটাল ভূগোল</h1><p>পৃথিবীটা ঘুরিয়ে দেখো। বাংলাদেশে এখন দিন, নাকি রাত? একই সময়ে পৃথিবীর উল্টো পিঠে কী হচ্ছে?</p><div class="totals">${bn(CHS.length)}টি অধ্যায় &nbsp; · &nbsp; ${sum(c=>c.tools.length)}টি টুল &nbsp; · &nbsp; ${sum(c=>c.QS.length)}টি প্রশ্ন</div><div class="row"><button class="go" data-go="cov-ch">অধ্যায় বেছে নাও</button>${have[1]?'<a class="btn" href="#earth-system">পৃথিবীর পাঁচ মণ্ডল</a>':''}${EX.length?'<button data-go="cov-x">বইয়ের বাইরে</button>':''}<a class="btn" href="#book-words">শব্দভান্ডার A–Z</a></div><div id="cov-l"></div></div><p id="cov-n"></p></section>
+ d.innerHTML=`<section class="cv"><canvas id="cov-c" class="grab" role="img" aria-label="এই মুহূর্তের পৃথিবী: কোথায় দিন, কোথায় রাত, আর তার মধ্যে বাংলাদেশ"></canvas><div class="cov-t"><div class="edition">নবম–দশম শ্রেণি &nbsp; / &nbsp; ভূগোল ও পরিবেশ</div><h1>ডিজিটাল ভূগোল</h1><p>পৃথিবীটা ঘুরিয়ে দেখো। বাংলাদেশে এখন দিন, নাকি রাত? একই সময়ে পৃথিবীর উল্টো পিঠে কী হচ্ছে?</p><div class="totals">${bn(CHS.length)}টি অধ্যায় &nbsp; · &nbsp; ${sum(c=>c.tools.length)}টি টুল &nbsp; · &nbsp; ${sum(c=>c.QS.length)}টি প্রশ্ন</div><div class="row"><button class="go" data-go="cov-ch">অধ্যায় বেছে নাও</button></div><div id="cov-l"></div></div><p id="cov-n"></p></section>
  <div id="cov-ch">${PART.map(([t,a])=>[t,a.filter(n=>have[n])]).filter(x=>x[1].length).map(([t,a])=>`<section><h2 class="pt">${t}</h2><div class="wall">${a.map(n=>tile(have[n])).join('')}</div></section>`).join('')}</div>
  ${EX.length?`<section id="cov-x" class="cx"><div class="cxi"><div class="cxl"><h2>বইয়ে নেই, তবু জানতে ইচ্ছে করে?</h2><p>প্রতিটি অধ্যায়ের সঙ্গে একটি করে বাড়তি টুল। পড়া শেষে, কিংবা ক্লাসের শেষ দশ মিনিটে।</p><canvas id="cov-p" aria-hidden="true"></canvas></div><ul class="ql">${EX.map(c=>`<li><a href="#${c.EXTRA[0]}"><b>${c.EXTRA[2]}</b><span>${bn(c.n)}. ${c.t}</span></a></li>`).join('')}</ul></div></section>`:''}
  <dialog id="cov-d" aria-labelledby="cov-dt"></dialog>`;$('main').append(d);
@@ -1629,6 +1639,15 @@ function reading(c,v){
 function studyLocation(c,id,partID){
  const t=c?.tabs.find(a=>a[0]===id);
  document.title=t?(t[1]+' · '+c.t+' | ডিজিটাল ভূগোল'):(id==='book-words'?'শব্দভান্ডার | ':'')+'ডিজিটাল ভূগোল';
+ if(id==='book'&&partID==='beyond'){
+  const section=$('#cov-x');
+  if(section){
+   document.title='বইয়ের বাইরে | ডিজিটাল ভূগোল';
+   section.tabIndex=-1;
+   section.focus({preventScroll:true});
+   section.scrollIntoView({block:'start'})
+  }
+ }
  if(t)store.set('study-last',{n:c.n,id});
  if(t&&id===`c${c.n}-read`&&/^\d+$/.test(partID))c.jump(+partID);
  if(t&&id===`c${c.n}-words`&&/^\d+$/.test(partID)){
@@ -1858,7 +1877,19 @@ const phoneUI=(()=>{
  function refresh(c,id){
   const inChapter=c&&id!=='book';
   document.body.classList.toggle('has-chapter',!!inChapter);
-  if(!inChapter){bar.replaceChildren();nav.replaceChildren();return}
+  const opening=!inChapter&&CHS.length>1;
+  document.body.classList.toggle('has-opening',opening);
+  if(!inChapter){
+   bar.replaceChildren();nav.replaceChildren();
+   if(opening){
+    nav.setAttribute('aria-label','বইয়ের প্রধান মেনু');
+    const shortcut=(route,label)=>`<a href="#${route}"${mark(location.hash==='#'+route)}>${label}</a>`;
+    nav.innerHTML=(CHS.some(x=>x.n===1)?shortcut('earth-system','পৃথিবীর পাঁচ মণ্ডল'):'')+
+     (CHS.some(x=>x.EXTRA)?shortcut('book/beyond','বইয়ের বাইরে'):'')+
+     shortcut('book-words','শব্দভান্ডার A–Z')
+   }
+   return
+  }
   const prefix='c'+c.n+'-',lab=c.tools.some(([k])=>id===k)||c.EXTRA?.[0]===id;
   const extra=['creative','videos','notes'].some(k=>id===prefix+k),word=id===prefix+'words';
   const link=(k,t,ic)=>`<a href="#${prefix+k}"${mark(id===prefix+k)}>${ic?icon(ic):''}<span>${t}</span></a>`;
