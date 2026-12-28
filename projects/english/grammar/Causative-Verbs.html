@@ -164,6 +164,32 @@ a.brand:hover{color:var(--green)}
 @media(max-width:1100px){.tabs{gap:16px}.navbtn .ico{display:none}}
 @media(max-width:830px){.top{height:auto;flex-wrap:wrap;padding-top:12px;gap:4px}.tabs{order:3;position:static;transform:none;width:100%;height:46px;justify-content:space-around;gap:0}}
 @media(max-width:480px){.labRows button{grid-template-columns:1fr 16% 55px;gap:8px}.labDue{padding:14px}.labStats{gap:10px}.labStats>div{font-size:.78rem}.navbtn{gap:3px;font-size:clamp(.74rem,3.6vw,.92rem)}.errBadge{padding:0 4px}.labStats b{font-size:clamp(1.05rem,4.5vw,1.4rem);white-space:nowrap}}
+.tok{display:inline-block;max-width:100%}
+.tok-punct{display:inline}
+.tok-end{white-space:nowrap}
+.role-doer{background:#eaf1fb;color:#204578;padding:1px 6px;border-radius:6px;font-weight:560;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.role-recv{background:#fdf0d5;color:#7a4610;padding:1px 6px;border-radius:6px;font-weight:560;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tok-by{color:var(--muted);font-style:italic}
+.sample .role-doer,.sample .role-recv{padding:1px 8px;border-radius:8px;font-weight:normal}
+.sampleBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #d6e8dc}
+.roleLegend{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;font-size:.84rem;color:var(--muted);margin:2px 0 6px}
+.roleLegend .cause,.roleLegend .verb{font-weight:650}
+.exTools{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.examples li.ex-anim{align-items:flex-start}
+.ex-row{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px 14px}
+.ex-sent{flex:1;min-width:0;line-height:1.68}
+.ex-ctrl{display:flex;align-items:center;gap:8px;flex:none}
+.flipBtn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;min-height:32px;border-radius:8px;border:1px solid #cfdcd3;background:#f7faf8;color:var(--deep);font-size:.82rem;font-weight:600;white-space:nowrap;transition:background .15s,border-color .15s}
+.flipBtn:hover{background:#e7f3ec;border-color:#7bb09a}
+.flipBtn[aria-pressed=true]{background:var(--soft);border-color:#84ba9e;color:var(--deep)}
+.exTag{font-size:.75rem;font-weight:650;letter-spacing:.02em;padding:2px 8px;border-radius:20px;background:#f3efe6;color:#744a17;white-space:nowrap}
+.exTag.doer{background:#eaf1fb;color:#204578}
+.otherway{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(25,47,44,.2);font-size:.96rem;line-height:1.5}
+.otherway .owLabel{font-weight:650;color:var(--ink)}
+.otherway .cause{font-weight:650}
+.otherway .verb{font-weight:650}
+@media(max-width:720px){.ex-row{flex-direction:column;align-items:flex-start;gap:7px}.flipBtn{font-size:.8rem;padding:4px 9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
 <header><div class="wrap top">
@@ -293,7 +319,7 @@ The editor |had| me |call| the witness.
 I’ll |have| our team |send| you a copy.
 He |had| a plumber |fix| the leak.
 The director |had| the actors |repeat| the scene.
-We |have| a cleaner |come| every Friday.
+We |have| a cleaner |clean| the flat every Friday.
 Did you |have| the technician |test| the microphone?
 The school |had| a local artist |paint| a mural.`)
 lesson(3,'What gets done','Arranged service','Use have something done when the work matters more than who does it.','have / had|something|past participle','I |had| the brakes |checked| yesterday.',
@@ -310,19 +336,19 @@ She |had| her portrait |drawn| at the fair.
 We’ll |have| the locks |changed| tomorrow.
 My father |has| his car |serviced| twice a year.
 I |had| my photograph |taken| at the studio.`)
-lesson(4,'Who does it','Persuasion','Use get when you persuade someone or manage to arrange for them to act.','get|someone|to + base verb','I |got| my brother |to help| me.',
+lesson(4,'Who does it','Persuasion','Use get when you persuade someone or manage to arrange for them to act.','get|someone|to + base verb','I |got| a technician |to repair| my phone.',
 'After the person, use “to” and the base verb. The past tense of get is got. The words after the person keep the same form.',
 'Get often suggests that it took some effort to arrange the action. Have can sound more like a straightforward instruction. Notice how that small change affects the next verb.',
 'I had Sara check the figures. I got Sara to check the figures. Sara does the checking in both sentences.',
-`Can you |get| him |to call| me?
-We |got| the driver |to stop| near the bridge.
-I finally |got| my laptop |to work|.
+`Can you |get| him |to send| the report?
+We |got| the driver |to park| the van near the bridge.
+I finally |got| a technician |to fix| my laptop.
 She |got| the children |to tidy| their room.
-How did you |get| them |to agree|?
-He |gets| his friends |to join| him for a run.
+How did you |get| them |to sign| the agreement?
+He |gets| his friends |to check| his drafts.
 The reporter |got| the minister |to answer| the question.
 I’ll |get| a neighbour |to feed| the cat.
-The teacher |got| everyone |to participate|.
+The teacher |got| everyone |to finish| the exercise.
 They couldn’t |get| the shopkeeper |to lower| the price.`)
 lesson(4,'What gets done','Completed work','Use get something done to focus on the result of a task.','get / got|something|past participle','I |got| my phone |repaired| yesterday.',
 'The phone receives the action, so use a past participle (V3) such as repaired, fixed or replaced. The word “to” disappears in this pattern.',
@@ -614,6 +640,180 @@ for(const row of extraItems){
 }
 const setTitles=['Mixed · All nine rules · 100 MCQs','Mixed · Have and had',...ruleTitles];
 
+// Structured doer <-> receiver pairs for Have / Had (lessons 5, 6) and Get (lessons 7, 8).
+const animPairs={
+ 5:{
+  defaultMode:'doer',
+  sample:{pre:'I',cause:'had',doer:'a mechanic',doerVerb:'check',recv:'the brakes',recvVerb:'checked',showBy:true},
+  items:[
+   {pre:'I',cause:'had',doer:'my assistant',doerVerb:'book',recv:'a room',recvVerb:'booked',showBy:true},
+   {pre:'She',cause:'has',doer:'a tutor',doerVerb:'review',recv:'her essays',recvVerb:'reviewed',showBy:true},
+   {pre:'We',cause:'had',doer:'the waiter',doerVerb:'bring',recv:'more water',recvVerb:'brought',showBy:true},
+   {pre:'The editor',cause:'had',doer:'me',doerVerb:'call',recv:'the witness',recvVerb:'called',showBy:true},
+   {pre:'I’ll',cause:'have',doer:'our team',doerVerb:'send',doerMid:'you',recv:'a copy',recvVerb:'sent',recvMid:'to you',showBy:true},
+   {pre:'He',cause:'had',doer:'a plumber',doerVerb:'fix',recv:'the leak',recvVerb:'fixed',showBy:true},
+   {pre:'The director',cause:'had',doer:'the actors',doerVerb:'repeat',recv:'the scene',recvVerb:'repeated',showBy:true},
+   {pre:'We',cause:'have',doer:'a cleaner',doerVerb:'clean',recv:'the flat',recvVerb:'cleaned',tail:'every Friday',showBy:true},
+   {pre:'Did you',cause:'have',doer:'the technician',doerVerb:'test',recv:'the microphone',recvVerb:'tested',punct:'?',showBy:true},
+   {pre:'The school',cause:'had',doer:'a local artist',doerVerb:'paint',recv:'a mural',recvVerb:'painted',showBy:true}
+  ]
+ },
+ 6:{
+  defaultMode:'recv',
+  sample:{pre:'I',cause:'had',doer:'a mechanic',doerVerb:'check',recv:'the brakes',recvVerb:'checked',tail:'yesterday',showBy:false},
+  items:[
+   {pre:'She',cause:'had',doer:'a technician',doerVerb:'repair',recv:'her phone',recvVerb:'repaired',tail:'on Monday',showBy:false},
+   {pre:'I',cause:'have',doer:'an optician',doerVerb:'test',recv:'my eyes',recvVerb:'tested',tail:'every year',showBy:false},
+   {pre:'We',cause:'had',doer:'a decorator',doerVerb:'paint',recv:'the kitchen',recvVerb:'painted',tail:'blue',showBy:false},
+   {pre:'He',cause:'had',doer:'a tailor',doerVerb:'make',recv:'a new suit',recvVerb:'made',tail:'for the wedding',showBy:false},
+   {pre:'You should',cause:'have',doer:'a dentist',doerVerb:'examine',recv:'that tooth',recvVerb:'examined',showBy:false},
+   {pre:'They',cause:'had',doer:'a translator',doerVerb:'translate',recv:'the documents',recvVerb:'translated',tail:'into Bangla',showBy:false},
+   {pre:'She',cause:'had',doer:'an artist',doerVerb:'draw',recv:'her portrait',recvVerb:'drawn',tail:'at the fair',showBy:false},
+   {pre:'We’ll',cause:'have',doer:'a locksmith',doerVerb:'change',recv:'the locks',recvVerb:'changed',tail:'tomorrow',showBy:false},
+   {pre:'My father',cause:'has',doer:'a mechanic',doerVerb:'service',recv:'his car',recvVerb:'serviced',tail:'twice a year',showBy:false},
+   {pre:'I',cause:'had',doer:'a photographer',doerVerb:'take',recv:'my photograph',recvVerb:'taken',tail:'at the studio',showBy:false}
+  ]
+ },
+ 7:{
+  defaultMode:'doer',
+  sample:{pre:'I',cause:'got',doer:'a technician',doerVerb:'to repair',recv:'my phone',recvVerb:'repaired',showBy:true},
+  items:[
+   {pre:'Can you',cause:'get',doer:'him',doerVerb:'to send',recv:'the report',recvVerb:'sent',punct:'?',showBy:true},
+   {pre:'We',cause:'got',doer:'the driver',doerVerb:'to park',recv:'the van',recvVerb:'parked',tail:'near the bridge',tailBeforeBy:true,showBy:true},
+   {pre:'I finally',cause:'got',doer:'a technician',doerVerb:'to fix',recv:'my laptop',recvVerb:'fixed',showBy:true},
+   {pre:'She',cause:'got',doer:'the children',doerVerb:'to tidy',recv:'their room',recvVerb:'tidied',showBy:true},
+   {pre:'How did you',cause:'get',doer:'them',doerVerb:'to sign',recv:'the agreement',recvVerb:'signed',punct:'?',showBy:true},
+   {pre:'He',cause:'gets',doer:'his friends',doerVerb:'to check',recv:'his drafts',recvVerb:'checked',showBy:true},
+   {pre:'The reporter',cause:'got',doer:'the minister',doerVerb:'to answer',recv:'the question',recvVerb:'answered',showBy:true},
+   {pre:'I’ll',cause:'get',doer:'a neighbour',doerVerb:'to feed',recv:'the cat',recvVerb:'fed',showBy:true},
+   {pre:'The teacher',cause:'got',doer:'everyone',doerVerb:'to finish',recv:'the exercise',recvVerb:'finished',showBy:true},
+   {pre:'They couldn’t',cause:'get',doer:'the shopkeeper',doerVerb:'to lower',recv:'the price',recvVerb:'lowered',showBy:true}
+  ]
+ },
+ 8:{
+  defaultMode:'recv',
+  sample:{pre:'I',cause:'got',doer:'a technician',doerVerb:'to repair',recv:'my phone',recvVerb:'repaired',tail:'yesterday',showBy:false},
+  items:[
+   {pre:'She',cause:'got',doer:'a watchmaker',doerVerb:'to fix',recv:'her watch',recvVerb:'fixed',tail:'at the market',showBy:false},
+   {pre:'We need to',cause:'get',doer:'a print shop',doerVerb:'to print',recv:'the tickets',recvVerb:'printed',showBy:false},
+   {pre:'He',cause:'got',doer:'a mechanic',doerVerb:'to repair',recv:'his bicycle',recvVerb:'repaired',tail:'yesterday',showBy:false},
+   {pre:'I finally',cause:'got',doer:'the manager',doerVerb:'to sign',recv:'the forms',recvVerb:'signed',showBy:false},
+   {pre:'They',cause:'got',doer:'a cleaner',doerVerb:'to clean',recv:'the windows',recvVerb:'cleaned',tail:'before the party',showBy:false},
+   {pre:'Can you',cause:'get',doer:'a translator',doerVerb:'to translate',recv:'this letter',recvVerb:'translated',punct:'?',showBy:false},
+   {pre:'She',cause:'got',doer:'a locksmith',doerVerb:'to make',recv:'a new key',recvVerb:'made',tail:'for the flat',showBy:false},
+   {pre:'I',cause:'got',doer:'an officer',doerVerb:'to renew',recv:'my passport',recvVerb:'renewed',tail:'last week',showBy:false},
+   {pre:'We',cause:'got',doer:'a photographer',doerVerb:'to take',recv:'our family photo',recvVerb:'taken',tail:'in the park',showBy:false},
+   {pre:'He',cause:'gets',doer:'a worker',doerVerb:'to iron',recv:'his shirts',recvVerb:'ironed',tail:'at the laundry',showBy:false}
+  ]
+ }
+};
+{
+ const byMap={write:'a speechwriter',take:'a photographer',draw:'an architect',print:'a local print shop',translate:'a colleague',repair:'a mechanic',make:'a tailor',send:'my assistant',check:'an accountant',choose:'a designer'};
+ for(const [base,v3,obj] of comparisons){
+  animPairs[6].items.push({pre:'I',cause:'had',doer:byMap[base],doerVerb:base,recv:obj,recvVerb:v3,showBy:true});
+  animPairs[8].items.push({pre:'I',cause:'got',doer:byMap[base],doerVerb:'to '+base,recv:obj,recvVerb:v3,tail:'before Friday',showBy:false});
+ }
+}
+
+// One-line counterpart for every Have / Had and Get question in the 200-item bank.
+const otherWay={
+ 2:'We |got| the broken window |replaced| by the landlord.',
+ 5:'She |got| a local tailor |to make| her wedding dress.',
+ 7:'Can you |get| us |met| at the station by your sister?',
+ 11:'I |got| a translator |to translate| the report into English.',
+ 15:'No receiver form here (“speak” has no object) — with an object: How did you |get| the statement |recorded| on camera?',
+ 17:'We |got| a calligrapher |to write| the invitations.',
+ 21:'The producer |got| the opening song |recorded| by a singer.',
+ 24:'He |got| an optician |to adjust| his glasses.',
+ 27:'I couldn’t |get| my question |answered| by the presenter.',
+ 30:'They |got| a professional painter |to paint| the new sign.',
+ 33:'Our teacher |gets| a new word |used| by us every day.',
+ 37:'I |got| a photographer |to take| my passport photo.',
+ 41:'She finally |got| the proposal |approved| by the council.',
+ 44:'Can we |get| the registrar |to sign| this certificate today?',
+ 50:'I |had| my computer |repaired| by a technician yesterday.',
+ 51:'I |had| a technician |repair| my computer yesterday.',
+ 52:'The director |had| the final scene |performed| again by us.',
+ 53:'She |had| a careers adviser |review| her application.',
+ 54:'I’ll |have| a taxi |booked| for you by the receptionist.',
+ 55:'We |had| an artist |draw| the family portrait.',
+ 56:'The editor |has| the court |visited| by a reporter every Friday.',
+ 57:'You should |have| an electrician |check| the wiring.',
+ 58:'Did you |have| a fresh pot of tea |brought| by the waiter?',
+ 59:'The manager |had| the team |write| the notice in three languages.',
+ 110:'I |had| the sales figures |verified| by my colleague.',
+ 111:'We |had| the contract |reviewed| by a lawyer.',
+ 112:'He |has| a summary |prepared| by his assistant every morning.',
+ 113:'They |had| their guests |collected| from the airport by a driver.',
+ 114:'The chef |had| the onions |chopped| by the trainee.',
+ 115:'I’ll |have| your booking |confirmed| by the hotel.',
+ 116:'She |had| the software |installed| by a technician.',
+ 117:'No receiver form here (“work” has no object) — with an object: The headteacher |had| the task |completed| in pairs.',
+ 118:'Can you |have| the rollers |cleaned| by the printer technician?',
+ 119:'The producer |had| the introduction |repeated| by the presenter.',
+ 120:'I |had| a grant writer |write| the proposal.',
+ 121:'She |had| a local baker |make| the wedding cake.',
+ 122:'We |had| a courier |send| the parcels.',
+ 123:'They |had| a tree surgeon |remove| the damaged branch.',
+ 124:'I |had| a nurse |take| my blood pressure.',
+ 125:'The architect |had| a draughtsman |draw| the plans.',
+ 126:'We |had| a decorator |paint| the classroom walls.',
+ 127:'He |had| a tailor |shorten| his jacket.',
+ 128:'I’ll |have| a colleague |transcribe| the interview.',
+ 129:'She |has| a specialist |clean| her jewellery every year.',
+ 130:'I |got| the parcel |signed| for by my neighbour.',
+ 131:'We |got| a refund |offered| to us by the manager.',
+ 132:'Can you |get| one more song |played| by the band?',
+ 133:'She |got| her idea |considered| by the committee.',
+ 134:'They |got| the recipe |shared| by the chef.',
+ 135:'I finally |got| the truth |told| by my brother.',
+ 136:'How did you |get| their vegetables |eaten| by the children?',
+ 137:'The host |got| their stories |exchanged| by the guests.',
+ 138:'I’ll |get| the projector |tested| by the technician.',
+ 139:'He |got| his shift |covered| by a colleague.',
+ 140:'I |got| a new editor |to rewrite| the introduction.',
+ 141:'We |got| a professional |to take| the photographs.',
+ 142:'She |got| a local artist |to make| a new sign.',
+ 143:'He |got| the post office |to send| the invitations by express post.',
+ 144:'They |got| a carpenter |to build| the fence.',
+ 145:'We |got| a contractor |to replace| the damaged tiles.',
+ 146:'I |got| a colleague |to translate| the interview into English.',
+ 147:'She |got| a technician |to upgrade| her laptop.',
+ 148:'They |got| a tailor |to alter| the curtains.',
+ 149:'He |got| a specialist |to repair| his watch.',
+ 150:'Our editor |had| the same claim |investigated| independently by two reporters.',
+ 151:'I |had| a specialist |restore| my old photographs.',
+ 154:'Could you |get| the reading room |unlocked| early by the caretaker?',
+ 155:'My sister |had| a tailor |alter| her graduation gown to fit her.',
+ 157:'We |had| a vegetarian menu |designed| by the caterer.',
+ 158:'The council |got| an independent engineer |to inspect| the bridge.',
+ 160:'They |had| a builder |replace| the old roof before the monsoon.',
+ 161:'Our teacher |had| the findings |presented| to the class by each group.',
+ 163:'How did the reporter |get| the budget figures |released| by the mayor?',
+ 164:'We |had| a professional interpreter |interpret| the opening speech.',
+ 167:'The architect |had| the plot |measured| again by a surveyor.',
+ 168:'I |got| a tailor |to replace| the broken zip.',
+ 170:'The librarian will |have| these books |carried| upstairs by a volunteer.',
+ 171:'I |had| a sound engineer |record| the concert.',
+ 174:'We finally |got| our tickets |refunded| by the airline.',
+ 175:'The publisher |had| a student artist |draw| the cover.',
+ 177:'She |has| the payroll |checked| by her accountant every month.',
+ 178:'The producer |got| a different crew |to shoot| the final scene again.',
+ 180:'We |had| the editor |divide| the article into three shorter pieces.',
+ 181:'Did you |have| the original documents |delivered| by a courier?',
+ 183:'Can you |get| a receipt |issued| by the shop owner?',
+ 184:'The gallery |had| a carrier |send| the paintings to Dhaka by rail.',
+ 187:'The principal |had| the assembly |attended| by the entire class.',
+ 188:'She |got| a local furniture maker |to rebuild| the chairs.',
+ 190:'I’ll |have| the two lists |compared| for duplicates by my assistant.',
+ 191:'She |had| a former colleague |write| a short biography.',
+ 194:'The captain |had| the deck |washed| by the crew before dawn.',
+ 195:'The librarian |had| the staff |keep| the rare books in a secure cabinet.',
+ 197:'I |had| a new socket |fitted| beside my desk by the electrician.',
+ 199:'We |had| the choir |sing| the school anthem at the ceremony.'
+};
+for(const [idx,text] of Object.entries(otherWay))if(bank[+idx])bank[+idx].other=text;
+
 
 const icons={
  chart:'M3 3v18h18M8 16v-4m5 4V6m5 10V9',
@@ -679,7 +879,7 @@ if(!state.errors){
  }
 }
 function save(){try{localStorage.setItem(key,JSON.stringify(state));canSave=true}catch{canSave=false}}
-let hidden=false,revealed=new Set(),showFixed=false,ruleFilter=-1;
+let hidden=false,revealed=new Set(),showFixed=false,ruleFilter=-1,flipped=new Set(),sampleFlipped=false;
 const focused=()=>state.tab===2&&state.inFocus&&!!state.focusRound;
 const active=()=>focused()?state.focusRound:state.retry[state.mode]||state.sets[state.mode];
 const count=r=>r.answers.filter(x=>x!==null).length;
@@ -780,7 +980,7 @@ async function labRestore(input){
   const data=JSON.parse(await file.text());
   if(!labValidate(data))throw Error();
   if(!confirm('Replace this module’s progress with the selected backup?'))return;
-  state=data.state;state.tab=3;state.inFocus=false;hidden=false;revealed.clear();render();
+  state=data.state;state.tab=3;state.inFocus=false;hidden=false;revealed.clear();flipped.clear();sampleFlipped=false;render();
   $('labMessage').textContent=canSave?'Progress restored.':'Restored for this session only. Browser storage is unavailable.'
  }catch{$('labMessage').textContent='Unable to restore. Choose a valid backup for this module.'}
 }
@@ -862,7 +1062,7 @@ function retryFocus(){
 }
 
 function chooseLesson(i){
- $('modal').close();hidden=false;revealed.clear();state.lesson=i;tab(0);
+ $('modal').close();hidden=false;revealed.clear();flipped.clear();sampleFlipped=false;state.lesson=i;tab(0);
  if(typeof matchMedia==='function'&&matchMedia('(max-width:720px)').matches)document.querySelector('article').scrollIntoView({block:'start'})
 }
 function formula(l){
@@ -876,7 +1076,9 @@ function marked(sentence,i=-1){
 }
 function reveal(i,el){
  revealed.add(i);
- const v=document.createElement('span');v.className='verb';v.textContent=lessons[state.lesson].examples[i].split('|')[3];el.replaceWith(v)
+ const cfg=animPairs[state.lesson];
+ const text=cfg?(flipped.has(i)?(cfg.defaultMode==='doer'?cfg.items[i].recvVerb:cfg.items[i].doerVerb):(cfg.defaultMode==='doer'?cfg.items[i].doerVerb:cfg.items[i].recvVerb)):lessons[state.lesson].examples[i].split('|')[3];
+ const v=document.createElement('span');v.className=cfg?'tok verb':'verb';if(cfg)v.dataset.tok='verb';v.textContent=text;el.replaceWith(v)
 }
 function toggleVerbs(){
  hidden=!hidden;revealed.clear();
@@ -884,9 +1086,154 @@ function toggleVerbs(){
  $('hide').innerHTML=hideText()
 }
 const hideText=()=>icon(hidden?'eye':'hide')+(hidden?'Show all verbs':'Hide verbs');
-const exampleRows=()=>lessons[state.lesson].examples.map((x,i)=>`<li><div>${marked(x,i)}</div></li>`).join('');
+const pairMode=(cfg,isFlipped)=>isFlipped?(cfg.defaultMode==='doer'?'recv':'doer'):cfg.defaultMode;
+const flipBtnText=(cfg,isFlipped)=>isFlipped?(cfg.defaultMode==='doer'?'Back to doer ⇄':'Back to receiver ⇄'):(cfg.defaultMode==='doer'?'With receiver ⇄':'With doer ⇄');
+const flipTagText=(k,mode)=>mode==='recv'?'Receiver · V3':k===7||k===8?'Doer · to + V1':'Doer · V1';
+function pairPieces(pair,mode,hideBtnIdx=-1){
+ const punct=pair.punct||'.',pieces=[];
+ if(pair.pre)pieces.push({k:'pre',cls:'tok',text:pair.pre});
+ pieces.push({k:'cause',cls:'tok cause',text:pair.cause});
+ if(mode==='doer'){
+  pieces.push({k:'doer',cls:'tok role-doer',text:pair.doer});
+  pieces.push(hideBtnIdx>=0?{k:'verb',btn:hideBtnIdx}:{k:'verb',cls:'tok verb',text:pair.doerVerb});
+  if(pair.doerMid)pieces.push({k:'mid',cls:'tok',text:pair.doerMid});
+  pieces.push({k:'recv',cls:'tok role-recv',text:pair.recv});
+  if(pair.tail)pieces.push({k:'tail',cls:'tok',text:pair.tail});
+ }else{
+  pieces.push({k:'recv',cls:'tok role-recv',text:pair.recv});
+  pieces.push(hideBtnIdx>=0?{k:'verb',btn:hideBtnIdx}:{k:'verb',cls:'tok verb',text:pair.recvVerb});
+  if(pair.recvMid)pieces.push({k:'mid',cls:'tok',text:pair.recvMid});
+  const addBy=()=>{pieces.push({k:'by',cls:'tok tok-by',text:'by'});pieces.push({k:'doer',cls:'tok role-doer',text:pair.doer})};
+  if(pair.tail&&pair.tailBeforeBy){
+   pieces.push({k:'tail',cls:'tok',text:pair.tail});
+   if(pair.showBy)addBy();
+  }else{
+   if(pair.showBy)addBy();
+   if(pair.tail)pieces.push({k:'tail',cls:'tok',text:pair.tail});
+  }
+ }
+ pieces.push({k:'punct',cls:'tok-punct',text:punct,noSpace:true});
+ return pieces;
+}
+function pairHTML(pair,mode,hideBtnIdx=-1){
+ const pieces=pairPieces(pair,mode,hideBtnIdx),last=pieces.length-1;
+ const item=p=>p.btn>=0?`<button class="blank" data-tok="verb" onclick="reveal(${p.btn},this)" aria-label="Reveal verb in example ${p.btn+1}">reveal</button>`:`<span class="${p.cls}" data-tok="${p.k}">${p.text}</span>`;
+ const out=[];
+ for(let i=0;i<pieces.length;i++){
+  const lead=i>0&&!pieces[i].noSpace?' ':'';
+  if(i===last-1&&pieces[last].noSpace){out.push(`${lead}<span class="tok-end">${item(pieces[i])}${item(pieces[last])}</span>`);break}
+  out.push(lead+item(pieces[i]));
+ }
+ return out.join('');
+}
+function animatePair(container,pair,mode,delay=0){
+ const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const before=new Map(),existing=new Map();
+ container.querySelectorAll('[data-tok]').forEach(el=>{
+  const k=el.dataset.tok;
+  before.set(k,el.getBoundingClientRect());
+  if(el.tagName==='SPAN')existing.set(k,el);
+ });
+ const pieces=pairPieces(pair,mode,-1),last=pieces.length-1;
+ const frag=document.createDocumentFragment();
+ const nodes=[];
+ const mk=p=>{
+  let el=existing.get(p.k);
+  const isNew=!el;
+  if(!el){el=document.createElement('span');el.dataset.tok=p.k}
+  el.className=p.cls;
+  el.textContent=p.text;
+  nodes.push({el,k:p.k,isNew});
+  return el;
+ };
+ for(let i=0;i<pieces.length;i++){
+  if(i>0&&!pieces[i].noSpace)frag.appendChild(document.createTextNode(' '));
+  if(i===last-1&&pieces[last].noSpace){
+   const wrap=document.createElement('span');wrap.className='tok-end';
+   wrap.appendChild(mk(pieces[i]));wrap.appendChild(mk(pieces[last]));
+   frag.appendChild(wrap);break;
+  }
+  frag.appendChild(mk(pieces[i]));
+ }
+ container.replaceChildren(frag);
+ if(reduced)return;
+ for(const {el,k,isNew} of nodes){
+  if(isNew){
+   if(k==='by'||k==='doer'||k==='mid')el.animate([{opacity:0,transform:'translateY(-5px) scale(.94)'},{opacity:1,transform:'none'}],{duration:380,delay:delay+90,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+   continue;
+  }
+  const b=before.get(k);
+  if(!b)continue;
+  const a=el.getBoundingClientRect();
+  const dx=b.left-a.left,dy=b.top-a.top;
+  if(k==='verb'){
+   el.animate([{transform:`translate(${dx}px,${dy}px) scale(1.08)`,opacity:.55},{transform:'none',opacity:1}],{duration:500,delay,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+  }else if(Math.abs(dx)>0.5||Math.abs(dy)>0.5){
+   el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:520,delay,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+  }
+ }
+}
+function flipSample(){
+ const k=state.lesson,cfg=animPairs[k];
+ if(!cfg)return;
+ sampleFlipped=!sampleFlipped;
+ const mode=pairMode(cfg,sampleFlipped);
+ animatePair($('sampleSent'),cfg.sample,mode);
+ const altIndex=k===5?6:k===6?5:k===7?8:7;
+ $('sampleFormula').innerHTML=formula(lessons[sampleFlipped?altIndex:k]);
+ const btn=$('sampleFlipBtn');
+ btn.setAttribute('aria-pressed',String(sampleFlipped));
+ btn.textContent=flipBtnText(cfg,sampleFlipped);
+ const tag=$('sampleTag');
+ tag.hidden=!sampleFlipped;
+ tag.className='exTag'+(mode==='doer'?' doer':'');
+ tag.textContent=flipTagText(k,mode);
+}
+function flipExample(i,delay=0){
+ const k=state.lesson,cfg=animPairs[k];
+ if(!cfg)return;
+ if(flipped.has(i))flipped.delete(i);else flipped.add(i);
+ if(hidden&&!revealed.has(i))revealed.add(i);
+ const isFlipped=flipped.has(i),mode=pairMode(cfg,isFlipped);
+ const li=$('ex').children[i];
+ animatePair(li.querySelector('.ex-sent'),cfg.items[i],mode,delay);
+ const btn=li.querySelector('.flipBtn');
+ btn.setAttribute('aria-pressed',String(isFlipped));
+ btn.textContent=flipBtnText(cfg,isFlipped);
+ const tag=li.querySelector('.exTag');
+ tag.hidden=!isFlipped;
+ tag.className='exTag'+(mode==='doer'?' doer':'');
+ tag.textContent=flipTagText(k,mode);
+ updateFlipAllBtn();
+}
+function flipAll(){
+ const k=state.lesson,cfg=animPairs[k];
+ if(!cfg)return;
+ const allFlipped=flipped.size===cfg.items.length;
+ cfg.items.forEach((_,i)=>{
+  if(allFlipped?flipped.has(i):!flipped.has(i))flipExample(i,Math.min(i*24,220));
+ });
+}
+function updateFlipAllBtn(){
+ const btn=$('flipAllBtn'),cfg=animPairs[state.lesson];
+ if(!btn||!cfg)return;
+ const allFlipped=flipped.size===cfg.items.length;
+ btn.textContent=allFlipped?'Reset all ⇄':(cfg.defaultMode==='doer'?'Flip all to receiver ⇄':'Flip all to doer ⇄');
+}
+function exampleRows(){
+ const k=state.lesson,cfg=animPairs[k];
+ if(!cfg)return lessons[k].examples.map((x,i)=>`<li><div>${marked(x,i)}</div></li>`).join('');
+ return cfg.items.map((pair,i)=>{
+  const isFlipped=flipped.has(i),mode=pairMode(cfg,isFlipped);
+  const hideBtnIdx=(hidden&&!revealed.has(i))?i:-1;
+  return `<li class="ex-anim"><div class="ex-row"><div class="ex-sent">${pairHTML(pair,mode,hideBtnIdx)}</div><div class="ex-ctrl"><span class="exTag${mode==='doer'?' doer':''}" ${isFlipped?'':'hidden'}>${flipTagText(k,mode)}</span><button type="button" class="flipBtn" aria-pressed="${isFlipped}" onclick="flipExample(${i})">${flipBtnText(cfg,isFlipped)}</button></div></div></li>`;
+ }).join('');
+}
 function learn(){
- const k=state.lesson,l=lessons[k],t=l.topic;
+ const k=state.lesson,l=lessons[k],t=l.topic,cfg=animPairs[k];
+ const sampleMode=cfg?pairMode(cfg,sampleFlipped):'';
+ const altIndex=k===5?6:k===6?5:k===7?8:7;
+ const allFlipped=cfg&&flipped.size===cfg.items.length;
  return `<section class="hero"><div><h1>Causative verbs</h1>
  <p>V1 is the base verb (write). V3 is the past participle (written). Choose a pattern to see when to use each form.</p></div>
  ${$('illustration').innerHTML}</section>
@@ -897,12 +1244,13 @@ function learn(){
  <div class="space"><div class="row title"><h2>${names[t]}</h2><span class="badge">${l.tag}</span></div>
  ${l.variant?`<div class="switch" role="group" aria-label="Verb pattern">${lessons.map((x,i)=>x.topic===t?`<button ${press(k===i)} onclick="chooseLesson(${i})">${x.variant}</button>`:'').join('')}</div>`:''}</div>
  <p class="intro">${l.description}</p>
- <div class="pattern">${formula(l)}<div class="sample">${marked(l.sample)}</div></div>
+ <div class="pattern"><div id="sampleFormula">${formula(cfg&&sampleFlipped?lessons[altIndex]:l)}</div><div class="sample" id="sampleSent">${cfg?pairHTML(cfg.sample,sampleMode):marked(l.sample)}</div>${cfg?`<div class="sampleBar"><button type="button" class="flipBtn" id="sampleFlipBtn" aria-pressed="${sampleFlipped}" onclick="flipSample()">${flipBtnText(cfg,sampleFlipped)}</button><span class="exTag${sampleMode==='doer'?' doer':''}" id="sampleTag" ${sampleFlipped?'':'hidden'}>${flipTagText(k,sampleMode)}</span></div>`:''}</div>
  <p class="note">${l.rule}</p>
  ${compareForms(k)}
  <details><summary>A closer look ${icon('down')}</summary><div class="deep"><p>${l.deeper}</p><p><b>Compare</b> &nbsp;${l.compare}</p></div></details>
  <div class="space" style="margin-bottom:18px"><button class="btn" onclick="mode(${k+2})">Practise this rule · 10 MCQs</button><span class="small">${count(state.sets[k+2])} / 10 answered</span></div>
- <div class="exbar"><h3>${l.examples.length} examples</h3><button class="flat" id="hide" onclick="toggleVerbs()">${hideText()}</button></div>
+ <div class="exbar"><h3>${l.examples.length} examples</h3><div class="exTools">${cfg?`<button type="button" class="flat" id="flipAllBtn" onclick="flipAll()">${allFlipped?'Reset all ⇄':(cfg.defaultMode==='doer'?'Flip all to receiver ⇄':'Flip all to doer ⇄')}</button>`:''}<button class="flat" id="hide" onclick="toggleVerbs()">${hideText()}</button></div></div>
+ ${cfg?`<div class="roleLegend" aria-label="Colour key"><span class="cause">have / get</span><span class="role-doer">doer</span><span class="role-recv">receiver</span><span class="verb">verb</span></div>`:''}
  <ol class="examples" id="ex">${exampleRows()}</ol>
  <div class="actions"><span class="small">Pattern ${k+1} of ${lessons.length}</span>
  ${k<lessons.length-1?`<button class="btn" onclick="chooseLesson(${k+1})">Next · ${names[lessons[k+1].topic]}${lessons[k+1].variant?' ('+lessons[k+1].variant.toLowerCase()+')':''}</button>`:`<button class="btn" onclick="tab(1)">Practise now</button>`}</div>
@@ -934,9 +1282,20 @@ function solution(q){
  if(q.sentence.startsWith('Which pair'))return q.sentence.split('“')[1].split('”')[0].replace('___',`<strong>${q.answer.split(' / ')[0]}</strong>`)+'. '+q.sentence.split('“')[1].split('”')[0].replace('___',`<strong>${q.answer.split(' / ')[1]}</strong>`)+'.';
  return q.sentence.replace('___',`<strong>${q.answer}</strong>`).split(' Choose the option')[0]
 }
+const otherLabels={
+ 5:'With receiver (V3):',
+ 6:'With doer (V1):',
+ 7:'With receiver (V3):',
+ 8:'With doer (to + V1):'
+};
+function otherWayLine(q){
+ if(!q.other)return '';
+ const body=q.other.includes('|')?marked(q.other):q.other;
+ return `<p class="otherway"><span class="owLabel">${otherLabels[q.id]}</span> ${body}</p>`
+}
 function explanation(q){
  const second=q.base&&q.id===4?' You can also say “'+q.sentence.replace('___',q.base)+'”':q.id===3&&!q.answer.includes('/')?` “To ${q.answer}” would work here too.`:'';
- return `<p>${solution(q)}</p><p>${reasons[q.id]}${second}</p><button class="link" onclick="chooseLesson(${q.id})">Review the rule</button>`
+ return `<p>${solution(q)}</p><p>${reasons[q.id]}${second}</p>${otherWayLine(q)}<button class="link" onclick="chooseLesson(${q.id})">Review the rule</button>`
 }
 function quiz(){
  const focus=focused(),m=focus?-1:state.mode,r=active(),retry=!focus&&!!state.retry[m];

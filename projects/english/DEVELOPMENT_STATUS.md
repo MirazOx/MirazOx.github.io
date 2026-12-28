@@ -1,6 +1,6 @@
 # Development status
 
-Last updated: 28 December 2026
+Last updated: 29 December 2026
 
 ## Working
 
@@ -19,6 +19,8 @@ Each of the 500 headwords has two writing situations in `writingTopics`. The “
 The tense guide and Quick reference group the twelve core forms by type. Simple, Continuous, Perfect and Perfect continuous each run from present through past to future. Time and meaning and Advanced uses follow. Use `lessonGroups` to change the display sequence. Preserve the original lesson IDs for saved progress and exercise links.
 
 The new grammar collection includes tenses (500), causatives (200), conditionals (500) and voice (564). The dashboard and trainer menus link to the collection. Reviews and backups live inside each module.
+
+In Causative verbs (`Causative-Verbs.html`), the four `have / had` and `get` lessons (doer and receiver patterns) animate each sample and example between doer and receiver forms, with individual flip controls and a Flip all toggle. Every `have / had` and `get` exercise across the 100-question mixed set, Have and had set and rule drills shows a one-line counterpart in the opposite form after answering.
 
 ## Speaking Lab
 
