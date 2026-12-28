@@ -171,3 +171,21 @@ dialog .writeFields{margin-top:13px}
  .workbench .models .circle{width:35px;height:35px}
 }
 @media(max-width:360px){.toggleFrame svg{display:none}.extraRecall{flex-wrap:wrap}}
+.regTag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font:700 11px/1.45 DM,sans-serif;letter-spacing:.03em;white-space:nowrap}
+.regTag.everyday{background:#e4f1ea;color:#125549}
+.regTag.discussion{background:#e5eff7;color:#1d4f73}
+.regTag.formal{background:#fdf0dc;color:#85490e}
+.regTag.onHero{background:#ffffff24;color:#fffdf4;border:1px solid #ffffff45}
+.regTag.onHero.formal{background:#f5c87b33;color:#ffe6b5;border-color:#f5c87b75}
+.regNote{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:11px;font-size:13.5px;line-height:1.45;color:var(--mut)}
+.workbench .hero .regNote{color:#eaf3ee;margin-top:10px}
+.workbench .hero .regNote b{color:#fff6d9}
+.workbench .hero .regNote.formal .regCasual{color:#ffe5b0}
+.regCasual em{font-style:normal;font-weight:700}
+dialog .regNote{padding:8px 12px;border-radius:10px;background:#f4f7f4;margin:8px 0 14px}
+dialog .regNote.formal{background:#fff7e8;color:#6c4014}
+.detailMeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.libMeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;font-weight:400}
+.libWhere{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:4px;line-height:1.4}
+.libWhere em{font-style:normal;color:#85490e}
+@media(max-width:480px){.workbench .hero .flex{flex-wrap:wrap}.regTag.onHero{font-size:10.5px;padding:2px 7px}.workbench .hero .regNote{font-size:12.5px}}

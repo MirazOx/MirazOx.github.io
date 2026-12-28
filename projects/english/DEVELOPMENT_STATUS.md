@@ -28,7 +28,7 @@ In Dangling modifiers (`Dangling-Modifiers.html`), 10 rules cover participle ope
 
 The website starts with five random patterns each day, prioritising unseen frames. The next set appears automatically. Each frame shows five examples and two original sentence fields. Hide & practise toggles the reference without clearing drafts. Learned · Next retires the frame with one tap. Undo restores the previous screen. Surprise me offers a random learned frame without changing the daily set. The challenges and corrections log are on the Progress tab. Solo practice, bookmarks, bonus sets and custom shuffles are separate sessions.
 
-The website and standalone HTML save in the current browser. Transfer exports a progress file. The signed-in version can import the file after a preview and merge learned patterns, ratings, history and bookmarks. Personal corrections and typed answers remain local.
+The website and standalone HTML save in the current browser. Transfer exports a progress file. The signed-in version can import the file after a preview and merge learned patterns, ratings, history and bookmarks. Personal corrections and typed answers remain local. All 210 frames carry register labels (`Everyday`, `Discussion`, `Formal / Stage`) in `frameRegister` with a `Use:` cue, a Library register filter, and casual equivalents on formal frames. Frame 210 (`We agree on … Where we differ is on …`) and its five examples were aligned for parallel prepositions.
 
 ## Critical Writing Lab
 

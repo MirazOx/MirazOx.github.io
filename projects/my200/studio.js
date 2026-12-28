@@ -245,6 +245,10 @@ function switchButton(i,repeat=false){
  const hidden=!repeat&&!!notes['hidden-'+i]
  return '<button type="button" class="toggleFrame" data-do="'+(repeat?'repeatToggle':'toggle')+':'+i+'" aria-expanded="'+!hidden+'">'+toggleText(hidden)+'</button>'
 }
+const regLabels={everyday:'Everyday',discussion:'Discussion',formal:'Formal / Stage'}
+function regInfo(i){return frameRegister[i]||{reg:'everyday',where:'Everyday talk'}}
+function regBadge(i,onHero=false){const r=regInfo(i);return '<span class="regTag '+r.reg+(onHero?' onHero':'')+'">'+regLabels[r.reg]+'</span>'}
+function regNote(i){const r=regInfo(i);return '<div class="regNote '+r.reg+'"><span class="regWhere"><b>Use:</b> '+esc(r.where)+'</span>'+(r.casual?'<span class="regCasual"><b>Casual:</b> '+esc(r.casual)+'</span>':'')+'</div>'}
 function toggleFrame(b,i,repeat){
  stop()
  const hidden=b.getAttribute('aria-expanded')==='true'
@@ -252,10 +256,10 @@ function toggleFrame(b,i,repeat){
  b.setAttribute('aria-expanded',String(!hidden))
  b.innerHTML=toggleText(hidden)
  if(repeat){
-  $('repeatModel').innerHTML=hidden?'':model(i)+exampleList(i)
+  $('repeatModel').innerHTML=hidden?'':model(i)+regNote(i)+exampleList(i)
   $('repeatModel').hidden=hidden
  }else{
-  $('frameText').innerHTML=hidden?'':model(i)
+  $('frameText').innerHTML=hidden?'':model(i)+regNote(i)
   $('frameExamples').innerHTML=hidden?'':exampleBlock(i)
   $('workbench').classList.toggle('fromMemory',hidden)
  }
@@ -273,7 +277,7 @@ function surprise(){
 function revisit(i){
  const d=$('modal');if(d.open)d.close()
  stop()
- modal('Revisit · '+num(i),'<div class="repeatTop">'+switchButton(i,true)+'</div><div id="repeatModel">'+model(i)+exampleList(i)+'</div>'+
+ modal('Revisit · '+num(i),'<div class="repeatTop">'+regBadge(i)+' '+switchButton(i,true)+'</div><div id="repeatModel">'+model(i)+regNote(i)+exampleList(i)+'</div>'+
  '<h3>Your two sentences</h3>'+writeFields(i,true)+btn('close',ic('check',18)+'Done','primary wide')+'<p class="small space">This frame stays learned. Your daily set is unchanged.</p>')
  d.scrollTop=0
 }
@@ -282,7 +286,7 @@ function practice(){
  if(i===null)return topLine()+donePanel()+surpriseButton()
  const hidden=!!notes['hidden-'+i]
  const list=s.list.length===1?ids:s.list
- const banner='<div class="hero"><div class="row"><div class="flex"><span class="frameNo">Frame '+num(i)+'</span>'+bookmark(i)+'</div>'+switchButton(i)+'</div><div id="frameText">'+(hidden?'':model(i))+'</div></div>'
+ const banner='<div class="hero"><div class="row"><div class="flex"><span class="frameNo">Frame '+num(i)+'</span>'+regBadge(i,true)+bookmark(i)+'</div>'+switchButton(i)+'</div><div id="frameText">'+(hidden?'':model(i)+regNote(i))+'</div></div>'
  const reference='<section id="frameExamples">'+(hidden?'':exampleBlock(i))+'</section>'
  const writing='<section class="writing"><h2>Your turn</h2><p>Write two different sentences using the same frame.</p>'+writeFields(i)+btn('rate:3',ic('check',20)+'Learned · Next','primary wide')+frameNav(i,list,'move')+'</section>'
  return topLine()+'<div id="workbench" class="study panel workbench'+(hidden?' fromMemory':'')+'">'+banner+'<div class="pages">'+reference+writing+'</div></div>'+
@@ -295,7 +299,7 @@ function showDetail(j){
  const list=view==='library'?(filtered.includes(j)?filtered:ids):(db.s.list.length>1?db.s.list:ids)
  let d=$('modal')
  stop();if(d.open)d.close()
- modal(cards[j][3],frameNav(j,list,'detail')+'<div class="meta space">Frame '+num(j)+'</div><p class="accent">'+esc(cards[j][0])+'</p><div class="meta">Five examples</div>'+exampleList(j)+(learned(j)?'<p class="small">Learned · No automatic reviews</p>'+btn('revisit:'+j,'Practise again','primary wide')+btn('reopen:'+j,'Resume learning','btn wide space'):'<p class="small">Solo practice replaces your current queue. Ratings are kept.</p>'+btn('single:'+j,'Practise this frame','primary wide')))
+ modal(cards[j][3],frameNav(j,list,'detail')+'<div class="meta space detailMeta"><span>Frame '+num(j)+'</span>'+regBadge(j)+'</div><p class="accent">'+esc(cards[j][0])+'</p>'+regNote(j)+'<div class="meta">Five examples</div>'+exampleList(j)+(learned(j)?'<p class="small">Learned · No automatic reviews</p>'+btn('revisit:'+j,'Practise again','primary wide')+btn('reopen:'+j,'Resume learning','btn wide space'):'<p class="small">Solo practice replaces your current queue. Ratings are kept.</p>'+btn('single:'+j,'Practise this frame','primary wide')))
  d.scrollTop=0
 }
 function moveFrame(j){
@@ -326,17 +330,17 @@ if(!n)notify(rest.length?'Queued for another try this session.':'Try it once mor
 function option(v,t,sel){return '<option value="'+v+'" '+(v==sel?'selected':'')+'>'+t+'</option>'}
 function modal(h,body){let d=$('modal');d.innerHTML='<div class="row"><h2>'+h+'</h2>'+btn('close',ic('x'),'circle','Close')+'</div>'+body;d.showModal()}
 function settings(){modal('Session settings','<label>Practice mode<select id="mode">'+[['mix','Daily five · random'],['due','Due today ('+ready().length+')'],['saved','Bookmarks ('+db.saved.filter(i=>!learned(i)).length+')'],['shuffle','Custom shuffle']].map(([v,t])=>option(v,t,db.mode)).join('')+'</select></label><label>Other modes · set size<select id="len">'+[3,5,10].map(n=>option(n,n,db.len)).join('')+'</select></label><p class="small">Each day starts with five random frames. Finish them to get another five. Other modes last for one set. Starting a set replaces temporary answers and keeps your ratings and bookmarks.</p><p id="warn" role="status"></p>'+btn('apply','Start new session','primary wide'))}
-let query='',topic=bonusLink?20:-1,kind='all'
-function library(){return title('Structure library',btn('settings',ic('settings',18)+'New session'))+'<div id="bonusHead">'+bonusBar(topic===20)+'</div><div class="filters"><input id="search" type="search" aria-label="Search structures" placeholder="Search all 210 structures" value="'+esc(query)+'"><select id="topic" aria-label="Topic">'+option(-1,'All topics',topic)+topics.map((t,j)=>option(j,t,topic)).join('')+'</select><select id="kind" aria-label="Status">'+[['all','All structures'],['learned','Learned'],['active','Still learning'],['saved','Bookmarked'],['due','Due now'],['new','New'],['seen','Practised']].map(([v,t])=>option(v,t,kind)).join('')+'</select></div><p class="muted block" id="matches"></p><div id="results" class="panel"></div>'}
-function filter(){query=$('search').value;topic=+$('topic').value;kind=$('kind').value
-$('bonusHead').innerHTML=bonusBar(topic===20);let list=ids.filter(i=>(topic===-1||Math.floor(i/10)===topic)&&({all:true,learned:learned(i),active:db.r[i]&&!learned(i),saved:saved(i),due:due(i),new:!db.r[i],seen:db.r[i]})[kind]&&[num(i),...cards[i]].join(' ').toLowerCase().replaceAll('’',"'").includes(query.trim().toLowerCase().replaceAll('’',"'")))
-filtered=list;$('matches').textContent=list.length+' of 210 structures';$('results').innerHTML=list.map(i=>'<div class="row lib">'+btn('detail:'+i,'<small>'+num(i)+' · '+(learned(i)?'✓ Learned · ':'')+cards[i][3]+'</small>'+cards[i][0],'')+bookmark(i)+'</div>').join('')||'<p class="pad">No matches. Try another topic or filter.</p>'}
+let query='',topic=bonusLink?20:-1,kind='all',regFilter='all'
+function library(){return title('Structure library',btn('settings',ic('settings',18)+'New session'))+'<div id="bonusHead">'+bonusBar(topic===20)+'</div><div class="filters"><input id="search" type="search" aria-label="Search structures" placeholder="Search all 210 structures" value="'+esc(query)+'"><select id="topic" aria-label="Topic">'+option(-1,'All topics',topic)+topics.map((t,j)=>option(j,t,topic)).join('')+'</select><select id="reg" aria-label="Register">'+[['all','All registers'],['everyday','Everyday ('+ids.filter(i=>regInfo(i).reg==='everyday').length+')'],['discussion','Discussion ('+ids.filter(i=>regInfo(i).reg==='discussion').length+')'],['formal','Formal / Stage ('+ids.filter(i=>regInfo(i).reg==='formal').length+')']].map(([v,t])=>option(v,t,regFilter)).join('')+'</select><select id="kind" aria-label="Status">'+[['all','All structures'],['learned','Learned'],['active','Still learning'],['saved','Bookmarked'],['due','Due now'],['new','New'],['seen','Practised']].map(([v,t])=>option(v,t,kind)).join('')+'</select></div><p class="muted block" id="matches"></p><div id="results" class="panel"></div>'}
+function filter(){query=$('search').value;topic=+$('topic').value;kind=$('kind').value;regFilter=$('reg').value
+$('bonusHead').innerHTML=bonusBar(topic===20);let list=ids.filter(i=>(topic===-1||Math.floor(i/10)===topic)&&(regFilter==='all'||regInfo(i).reg===regFilter)&&({all:true,learned:learned(i),active:db.r[i]&&!learned(i),saved:saved(i),due:due(i),new:!db.r[i],seen:db.r[i]})[kind]&&[num(i),...cards[i],regInfo(i).where,regInfo(i).casual||'',regLabels[regInfo(i).reg]].join(' ').toLowerCase().replaceAll('’',"'").includes(query.trim().toLowerCase().replaceAll('’',"'")))
+filtered=list;$('matches').textContent=list.length+' of 210 structures';$('results').innerHTML=list.map(i=>'<div class="row lib">'+btn('detail:'+i,'<small class="libMeta"><span>'+num(i)+' · '+(learned(i)?'✓ Learned · ':'')+esc(cards[i][3])+'</span>'+regBadge(i)+'</small>'+esc(cards[i][0])+'<span class="libWhere">'+esc(regInfo(i).where)+(regInfo(i).casual?' · <em>Casual: '+esc(regInfo(i).casual)+'</em>':'')+'</span>','')+bookmark(i)+'</div>').join('')||'<p class="pad">No matches. Try another topic or filter.</p>'}
 function progress(){let r=Object.keys(db.r).length,retained=ids.filter(learned).length,dt=date()
 return title('Your progress',btn('learnedLibrary','Revisit learned frames'))+'<div class="stats">'+[[retained+' / 210','Learned'],[r-retained,'Still learning'],[ready().length,'Due now']].map(([n,t])=>'<div class="panel pad"><b>'+n+'</b>'+t+'</div>').join('')+'</div><div class="progress"><section class="panel pad"><h2>Next reviews</h2>'+[...new Set(Object.values(db.r).filter(r=>r.last!==3).map(r=>Math.max(dt,r.due)))].sort((a,b)=>a-b).map(day=>{let list=ids.filter(i=>db.r[i]&&!learned(i)&&Math.max(dt,db.r[i].due)===day);return '<details><summary>'+(dt===day?'Due now':pretty(day))+' · '+list.length+'</summary>'+list.map(i=>btn('detail:'+i,num(i)+' · '+(learned(i)?'✓ Learned · ':'')+cards[i][3],'item')).join('')+'</details>'}).join('')+(r>retained?'':'<p class="muted block">No reviews scheduled.</p>')+'<h2 class="block">Last seven days</h2>'+Array.from({length:7},(_,x)=>{let l=db.log.filter(a=>a[0]===dt-x);return '<div class="row space"><span>'+pretty(dt-x)+'</span><span>'+new Set(l.map(a=>a[1])).size+' practised · '+new Set(l.filter(a=>a[2]===3&&learned(a[1])).map(a=>a[1])).size+' learned</span></div>'}).join('')+'<p class="small block">Based on your own ratings. Saved in this browser. Use Transfer to move your practice history between devices.</p></section><section class="panel pad"><h2>Learned by topic</h2>'+topics.map((t,j)=>{let n=ids.slice(j*10,j*10+10).filter(learned).length;return '<div class="row space"><span>'+t+'</span><small>'+n+'/10</small></div><div class="track"><i style="width:'+n*10+'%"></i></div>'}).join('')+'</section></div>'}
 function newSession(list){clearNotes();session(list);view='practice';render()}
-document.addEventListener('input',e=>{if(e.target.dataset?.sentence)notes[e.target.dataset.sentence]=e.target.value;if(['search','topic','kind'].includes(e.target.id))filter()})
+document.addEventListener('input',e=>{if(e.target.dataset?.sentence)notes[e.target.dataset.sentence]=e.target.value;if(['search','topic','kind','reg'].includes(e.target.id))filter()})
 document.addEventListener('click',e=>{let b=e.target.closest('button[data-do]');if(!b)return;let [a,x]=b.dataset.do.split(':'),j=+x,s=db.s,i=s.at,d=$('modal')
-if(['practice','library','progress'].includes(a)){if(a==='library'&&view!=='library'){topic=-1;kind='all';query=''}view=a;render()}
+if(['practice','library','progress'].includes(a)){if(a==='library'&&view!=='library'){topic=-1;kind='all';regFilter='all';query=''}view=a;render()}
 if(a==='learnedLibrary'){d.close();learnedLibrary();return}
 if(a==='revisit')return revisit(j)
 if(a==='reopen')return reopen(j)
