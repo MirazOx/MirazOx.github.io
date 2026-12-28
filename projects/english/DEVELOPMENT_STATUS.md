@@ -18,9 +18,11 @@ Each of the 500 headwords has two writing situations in `writingTopics`. The “
 
 The tense guide and Quick reference group the twelve core forms by type. Simple, Continuous, Perfect and Perfect continuous each run from present through past to future. Time and meaning and Advanced uses follow. Use `lessonGroups` to change the display sequence. Preserve the original lesson IDs for saved progress and exercise links.
 
-The new grammar collection includes tenses (500), causatives (200), conditionals (500) and voice (564). The dashboard and trainer menus link to the collection. Reviews and backups live inside each module.
+The new grammar collection includes tenses (500), causatives (200), conditionals (500), voice (564) and dangling modifiers (300) — 80 rules and 2,064 exercises in total. The dashboard and trainer menus link to the collection. Reviews and backups live inside each module.
 
 In Causative verbs (`Causative-Verbs.html`), the four `have / had` and `get` lessons (doer and receiver patterns) animate each sample and example between doer and receiver forms, with individual flip controls and a Flip all toggle. Every `have / had` and `get` exercise across the 100-question mixed set, Have and had set and rule drills shows a one-line counterpart in the opposite form after answering.
+
+In Dangling modifiers (`Dangling-Modifiers.html`), 10 rules cover participle openers, infinitives, prepositional/gerund openers, reduced clauses, adjectives/appositives, possessive/`it`/`there` traps, trailing/misplaced modifiers and natural exceptions. Each lesson provides 6 animated examples toggling between dangling, matching the subject (Fix A) and expanding the opener (Fix B), plus a 300-exercise bank across five practice formats with an alternative-fix line after each answer.
 
 ## Speaking Lab
 

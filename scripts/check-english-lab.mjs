@@ -48,7 +48,7 @@ guide('writing',fs.readFileSync(writingDir+'index.html','utf8'))
 const grammarDir='projects/english/grammar/'
 const hub=fs.readFileSync(grammarDir+'index.html','utf8')
 guide('grammar',hub)
-for(const [file,count,rules] of [['Tense-Practice.html',500,20],['Causative-Verbs.html',200,9],['Conditionals.html',500,12],['voice-practice.html',564,29]]){
+for(const [file,count,rules] of [['Tense-Practice.html',500,20],['Causative-Verbs.html',200,9],['Conditionals.html',500,12],['voice-practice.html',564,29],['Dangling-Modifiers.html',300,10]]){
   const html=fs.readFileSync(grammarDir+file,'utf8')
   const code=html.split('<script>')[1].split('</script>')[0]
   new Function(code)

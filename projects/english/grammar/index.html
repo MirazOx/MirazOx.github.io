@@ -45,8 +45,8 @@ footer{padding:28px 0 38px;line-height:1.65}
 <body>
 <header><div class="wrap"><nav aria-label="English Lab" class="lab-nav"><a class="lab-brand" href="/projects/english/"><i class="motif m0" aria-hidden="true"></i>The English Lab</a><details class="switch"><summary>All trainers</summary><div><a href="/projects/english/vocabulary/">GRE Vocabulary</a><a href="/projects/english/prepositions/">Prepositions</a><a href="/projects/english/phrasal-verbs/">Phrasal verbs</a><a href="/projects/english/idioms/">Idioms</a><a href="/projects/english/collocations/">Collocations</a><a href="/projects/english/confusables/">Confusables</a><a href="/projects/english/articles/">Articles</a><a href="/projects/english/critical-writing/">The Critical Writing Lab</a><a href="/projects/english/grammar/" aria-current="page">Grammar practice</a><a href="/projects/my200/">The Speaking Lab</a></div></details></nav></div></header>
 <main class="wrap">
-<div class="intro"><div><h1>Grammar practice</h1><p><strong>70 rules · 1,764 exercises</strong></p><p>Choose a topic, study the examples and try the exercises. Return tomorrow to test the rules you corrected today.</p></div>
-<div class="summary" id="summary" hidden><b id="overall"></b><progress id="meter" max="1764" value="0" aria-label="Exercises attempted"></progress><span id="todo"></span></div></div>
+<div class="intro"><div><h1>Grammar practice</h1><p><strong>80 rules · 2,064 exercises</strong></p><p>Choose a topic, study the examples and try the exercises. Return tomorrow to test the rules you corrected today.</p></div>
+<div class="summary" id="summary" hidden><b id="overall"></b><progress id="meter" max="2064" value="0" aria-label="Exercises attempted"></progress><span id="todo"></span></div></div>
 <div class="grid">
 <a href="Tense-Practice.html" style="--pale:#e2f2e9;--tone:#13634f;--accent:#9fd6bf">
 <div class="row"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></span><span>20 rules · 500 questions</span></div>
@@ -64,6 +64,10 @@ footer{padding:28px 0 38px;line-height:1.65}
 <div class="row"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="10" height="6" rx="2"/><rect x="11" y="14" width="10" height="6" rx="2"/><path d="M16 7h3v4M8 17H5v-4"/></svg></span><span>29 rules · 564 exercises</span></div>
 <h2>Active and passive voice</h2><p class="sample">The story <em>was published</em> on Monday.</p>
 <div class="foot"><span data-course>Level check and guided practice</span><strong>Study voice <span class="arrow">→</span></strong></div></a>
+<a href="Dangling-Modifiers.html" style="--pale:#fcefe9;--tone:#9a3c22;--accent:#eab49d">
+<div class="row"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m0 0-3-3m3 3-3 3M20 17H10m0 0 3-3m-3 3 3 3"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="17" r="2"/></svg></span><span>10 rules · 300 exercises</span></div>
+<h2>Dangling modifiers</h2><p class="sample">Walking past the bakery, <em>I stopped</em> at the smell.</p>
+<div class="foot"><span data-course>Animated fixes · Five ways to practise</span><strong>Study modifiers <span class="arrow">→</span></strong></div></a>
 </div>
 <details class="grePanel labGuide" id="guide"><summary>How to get the most out of this trainer</summary>
 <ol><li>Pick a topic and read one example. Cover the verb and say the sentence aloud.</li>
@@ -78,20 +82,20 @@ footer{padding:28px 0 38px;line-height:1.65}
 <script>
 try{localStorage.setItem('english-lab-last','grammar')}catch{}
 function refresh(){
- const keys=['english-lab.tense-practice.v1','english-lab.causatives.v1','english-lab.conditionals.v1','voice-practice-v1'];
+ const keys=['english-lab.tense-practice.v1','english-lab.causatives.v1','english-lab.conditionals.v1','voice-practice-v1','english-lab.dangling-modifiers.v1'];
  const d=new Date(),today=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  let total=0,due=0;
  document.querySelectorAll('[data-course]').forEach((el,i)=>{
   el.dataset.base ||= el.textContent;el.textContent=el.dataset.base;
   try{
    const s=JSON.parse(localStorage.getItem(keys[i]));if(!s)return;
-   const attempted=i===3?Object.keys(s.hist).length:s.sets.reduce((sum,r)=>sum+(r.items?r.all.filter(id=>r.items[id].done).length:r.answers.filter(x=>x!==null).length),0);
+   const attempted=i===3?Object.keys(s.hist).length:i===4?new Set(s.sets.flatMap(r=>r.all.filter(id=>r.items?.[id]?.done))).size:s.sets.reduce((sum,r)=>sum+(r.items?r.all.filter(id=>r.items[id].done).length:r.answers.filter(x=>x!==null).length),0);
    const ready=i===3?Object.values(s.err).filter(e=>e.stage==='fix'||e.due<=today).length:Object.values(s.errors||{}).filter(e=>!e.corrected||(!e.verified&&(!e.due||e.due<=today))).length;
    total+=attempted;due+=ready;
    if(attempted||ready)el.textContent=attempted+' answered'+(ready?' · '+ready+' to review':'')
   }catch{}
  });
- document.getElementById('summary').hidden=!(total||due);document.getElementById('overall').textContent=total.toLocaleString('en-GB')+' / 1,764 answered';
+ document.getElementById('summary').hidden=!(total||due);document.getElementById('overall').textContent=total.toLocaleString('en-GB')+' / 2,064 answered';
  document.getElementById('meter').value=total;document.getElementById('todo').textContent=due?due+' to review today':'No mistakes due today';
  if(location.protocol==='file:')document.getElementById('note').textContent='Each module saves progress in this browser when available. Local files may keep separate scores. Use Progress in each module to download or restore a backup.'
 }
