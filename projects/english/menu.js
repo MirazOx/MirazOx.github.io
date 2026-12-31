@@ -115,7 +115,7 @@ function status(n){
  if(n==='fieldnotes'){
    const rows=Object.values(saved.stats||{}).filter(s=>s.tries)
    const credited=[...(window.WordCredit?.forField().keys()||[])].filter(i=>!saved.stats?.[i]?.tries).length
-   return {seen:rows.length+credited,due:rows.filter(s=>s.due&&s.due<=now).length,res}
+   return {seen:rows.length+credited,due:rows.filter(s=>!s.known&&s.due&&s.due<=now).length,res}
  }
  if(n==='writing'){
    const today=Math.floor((now-new Date().getTimezoneOffset()*60000)/86400000)
@@ -132,15 +132,23 @@ function status(n){
  for(const [id,r] of Object.entries(saved.stats||saved.q||{})){
    if(shared.has(+id)||isVocabDeck(n)&&!r.seen)continue
    seen++
-   if(blocked[n+'/'+id])continue
+   if(blocked[n+'/'+id]||isVocabDeck(n)&&r.known)continue
    if(r.due&&r.due<=now||r.st==='ready')due++
    if(r.st==='err'||(isVocabDeck(n)&&(r.wrong||r.confused)&&!r.mastered&&!r.known))res.push(id)
  }
  return {seen,due,res}
 }
+function excludedVocabulary(){
+ return Object.fromEntries(src.filter(isVocabDeck).map(n=>{
+   const ids=window.WordCredit?.forDeck(keys[n])||new Set()
+   for(const [id,r] of Object.entries(read(keys[n]).stats||{}))if(r.known)ids.add(+id)
+   return [n,ids]
+ }))
+}
 function dashboard(){
  if(page)return
- let due=0,err=new Set(Object.keys(ledger()))
+ const excluded=excludedVocabulary()
+ let due=0,err=new Set(Object.entries(ledger()).filter(([,x])=>!excluded[x.n]?.has(+x.id)).map(([k])=>k))
  for(const n in keys){
   if(n==='vocabulary-2'||n==='vocabulary-3'||n==='ielts-vocabulary')continue
   const a=q('[data-key="'+n+'"]');if(!a)continue
@@ -201,7 +209,7 @@ function project(n,b,i){
 async function mix(errors){
  focus=null;open(errors?'My errors':'Mixed practice','<p>Preparing your questions…</p>')
  let cards={},added=new Set(),set=[],held=flagged()
- const shared=Object.fromEntries(src.filter(isVocabDeck).map(n=>[n,window.WordCredit?.forDeck(keys[n])||new Set()]))
+ const shared=excludedVocabulary()
  const add=x=>{if(shared[x.n]?.has(+x.id))return;let key=x.n+'/'+x.id;if(!added.has(key)&&!held[key]){added.add(key);set.push(x)}}
  if(errors)Object.values(ledger()).forEach(add)
  try{

@@ -146,7 +146,7 @@ function refresh(){
     const stats=field.version===2?field.stats||{}:{}
     const rows=Object.values(stats), local=rows.filter(r=>r.done).length
     const shared=[...fieldCredit.keys()].filter(id=>!stats[id]?.done).length
-    const due=rows.filter(r=>r.due&&r.due<=now).length
+    const due=rows.filter(r=>!r.known&&r.due&&r.due<=now).length
     const unique=new Set(Object.values(window.WordCredit?.decks||{}).flatMap(d=>d.pairs.map(p=>p[0])))
     for(const [id,r] of Object.entries(stats)){
       if(!unique.has(+id)){

@@ -363,7 +363,7 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
       <p><b>Learning routine:</b> Answer the words that are due first, then add about ten new ones. Fifteen focused minutes a day will do more than two hours on a Sunday.</p>
       <p><b>Repetition and recall:</b> At the default 3-correct target, reviews arrive after 1 and 3 days (or 1, 3, 7 and 14 days at 5 correct). Practising early does not lengthen a streak, so let the gap do its work. Filter by any of the 13 <a href="/projects/ielts-reading-sources/" style="color:var(--brand)">Books 1–21 Reading topics</a> in Browse or Mock Test.</p>
       <p><b>Use it in real communication:</b> Pick three words from today and write one sentence for each about something you read this week. If you cannot picture who would say the sentence, check the example again.</p>
-      <p class="guideWarn"><b>Worst way to use it:</b> Stay in Flashcards mode, press “I know it” because the word looks familiar, and never type a single one from memory.</p>
+      <p class="guideWarn"><b>Worst way to use it:</b> Mark a word Known just because it looks familiar. On a scheduled review, use “I already know this” only if you can recall it. Undo from Decks → Known.</p>
       </details>
     </div>
     <div class="dlg-sec">
@@ -382,7 +382,7 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
       <label class="pl-field"><span>Expected accuracy</span><select id="pl-acc"><option value="1">Perfect (100% · no misses)</option><option value="0.95">Easy (95% · brushing up)</option><option value="0.9">Strong (90% · occasional misses)</option><option value="0.85" selected>Steady (85% · typical first pass)</option><option value="0.8">Challenging (80% · many new words)</option><option value="0.7">Very tough (70% · starting fresh)</option></select></label>
       <label class="pl-field"><span>Mastery target</span><select id="pl-goal"><option value="3" selected>3 correct (+1, +3 days)</option><option value="2">2 correct (+1 day)</option><option value="5">5 correct (+1, +3, +7, +14 days)</option></select></label>
       <label class="pl-field"><span>Study schedule</span><select id="pl-days"><option value="7" selected>Every day (7 days / week)</option><option value="6">6 days / week (1 rest day)</option><option value="5">Weekdays only (5 days / week)</option></select></label>
-      <label class="pl-field"><span>Already know (“I know it”)</span><select id="pl-skip"><option value="0" selected>0 words skipped</option><option value="50">~50 words skipped</option><option value="100">~100 words skipped</option><option value="150">~150 words skipped</option><option value="200">~200 words skipped</option><option value="250">~250 words skipped</option></select></label>
+      <label class="pl-field"><span>Expected Known words</span><select id="pl-skip"><option value="0" selected>0 words skipped</option><option value="50">~50 words skipped</option><option value="100">~100 words skipped</option><option value="150">~150 words skipped</option><option value="200">~200 words skipped</option><option value="250">~250 words skipped</option></select></label>
     </div>
     <div class="pl-checks">
       <label class="pl-check"><input type="checkbox" id="pl-cap-on" checked><span>Cap daily workload at</span><select id="pl-cap" aria-label="Daily workload cap"><option value="20">20 items</option><option value="30">30 items</option><option value="40">40 items</option><option value="50">50 items</option><option value="60" selected>60 items</option><option value="80">80 items</option><option value="100">100 items</option><option value="120">120 items</option></select></label>
@@ -435,7 +435,6 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
       <div class="btns" id="q-btns-front">
         <button id="btn-hint" style="grid-column: 1 / 2;">Context Hint</button>
         <button id="btn-show" style="grid-column: 2 / -1;">Show definition</button>
-        <button id="btn-iknow" style="grid-column:1 / -1;background:none;border:1px solid var(--line);color:var(--ink2);">I know it ✓</button>
       </div>
       <div class="btns" id="q-btns-back" style="display:none">
         <button data-r="correct" style="background:var(--green);color:#fff;border-color:var(--green)">Got it [1]</button>
@@ -448,7 +447,7 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
       <div class="flash" id="q-flash"></div>
     </div>
     <div class="tools">
-      <button id="btn-skip">Skip Word</button>
+      <button id="btn-iknow" type="button" style="display:none">I already know this</button>
       <button id="btn-reset-active" class="danger">Reset Mastered Word</button>
     </div>
   </section>
@@ -478,7 +477,7 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
       <div class="body" id="d-mas"></div>
     </div>
     <div class="deck" data-deck>
-      <h3><span>[ KNOWN ] <span class="c">Marked twice or learned in Fieldnotes</span></span><span class="c" id="d-kno-c">0</span></h3>
+      <h3><span>[ KNOWN ] <span class="c">Marked on review or learned in Fieldnotes</span></span><span class="c" id="d-kno-c">0</span></h3>
       <div class="body" id="d-kno"></div>
     </div>
     <div class="deck" data-deck>
@@ -610,7 +609,6 @@ function weight(i){
   w += s.wrong*3 + s.confused*2;
   if(s.seen===0) w += 1.2;
   if(s.streak>0) w += 0.5;
-  if((s.iknow||0)===1 && !s.known) w += 1.5;  // bring an "I know it" word back for its confirming round
   if(STATE.cur===i) w*=0.05;
   return w;
 }
@@ -754,19 +752,26 @@ function record(result){
  }
  return !ok?'Review this word again.':s.known?'Known word reviewed.':s.mastered?'Mastered · '+w.word:(!eligible?'Early practice · ':'')+s.streak+' of '+goal()+' · Next review '+new Date(s.due).toLocaleDateString('en-GB',{month:'short',day:'numeric'});
 }
-/* "I know it": a confidence shortcut. First click sends the word back for one
-   more round; a second "I know it" retires it into the separate Known stack,
-   which never mixes with Mastered and can be practised on its own. */
+// A real scheduled return is required. Browsing, reloading and early practice do not qualify.
+function canMarkKnown(i){
+  const s=STATE.stats[i];
+  return i!=null&&!sharedIDs.has(i)&&s?.seen>0&&s.correct>0&&s.due>0&&s.due<=Date.now()&&!s.known&&!s.mastered;
+}
 function knowIt(){
-  if(STATE.cur==null) return;
-  const i=STATE.cur, s=st(i), W=WORDS[i];
-  s.iknow=(s.iknow||0)+1; s.seen++; s.last=Date.now();
-  let f;
-  if(s.iknow>=2){ s.known=true; s.streak=0; toast('KNOWN: '+W.word); f='RETIRED TO KNOWN STACK.'; }
-  else { f='I KNOW IT — IT WILL RETURN ONCE MORE.'; }
-  save();
-  loadNext();
-  el('q-flash').textContent=f;
+  const i=STATE.cur;
+  if(shown||!canMarkKnown(i))return;
+  st(i).known=true;
+  save();loadNext();
+  toast(WORDS[i].word+' · Known. Undo in Decks → Known.');
+}
+function restoreKnown(i){
+  if(!STATE.stats[i]?.known||sharedIDs.has(i))return;
+  const s=st(i);
+  s.known=false;s.iknow=0;
+  if(!s.due)s.due=Date.now();
+  save();renderDecks();updateProg();
+  if(STATE.cur==null||STATE.cur===i)loadNext();
+  toast(WORDS[i].word+' returned to practice.');
 }
 
 function decks(){
@@ -3550,6 +3555,7 @@ function loadNext(keepCurrent = false){
       shown = false;
   }
   
+  el('btn-iknow').style.display=canMarkKnown(i)?'inline-flex':'none';
   if(i==null){
     el('q-word').textContent= STATE.focus === 'err' ? 'ERROR LOG CLEARED' : (STATE.focus ? 'DECK CLEARED' : 'SESSION COMPLETE');
     el('q-pos').textContent='';
@@ -3628,6 +3634,7 @@ function loadNext(keepCurrent = false){
 }
 
 function showDef(){
+  el('btn-iknow').style.display='none';
   shown=true;
   el('q-reveal').style.display='block';
   el('q-btns-front').style.display='none'; el('q-hint').style.display='none';
@@ -3704,7 +3711,7 @@ function fillDeck(bodyId,cntId,arr,meta,plain){
   
   body.innerHTML = h + arr.map(i=>{
     const W=WORDS[i];
-    return '<div class="row"><span class="w">'+esc(W.word)+(W.gre?' *':'')+' <span class="muted" style="font-weight:400">— '+esc(W.def)+'</span></span><span class="m">'+esc(meta(i))+'</span></div>';
+    return '<div class="row"><span class="w">'+esc(W.word)+(W.gre?' *':'')+' <span class="muted" style="font-weight:400">— '+esc(W.def)+'</span></span><span class="m">'+esc(meta(i))+'</span>'+(bodyId==='d-kno'&&!sharedIDs.has(i)?'<button type="button" onclick="restoreKnown('+i+')" aria-label="Restore '+esc(W.word)+' to practice">Restore</button>':'')+'</div>';
   }).join('');
 }
 
@@ -3717,7 +3724,7 @@ function getErrorWords(activeOnly = false){
   for(let i = 0; i < N; i++){
     const s = STATE.stats[i];
     if(s && (s.wrong > 0 || s.confused > 0)){
-      if(!activeOnly || (!s.mastered&&!sharedIDs.has(i))){
+      if(!activeOnly || (!s.mastered&&!s.known&&!sharedIDs.has(i))){
         list.push({i, word: WORDS[i], s});
       }
     }
@@ -4032,6 +4039,7 @@ function paintDots(s){
 }
 function checkGRE(t){
  if(shown||STATE.cur==null)return;
+ el('btn-iknow').style.display='none';
  const w=WORDS[STATE.cur], expected=studyMode==='recall'?w.word:w.fit;
  const clean=t=>t.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  let ok=clean(expected)===clean(t);
@@ -4085,7 +4093,6 @@ el('file-import').onchange = (e) => {
 };
 
 document.querySelectorAll('#q-btns-back button').forEach(b=>b.onclick=()=>answer(b.dataset.r));
-el('btn-skip').onclick=()=>{ loadNext(); el('q-flash').textContent='SKIPPED.'; };
 el('btn-reset-active').onclick=resetOneMastered;
 el('btn-export').onclick=exportData;
 el('btn-reset').onclick=resetAll;
@@ -4329,7 +4336,7 @@ if(el('cap-adjust'))el('cap-adjust').onclick=()=>{if(dlgSettings&&!dlgSettings.o
 /* ---------- inline Mock Test (strict exact-match grading) ---------- */
 let mockState=null;
 function mockPoolList(pool){
-  let idxs=WORDS.map((_,i)=>i).filter(i=>!paused(i)&&!sharedIDs.has(i));
+  let idxs=WORDS.map((_,i)=>i).filter(i=>!paused(i)&&!sharedIDs.has(i)&&!STATE.stats[i]?.known);
   if(pool==='seen')return idxs.filter(i=>(STATE.stats[i]?.seen||0)>0);
   if(pool==='weak')return idxs.filter(i=>{const s=STATE.stats[i];return s&&(s.wrong+s.confused>0)&&!s.mastered&&!s.known;});
   if(pool==='gre')return idxs.filter(i=>!!WORDS[i].gre);

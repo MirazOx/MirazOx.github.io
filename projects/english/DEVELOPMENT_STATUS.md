@@ -2,6 +2,12 @@
 
 Last updated: 1 January 2027
 
+## Known words and mixed reviews
+
+Fieldnotes requires the initial flashcards, quiz and typing. Reviews deal up to ten due terms across completed batches, one per batch per pass. The Known control starts on the day 3 review. Recovery and correction questions still require an answer. Marking a term Known draws another due term when available and preserves scores, completion and review stage. Restore via Word bank → Known. Exploration excludes Known and credited terms.
+
+GRE and IELTS use their own intervals. Known is available from the first scheduled return after a scored success. Restore a locally marked word in Decks → Known. Known terms stay out of default, mock, mixed and error queues. The original due date remains stored for undo.
+
 ## Dashboard and Vocabulary hub
 
 Cards show trainer names, counts and progress. Keep descriptions and promotional copy out of the cards. The Vocabulary hub retains its overall progress meter below the artwork.
