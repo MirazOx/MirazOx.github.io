@@ -29,7 +29,7 @@ for(const n of ['articles','prepositions','collocations','confusables','idioms',
       return !duplicates(prompts)&&prompts.every((p,i)=>p.includes(word)&&p.includes(writingTopics[word][i%2]))
     })&&html.includes('esc(yourTurn(W.word,s.seen))'),n+': prompts rotate by attempts independently of the streak')
     check(bank.every(w=>Array.isArray(w.links)&&w.links.length===3&&w.links.every(x=>typeof x==='string'&&x.trim()&&!x.includes('*'))),n+': word family, collocation and distinction links for all '+expectedCount+' words')
-    check(bank.filter(w=>w.gre).length>=(n==='vocabulary-2'?300:n==='vocabulary-3'?180:115)&&bank.every(w=>!(w.gre||'').includes('*')||w.word==='abate'),n+': '+bank.filter(w=>w.gre).length+' GRE trap notes intact and expanded')
+    check(bank.filter(w=>w.gre).length>=(n==='vocabulary-2'?300:n==='vocabulary-3'?180:130)&&bank.every(w=>!(w.gre||'').includes('*')),n+': '+bank.filter(w=>w.gre).length+' GRE trap notes intact and expanded (0 asterisks)')
     check(html.includes('function speakWord(')&&html.includes('data-speak='),n+': one-tap pronunciation audio controls present')
     check(html.includes('id="dlgPlanner"')&&html.includes('id="dlgSettings"')&&html.includes('function runPlanner('),n+': compact dialogs for Settings and Finish-line calculator present')
     check(html.includes('id="v-mock"')&&html.includes('function mockStart(')&&html.includes('id="cap-banner"'),n+': inline Mock Test and daily cap alert present')

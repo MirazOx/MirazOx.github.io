@@ -14,7 +14,7 @@ Last updated: 31 December 2026
 
 The Vocabulary hub (`/projects/english/vocab/`) mirrors the Grammar practice hub and links all three active GRE trainers with live combined progress (**`1,407` words, zero overlap, `7,035` unique example sentences**), covering the GregMat 32-group core plus Barron's/ETS/Manhattan essentials — plus planned cards for IELTS Vocabulary and General Frequent Vocabulary.
 
-- **GRE Vocabulary I (`vocabulary/`, emerald green, `gre500_v1`):** 500 core words, 5-correct default target (`+1, +3, +7, +14` days), 117 GRE trap notes.
+- **GRE Vocabulary I (`vocabulary/`, emerald green, `gre500_v1`):** 500 core words, 5-correct default target (`+1, +3, +7, +14` days), 134 GRE trap notes (after a full 2-round sweep adding 17 unusual-use traps, refining 16 existing traps, upgrading 132 memory hooks, removing `*abate*` asterisks, fixing `analogous`'s biology example and harmonising 50 legacy fields to British spelling).
 - **GRE Vocabulary II (`vocabulary-2/`, cobalt indigo, `gre2_v1`, `gre2.svg`):** 600 zero-overlap GregMat-core words, **3-correct recommended default** (`+1, +3` days; `2` and `5` selectable), 302 GRE trap notes (after a full 2-round sweep adding 31 new unusual-use traps, refining 14 existing traps and upgrading 180 memory hooks).
 - **GRE Vocabulary III (`vocabulary-3/`, warm plum, `gre3_v1`, `gre3.svg`):** 307 zero-overlap missing GregMat-list words, **3-correct recommended default** (`+1, +3` days; `2` and `5` selectable), 185 GRE trap notes (after a full 2-round sweep adding 18 new unusual-use traps, refining 6 existing traps and upgrading 96 memory hooks).
 
