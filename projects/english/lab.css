@@ -91,6 +91,7 @@ input.blank{max-width:95%}
   body:has(script[data-subject="vocabulary"]) { --scene:url(covers/gre-1.webp); --wash:#e4f7ed; --title:#10583a }
   body:has(script[data-subject="vocabulary-2"]) { --scene:url(covers/gre-2.webp); --wash:#eaefff; --title:#223f7c }
   body:has(script[data-subject="vocabulary-3"]) { --scene:url(covers/gre-3.webp); --wash:#f9ebf6; --title:#762d56 }
+  body:has(script[data-subject="ielts-vocabulary"]) { --scene:radial-gradient(circle at 86% 42%, #f4c89066 0%, #f0bd8840 32%, transparent 65%); --wash:#fdf0df; --title:#91431a; --night:#f4c082 }
   body:has(script[data-subject="prepositions"]) { --scene:url(covers/prepositions.webp); --wash:#e4f6f4; --title:#0f5959; --night:#85e3de }
   body:has(script[data-subject="phrasal-verbs"]) { --scene:url(covers/phrasal-verbs.webp); --wash:#e5f2ff; --title:#135489; --night:#9ccdff }
   body:has(script[data-subject="idioms"]) { --scene:url(covers/idioms.webp); --wash:#fff0de; --title:#923d18; --night:#ffc996 }

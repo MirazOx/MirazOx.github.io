@@ -8,17 +8,17 @@ const guide=(name,html)=>{
   check(g.includes('<summary>How to get the most out of this trainer</summary>')&&(g.match(/<li>/g)||[]).length===3&&
     ['Learning routine:','Repetition and recall:','Use it in real communication:','Worst way to use it:'].every(t=>g.includes(t)),name+': guidance section complete')
 }
-for(const n of ['articles','prepositions','collocations','confusables','idioms','phrasal-verbs','vocabulary','vocabulary-2','vocabulary-3']){
+for(const n of ['articles','prepositions','collocations','confusables','idioms','phrasal-verbs','vocabulary','vocabulary-2','vocabulary-3','ielts-vocabulary']){
   const html=fs.readFileSync(`projects/english/${n}/index.html`,'utf8')
   // Same pattern as getBank() in projects/english/menu.js, so this also proves Mixed practice can read the bank.
   const m=html.match(/const (?:_D|BANK)\s*=\s*(\[[\s\S]*?\]);\s*const (?:subject|BY|WORDS)\b/)
   if(!m){check(false,n+': question bank not found');continue}
   const bank=JSON.parse(m[1]),q=bank.map(b=>b.gap||b.q)
-  const expectedCount=n==='vocabulary-2'?600:n==='vocabulary-3'?307:500
+  const expectedCount=n==='vocabulary-2'?600:n==='vocabulary-3'?307:n==='ielts-vocabulary'?540:500
   check(bank.length===expectedCount,`${n}: ${bank.length} items`)
   check(!duplicates(bank.map((b,i)=>b.id??b.word??i))&&!duplicates(q),n+': no duplicate ids or questions')
   check(q.every(x=>/_{2,}/.test(x||''))&&bank.every(b=>(b.accept||b.a||[b.fit]).every(Boolean)),n+': every item has a gap and an answer')
-  if(n==='vocabulary'||n==='vocabulary-2'||n==='vocabulary-3'){
+  if(n==='vocabulary'||n==='vocabulary-2'||n==='vocabulary-3'||n==='ielts-vocabulary'){
     const block=html.slice(html.indexOf('const writingTopics ='),html.indexOf('let shown=false;'))
     const {writingTopics, yourTurn}=new Function(block+';return {writingTopics,yourTurn}')()
     const all=bank.flatMap(w=>writingTopics[w.word]||[])
@@ -29,7 +29,14 @@ for(const n of ['articles','prepositions','collocations','confusables','idioms',
       return !duplicates(prompts)&&prompts.every((p,i)=>p.includes(word)&&p.includes(writingTopics[word][i%2]))
     })&&html.includes('esc(yourTurn(W.word,s.seen))'),n+': prompts rotate by attempts independently of the streak')
     check(bank.every(w=>Array.isArray(w.links)&&w.links.length===3&&w.links.every(x=>typeof x==='string'&&x.trim()&&!x.includes('*'))),n+': word family, collocation and distinction links for all '+expectedCount+' words')
-    check(bank.filter(w=>w.gre).length>=(n==='vocabulary-2'?300:n==='vocabulary-3'?180:130)&&bank.every(w=>!(w.gre||'').includes('*')),n+': '+bank.filter(w=>w.gre).length+' GRE trap notes intact and expanded (0 asterisks)')
+    const minTips=n==='ielts-vocabulary'?540:n==='vocabulary-2'?300:n==='vocabulary-3'?180:130
+    check(bank.filter(w=>w.gre).length>=minTips&&bank.every(w=>!(w.gre||'').includes('*')),n+': '+bank.filter(w=>w.gre).length+' tip/trap notes intact (0 asterisks)')
+    if(n==='ielts-vocabulary'){
+      const hist=bank.filter(w=>w.cat==='History & archaeology').length
+      const catSet=new Set(bank.map(w=>w.cat))
+      check(catSet.size===13&&hist===100,`ielts-vocabulary: 13 Cambridge Books 1–21 topics with ${hist} History & archaeology terms`)
+      check(html.includes('id="browse-cat"')&&html.includes('Books 1–21 Topics'),'ielts-vocabulary: topic filters in Browse and Mock Test')
+    }
     check(html.includes('function speakWord(')&&html.includes('data-speak='),n+': one-tap pronunciation audio controls present')
     check(html.includes('id="dlgPlanner"')&&html.includes('id="dlgSettings"')&&html.includes('function runPlanner('),n+': compact dialogs for Settings and Finish-line calculator present')
     check(html.includes('id="v-mock"')&&html.includes('function mockStart(')&&html.includes('id="cap-banner"'),n+': inline Mock Test and daily cap alert present')
@@ -50,10 +57,11 @@ for(const n of ['articles','prepositions','collocations','confusables','idioms',
   const p1=JSON.parse(fs.readFileSync('projects/english/vocabulary/index.html','utf8').match(/const _D\s*=\s*(\[[\s\S]*?\]);\s*const WORDS\b/)[1])
   const p2=JSON.parse(fs.readFileSync('projects/english/vocabulary-2/index.html','utf8').match(/const _D\s*=\s*(\[[\s\S]*?\]);\s*const WORDS\b/)[1])
   const p3=JSON.parse(fs.readFileSync('projects/english/vocabulary-3/index.html','utf8').match(/const _D\s*=\s*(\[[\s\S]*?\]);\s*const WORDS\b/)[1])
-  const allW=[...p1,...p2,...p3].map(w=>w.word.toLowerCase())
-  check(new Set(allW).size===allW.length&&allW.length===1407,'vocabulary cluster: zero headword overlap across GRE I (500) + II (600) + III (307) = 1,407')
+  const pi=JSON.parse(fs.readFileSync('projects/english/ielts-vocabulary/index.html','utf8').match(/const _D\s*=\s*(\[[\s\S]*?\]);\s*const WORDS\b/)[1])
+  const allW=[...p1,...p2,...p3,...pi].map(w=>w.word.toLowerCase())
+  check(new Set(allW).size===allW.length&&allW.length===1947,'vocabulary cluster: zero headword overlap across GRE I (500) + II (600) + III (307) + IELTS (540) = 1,947')
   const vhub=fs.readFileSync('projects/english/vocab/index.html','utf8')
-  check(vhub.includes('/projects/english/vocabulary/')&&vhub.includes('/projects/english/vocabulary-2/')&&vhub.includes('/projects/english/vocabulary-3/'),'vocabulary cluster: hub links to all three trainers')
+  check(vhub.includes('/projects/english/vocabulary/')&&vhub.includes('/projects/english/vocabulary-2/')&&vhub.includes('/projects/english/vocabulary-3/')&&vhub.includes('/projects/english/ielts-vocabulary/'),'vocabulary cluster: hub links to all four trainers')
   guide('vocab-hub',vhub)
 }
 const s=new Function(fs.readFileSync('projects/my200/data.js','utf8')+';return {cards,topics,extraExamples}')()
