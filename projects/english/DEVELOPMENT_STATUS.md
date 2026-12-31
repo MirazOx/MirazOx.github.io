@@ -2,6 +2,10 @@
 
 Last updated: 1 January 2027
 
+## Fieldnotes · History & Archaeology
+
+The Vocabulary hub now has a subject-specific collection of 200 terms across 10 topics. The dashboard and All trainers menus link to `fieldnotes/`. A dedicated progress record keeps mistakes and review dates separate from GRE progress. The Settings panel imports and exports the same progress format as the standalone trainer.
+
 ## Illustrated covers
 
 The English Lab dashboard, Vocabulary and Grammar hubs, and 16 website trainers have subject-specific watercolour covers. Each page loads only its own WebP artwork. The GRE sequence keeps its emerald, indigo and plum identities. Responsive rules place the trainer controls below the illustration on narrow screens. The website Speaking Lab includes its own illustration in offline cache v10. No question banks, attempts or review schedules have changed.

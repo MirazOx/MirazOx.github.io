@@ -1,8 +1,8 @@
 (()=>{
 'use strict'
 const page=document.currentScript.dataset.subject, q=s=>document.querySelector(s)
-const keys={grammar:['english-lab.tense-practice.v1','english-lab.causatives.v1','english-lab.conditionals.v1','voice-practice-v1'],writing:'critical-writing-v1',vocabulary:'gre500_v1','vocabulary-2':'gre2_v1','vocabulary-3':'gre3_v1',prepositions:'preposition-drill-v1','phrasal-verbs':'phrasalverbs-500-v1',idioms:'idioms-500-v1',collocations:'collocations-500-v1',confusables:'confusables-500-v1',articles:'articles-500-v2',speaking:'my200-studio-1'}
-const names={grammar:'Grammar practice',writing:'The Critical Writing Lab','phrasal-verbs':'Phrasal verbs',vocabulary:'GRE Vocabulary I','vocabulary-2':'GRE Vocabulary II','vocabulary-3':'GRE Vocabulary III',prepositions:'Prepositions',idioms:'Idioms',confusables:'Confusables',articles:'Articles',collocations:'Collocations',speaking:'The Speaking Lab'}
+const keys={fieldnotes:'fieldnotes-history-v1',grammar:['english-lab.tense-practice.v1','english-lab.causatives.v1','english-lab.conditionals.v1','voice-practice-v1'],writing:'critical-writing-v1',vocabulary:'gre500_v1','vocabulary-2':'gre2_v1','vocabulary-3':'gre3_v1',prepositions:'preposition-drill-v1','phrasal-verbs':'phrasalverbs-500-v1',idioms:'idioms-500-v1',collocations:'collocations-500-v1',confusables:'confusables-500-v1',articles:'articles-500-v2',speaking:'my200-studio-1'}
+const names={fieldnotes:'History & Archaeology',grammar:'Grammar practice',writing:'The Critical Writing Lab','phrasal-verbs':'Phrasal verbs',vocabulary:'GRE Vocabulary I','vocabulary-2':'GRE Vocabulary II','vocabulary-3':'GRE Vocabulary III',prepositions:'Prepositions',idioms:'Idioms',confusables:'Confusables',articles:'Articles',collocations:'Collocations',speaking:'The Speaking Lab'}
 const drills={
  "articles":[
  ["At the newsroom","Yesterday I interviewed ___ economist. ___ economist had just published ___ report on rents. ___ report focused on Dhaka.","an|the|a|the","Introduce someone with an before a vowel sound. Use the once the reader can identify that person or report."],
@@ -76,8 +76,13 @@ if(menu){
  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
 }
+if(page==='fieldnotes'){
+ try{localStorage.setItem('english-lab-last',page)}catch{}
+ window.labTrack=(id,ok)=>logAttempt(page,id,ok)
+ return
+}
 if(page==='writing'||page==='grammar'||page==='vocab')return
-const src=Object.keys(keys).filter(k=>k!=='grammar'&&k!=='speaking'&&k!=='writing')
+const src=Object.keys(keys).filter(k=>k!=='fieldnotes'&&k!=='grammar'&&k!=='speaking'&&k!=='writing')
 let series=[],step=0,score=0,round='',focus=null,custom=false
 const active=()=>{
  if(!page)return null
@@ -106,6 +111,10 @@ function status(n){
  }
  const saved=read(keys[n]),res=[]
  const now=Date.now()
+ if(n==='fieldnotes'){
+   const rows=Object.values(saved.stats||{}).filter(s=>s.tries)
+   return {seen:rows.length,due:rows.filter(s=>s.due<=now).length,res}
+ }
  if(n==='writing'){
    const today=Math.floor((now-new Date().getTimezoneOffset()*60000)/86400000)
    const items=Object.values(saved.progress||{})
@@ -136,7 +145,7 @@ function dashboard(){
   if(n==='vocabulary'){const s2=status('vocabulary-2'),s3=status('vocabulary-3');s={seen:s.seen+s2.seen+s3.seen,due:s.due+s2.due+s3.due,res:[...s.res,...s2.res,...s3.res]};}
   due+=s.due;s.res.forEach(id=>err.add(n+'/'+id))
   let line=a.querySelector('.labMuted')||document.createElement('span')
-  line.className='labMuted';line.textContent=(s.seen?s.seen+' of '+(n==='grammar'?'1,764':n==='speaking'?210:n==='writing'?300:n==='vocabulary'?'1,407':500)+' practised':'Ready to start')+(s.due?' · '+s.due+' due':'')+(s.res.length?' · '+s.res.length+' to fix':'')
+  line.className='labMuted';line.textContent=(s.seen?s.seen+' of '+(n==='fieldnotes'?200:n==='grammar'?'1,764':n==='speaking'?210:n==='writing'?300:n==='vocabulary'?'1,407':500)+' practised':'Ready to start')+(s.due?' · '+s.due+' due':'')+(s.res.length?' · '+s.res.length+' to fix':'')
   a.append(line)
  }
  let s=stats()

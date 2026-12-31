@@ -86,5 +86,20 @@ for(const [file,count,rules] of [['Tense-Practice.html',500,20],['Causative-Verb
 for(const n of ['articles','prepositions','collocations','confusables','idioms','phrasal-verbs','vocabulary','critical-writing','']){
   check(fs.readFileSync('projects/english/'+(n?n+'/':'')+'index.html','utf8').includes('href="/projects/english/grammar/"'),(n||'dashboard')+' links to grammar')
 }
+{
+  const dir='projects/english/fieldnotes/'
+  const html=fs.readFileSync(dir+'index.html','utf8')
+  guide('fieldnotes',html)
+  const text=new Function(fs.readFileSync(dir+'words.js','utf8')+';return vocabulary')()
+  const groups=text.split('#').filter(Boolean).map(g=>g.trim().split('\n').slice(1))
+  const rows=groups.flat().map(line=>line.split('|'))
+  check(groups.length===10&&groups.every(g=>g.length===20),'Fieldnotes: ten topics with twenty terms each')
+  check(rows.length===200&&!duplicates(rows.map(r=>r[0]))&&rows.every(r=>r.length===4&&r.every(Boolean)&&r[3].split('+').length===2),'Fieldnotes: 200 distinct terms with pronunciation, definition and one gap')
+  new Function(fs.readFileSync(dir+'app.js','utf8'))
+  for(const n of ['','vocab','grammar','articles','prepositions','collocations','confusables','idioms','phrasal-verbs','vocabulary','vocabulary-2','vocabulary-3','critical-writing']){
+    const page=fs.readFileSync('projects/english/'+(n?n+'/':'')+'index.html','utf8')
+    check(page.includes('href="/projects/english/fieldnotes/"'),(n||'dashboard')+' links to Fieldnotes')
+  }
+}
 if(failed){console.log(`\n${failed} check(s) failed`);process.exit(1)}
 console.log('\nAll checks passed')

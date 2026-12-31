@@ -9,6 +9,7 @@ Progression: Correctness → Automaticity → Naturalness → Precision → Eloq
 | Trainer | Path | Content |
 |---|---|---|
 | Grammar practice | `projects/english/grammar/` | 70 rules and 1,764 exercises across four modules |
+| Fieldnotes · History & Archaeology | `projects/english/fieldnotes/` | 200 terms in 10 topics |
 | GRE Vocabulary | `projects/english/vocabulary/` | 500 words |
 | Prepositions | `projects/english/prepositions/` | 500 items |
 | Phrasal verbs | `projects/english/phrasal-verbs/` | 500 items |
@@ -18,6 +19,10 @@ Progression: Correctness → Automaticity → Naturalness → Precision → Eloq
 | Articles | `projects/english/articles/` | 500 items |
 | The Speaking Lab | `projects/my200/` | 210 frames, 1,050 examples, two original sentences per frame |
 | The Critical Writing Lab | `projects/english/critical-writing/` | 300 structures, 1,500 paired examples, 60 essay prompts |
+
+## Fieldnotes
+
+The subject-specific collection uses `fieldnotes-history-v1`. Its record holds attempts, review dates, bookmarks, practice days and the current round. Keep the order of `fieldnotes/words.js` stable. Its indices identify saved terms. The dashboard counts Fieldnotes attempts and reviews separately from the three GRE decks. The Fieldnotes word bank handles its own mistakes and sits outside Mixed practice.
 
 ## Architecture
 
