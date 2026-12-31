@@ -18,6 +18,8 @@ Each headword also carries four additional example sentences (five distinct sent
 
 All 500 headwords now include `links` (related forms, common collocations and usage distinctions), powering both the card reveals and the 500-word “Word families” lookup dialog. Genuine secondary and easily misread GRE trap notes now cover 117 words (up from 55), with matching trap examples and seven precision refinements (`analgesia`, `axiom`, `crescendo`, `sanguine`, `prevaricate`, `iniquity`, `metaphor`). One-tap British-English pronunciation audio (`speechSynthesis`, no external APIs) appears on Learn (word front and revealed answer) and Browse cards.
 
+A collapsible “Finish-line calculator” (`#grePlanner`, also linked from Decks) runs the exact `+1, +3, +7, +14`-day spaced-repetition simulation in the background (no chart) using daily new words, reading style, expected accuracy, mastery target, weekly schedule, skipped familiar words, an optional daily workload cap, and optional live progress from `STATE.stats`.
+
 ## Grammar practice
 
 The tense guide and Quick reference group the twelve core forms by type. Simple, Continuous, Perfect and Perfect continuous each run from present through past to future. Time and meaning and Advanced uses follow. Use `lessonGroups` to change the display sequence. Preserve the original lesson IDs for saved progress and exercise links.

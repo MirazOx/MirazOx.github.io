@@ -237,6 +237,33 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
 .word-meta .pos{margin-right:2px}
 .word-meta .speak-btn{margin-left:4px}
 .browse-card header .title-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+/* finish-line simulator calculator */
+#grePlanner{margin:10px 0}
+.pl-intro{margin:8px 0 12px !important;font-size:14.5px !important;color:var(--ink2)}
+.pl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:10px 0 12px}
+.pl-field{display:flex;flex-direction:column;gap:4px}
+.pl-field span{font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--ink2)}
+.pl-field select{width:100%;font-size:14px;min-height:40px;padding:7px 10px}
+.pl-checks{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0 14px;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.pl-check{display:inline-flex !important;align-items:center;gap:7px;margin:0 !important;font-size:14px;color:var(--ink);cursor:pointer;justify-content:flex-start !important}
+.pl-check input[type="checkbox"]{width:16px;height:16px;accent-color:var(--brand);margin:0;cursor:pointer;flex-shrink:0}
+#pl-cap{min-height:32px;padding:3px 8px;font-size:13px;border-radius:8px;width:auto}
+#pl-cap:disabled{opacity:.45;cursor:not-allowed}
+.pl-out{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.pl-hero{background:var(--brand-bg);border:1px solid var(--brand-border);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.pl-kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:4px}
+.pl-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.pl-big{font-family:var(--serif);font-size:clamp(26px,5vw,34px);font-weight:600;line-height:1.15;color:var(--ink)}
+.pl-date{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--brand)}
+.pl-sub{margin:6px 0 0 !important;font-size:13.5px !important;color:var(--ink2) !important;line-height:1.45 !important}
+.pl-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.pl-stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 11px;min-width:0}
+.pl-stat .pl-v{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--ink);line-height:1.2}
+.pl-stat .pl-l{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);margin-top:3px}
+.pl-stat .pl-d{font-size:12px;color:var(--ink2);margin-top:2px;overflow-wrap:anywhere}
+.pl-tip{margin:0 !important;font-size:13.5px !important;line-height:1.5 !important;color:var(--ink) !important;border-left:3px solid var(--brand);padding:2px 0 2px 10px}
+.pl-jump{background:none;border:0;padding:0;margin:0 0 14px;color:var(--brand);font:600 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:620px){.pl-grid{grid-template-columns:1fr}.pl-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <link rel="stylesheet" href="../lab.css?v=7"><link rel="icon" href="../gre.svg"></head>
 <body>
@@ -256,6 +283,23 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
   </header><details id="greSettings" class="grePanel"><summary>Study mode &amp; mastery</summary>
  <label>Answer format <select id="greMode"><option value="path">Guided · choose, then type</option><option value="type">Typing only · sentence</option><option value="recall">Typing only · definition</option><option value="choice">MCQ only</option><option value="word">Flashcards · self-rated</option></select></label>
  <label>Mastery target <select id="greCount"><option value="5">5 correct</option><option value="3">3 correct</option></select></label><p>Guided practice starts with recognition, then alternates definition and sentence recall. Reviews come after 1, 3, 7 and 14 days. Early practice keeps your streak unchanged. A miss restarts it. Changing the target keeps past mastery.</p></details>
+
+<details id="grePlanner" class="grePanel"><summary>Finish-line calculator</summary>
+<p class="pl-intro">Pick your pace and study habits to simulate the app's exact spaced-repetition schedule and see when you'll finish.</p>
+<div class="pl-grid">
+  <label class="pl-field"><span>New words per day</span><select id="pl-rate"><option value="5">5 new words / day</option><option value="10">10 new words / day</option><option value="15">15 new words / day</option><option value="20" selected>20 new words / day</option><option value="25">25 new words / day</option><option value="30">30 new words / day</option><option value="40">40 new words / day</option><option value="50">50 new words / day</option></select></label>
+  <label class="pl-field"><span>Reading style</span><select id="pl-pace"><option value="fast">Quick review (~30s new · ~12s review)</option><option value="balanced" selected>Balanced (~60s new · ~20s review)</option><option value="deep">Deep study (~90s new · ~30s review)</option></select></label>
+  <label class="pl-field"><span>Expected accuracy</span><select id="pl-acc"><option value="1">Perfect (100% · no misses)</option><option value="0.95">Easy (95% · brushing up)</option><option value="0.9">Strong (90% · occasional misses)</option><option value="0.85" selected>Steady (85% · typical first pass)</option><option value="0.8">Challenging (80% · many new words)</option><option value="0.7">Very tough (70% · starting fresh)</option></select></label>
+  <label class="pl-field"><span>Mastery target</span><select id="pl-goal"><option value="5" selected>5 correct (+1, +3, +7, +14 days)</option><option value="3">3 correct (+1, +3 days)</option></select></label>
+  <label class="pl-field"><span>Study schedule</span><select id="pl-days"><option value="7" selected>Every day (7 days / week)</option><option value="6">6 days / week (1 rest day)</option><option value="5">Weekdays only (5 days / week)</option></select></label>
+  <label class="pl-field"><span>Already know (“I know it”)</span><select id="pl-skip"><option value="0" selected>0 words skipped</option><option value="50">~50 words skipped</option><option value="100">~100 words skipped</option><option value="150">~150 words skipped</option><option value="200">~200 words skipped</option><option value="250">~250 words skipped</option></select></label>
+</div>
+<div class="pl-checks">
+  <label class="pl-check"><input type="checkbox" id="pl-cap-on"><span>Cap daily workload at</span><select id="pl-cap" aria-label="Daily workload cap" disabled><option value="40">40 items</option><option value="60" selected>60 items</option><option value="80">80 items</option><option value="100">100 items</option><option value="120">120 items</option></select></label>
+  <label class="pl-check"><input type="checkbox" id="pl-progress"><span>Start from my current progress</span></label>
+</div>
+<div class="pl-out" id="pl-out" aria-live="polite"></div>
+</details>
 
 <details class="grePanel labGuide" id="guide"><summary>How to get the most out of this trainer</summary>
 <ol><li>Read the clue and commit to an answer before you ask for help. In Guided mode you choose first, then type the word from its definition or inside a sentence.</li><li>When you miss a word, read its example sentences and memory hook aloud and work out why your answer did not fit. Then write the sentence suggested under “Your turn”.</li><li>Open Word families to look up related forms, common partners and usage notes across all 500 words instead of relying on a one-word translation.</li></ol>
@@ -329,6 +373,7 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
       <div class="stat"><div class="n" id="s-acc">—</div><div class="l">Accuracy</div></div>
       <div class="stat"><div class="n" id="s-err">0</div><div class="l">Total Errors</div></div>
     </div>
+    <button type="button" class="pl-jump" id="pl-jump">Estimate your finish line →</button>
     
     <div class="deck" data-deck>
       <h3><span>[ NEMESIS ] <span class="c">Wrong 4+ times</span></span><span class="c" id="d-nem-c">0</span></h3>
@@ -2179,6 +2224,191 @@ function vShowTimer(){ const bar=el('timerBar'); if(bar) bar.hidden=!vTimer.on; 
 if(el('btn-timer')) el('btn-timer').onclick=()=>{ vTimer.on=!vTimer.on; if(vTimer.on) vTimer.run=true; vShowTimer(); };
 if(el('timerPause')) el('timerPause').onclick=()=>{ vTimer.run=!vTimer.run; const bar=el('timerBar'); if(bar) bar.classList.toggle('paused',!vTimer.run); el('timerPause').textContent=vTimer.run?'Pause':'Resume'; };
 if(el('timerReset')) el('timerReset').onclick=()=>{ vTimer.sec=0; const n=el('timerNum'); if(n) n.textContent='00:00'; };
+
+/* ---------- finish-line simulation calculator (runs silently, no chart) ---------- */
+function plRng(seed){
+  let a=seed>>>0;
+  return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+}
+function plSimOnce(cfg, seed){
+  const intervals=[1,3,7,14], rand=plRng(seed);
+  const startDow=new Date().getDay(); // 0 Sun .. 6 Sat
+  const isStudyDay=d=>{
+    if(cfg.daysPerWeek===7)return true;
+    const dow=(startDow+d-1)%7;
+    if(cfg.daysPerWeek===6)return dow!==0; // rest Sun
+    return dow!==0&&dow!==6; // weekdays only
+  };
+  // Build word states: {s, due, done} or null (unseen queue)
+  const active=[];
+  let unseen=0, alreadyDone=0;
+  if(cfg.useProgress){
+    const now=Date.now();
+    for(let i=0;i<N;i++){
+      const s=STATE.stats[i];
+      if(s&&(s.mastered||s.known)){alreadyDone++;continue;}
+      if(s&&s.seen>0){
+        const dLeft=s.due?Math.max(1,Math.ceil((s.due-now)/86400000)):1;
+        const streak=Math.min(s.streak||0,cfg.goal-1);
+        active.push({s:streak,due:dLeft,done:false});
+      }else unseen++;
+    }
+  }else{
+    unseen=N;
+  }
+  const skipped=Math.min(unseen,cfg.skip);
+  unseen-=skipped;
+  const totalTrack=active.length+unseen;
+  if(totalTrack===0){
+    return {doneDay:0,firstPassDay:0,m90Day:0,peak:0,avgItems:0,avgMin:0,peakMin:0,totalAttempts:0,activeRemaining:0,alreadyDone,skipped,studyDays:0};
+  }
+  const target90=Math.ceil(totalTrack*0.9);
+  const queue=Array.from({length:unseen},()=>null);
+  let words=active.concat(queue), nextNew=active.length;
+  let day=0, studyDays=0, totalAttempts=0, totalSec=0, peak=0, peakSec=0, firstPassDay=unseen===0?0:null, m90Day=null;
+  let doneCount=0;
+  const maxDays=1500;
+  while(doneCount<totalTrack&&day<maxDays){
+    day++;
+    if(!isStudyDay(day))continue;
+    studyDays++;
+    const due=[];
+    for(let i=0;i<nextNew;i++){
+      const w=words[i];
+      if(!w.done&&w.due<=day)due.push(i);
+    }
+    // Fisher-Yates shuffle so overdue order stays fair
+    for(let k=due.length-1;k>0;k--){const j=Math.floor(rand()*(k+1));const tmp=due[k];due[k]=due[j];due[j]=tmp;}
+    let itemsToday=0, secToday=0;
+    const revLimit=cfg.cap?Math.min(due.length,cfg.cap):due.length;
+    for(let k=0;k<revLimit;k++){
+      const w=words[due[k]];
+      itemsToday++; totalAttempts++; secToday+=cfg.revSec;
+      if(rand()<cfg.acc){
+        w.s++;
+        if(w.s>=cfg.goal){w.done=true;doneCount++;}
+        else w.due=day+intervals[w.s-1];
+      }else{
+        w.s=0; w.due=day+1;
+      }
+    }
+    const newRoom=cfg.cap?Math.max(0,Math.min(cfg.rate,cfg.cap-itemsToday)):cfg.rate;
+    const takeNew=Math.min(newRoom,totalTrack-nextNew);
+    for(let k=0;k<takeNew;k++){
+      const i=nextNew++;
+      itemsToday++; totalAttempts++; secToday+=cfg.newSec;
+      if(rand()<cfg.acc){
+        const done=cfg.goal<=1;
+        words[i]={s:1,due:done?999999:day+intervals[0],done};
+        if(done)doneCount++;
+      }else{
+        words[i]={s:0,due:day+1,done:false};
+      }
+    }
+    totalSec+=secToday;
+    if(itemsToday>peak)peak=itemsToday;
+    if(secToday>peakSec)peakSec=secToday;
+    if(firstPassDay===null&&nextNew>=totalTrack)firstPassDay=day;
+    if(m90Day===null&&doneCount>=target90)m90Day=day;
+  }
+  return {
+    doneDay:day,
+    firstPassDay:firstPassDay??day,
+    m90Day:m90Day??day,
+    peak,
+    avgItems:studyDays?totalAttempts/studyDays:0,
+    avgMin:studyDays?(totalSec/studyDays)/60:0,
+    peakMin:peakSec/60,
+    totalAttempts,
+    activeRemaining:totalTrack,
+    alreadyDone,
+    skipped,
+    studyDays,
+    cappedOut:day>=maxDays
+  };
+}
+function plDate(days){
+  const d=new Date(Date.now()+days*86400000);
+  return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+}
+function plDur(days){
+  if(days<=0)return 'Today';
+  if(days<45)return days+' day'+(days===1?'':'s');
+  const m=Math.round(days/3.04)/10;
+  return days+' days (~'+m.toFixed(m%1===0?0:1)+' mo)';
+}
+function plMedian(arr){const s=arr.slice().sort((a,b)=>a-b);return s[Math.floor(s.length/2)];}
+function runPlanner(){
+  const box=el('pl-out');
+  if(!box)return;
+  const paceMap={fast:{newSec:30,revSec:12},balanced:{newSec:60,revSec:20},deep:{newSec:90,revSec:30}};
+  const pace=paceMap[el('pl-pace').value]||paceMap.balanced;
+  const capOn=el('pl-cap-on').checked;
+  el('pl-cap').disabled=!capOn;
+  const cfg={
+    rate:Number(el('pl-rate').value)||20,
+    newSec:pace.newSec,
+    revSec:pace.revSec,
+    acc:Number(el('pl-acc').value)||0.85,
+    goal:Number(el('pl-goal').value)||5,
+    daysPerWeek:Number(el('pl-days').value)||7,
+    skip:Number(el('pl-skip').value)||0,
+    cap:capOn?Number(el('pl-cap').value)||60:null,
+    useProgress:el('pl-progress').checked
+  };
+  const runs=cfg.acc>=1?[plSimOnce(cfg,1)]:Array.from({length:15},(_,k)=>plSimOnce(cfg,101+k*37));
+  const sortedDone=runs.map(r=>r.doneDay).sort((a,b)=>a-b);
+  const doneMed=sortedDone[Math.floor(sortedDone.length/2)];
+  const doneLo=sortedDone[Math.floor(sortedDone.length*0.15)];
+  const doneHi=sortedDone[Math.min(sortedDone.length-1,Math.floor(sortedDone.length*0.85))];
+  const fpMed=plMedian(runs.map(r=>r.firstPassDay));
+  const m90Med=plMedian(runs.map(r=>r.m90Day));
+  const peakMed=Math.round(plMedian(runs.map(r=>r.peak)));
+  const peakMinMed=Math.round(plMedian(runs.map(r=>r.peakMin)));
+  const avgItemsMed=Math.round(plMedian(runs.map(r=>r.avgItems)));
+  const avgMinMed=Math.max(1,Math.round(plMedian(runs.map(r=>r.avgMin))));
+  const totalMed=Math.round(plMedian(runs.map(r=>r.totalAttempts)));
+  const r0=runs[0];
+  if(r0.activeRemaining===0){
+    box.innerHTML='<div class="pl-hero"><span class="pl-kicker">All set</span><div class="pl-main"><span class="pl-big">0 words left</span></div><p class="pl-sub">Every word is either already mastered, known or skipped under these settings.</p></div>';
+    return;
+  }
+  const rangeLine=r0.cappedOut
+    ?'At this pace and accuracy, reaching 100% takes more than four years. Raise your daily cap, lower the target to 3 correct, or use Error Log focus.'
+    :cfg.acc>=1
+      ?'Exact best-case estimate with zero misses across '+r0.activeRemaining+' active words.'
+      :'Likely finish window: '+doneLo+'–'+doneHi+' days ('+plDate(doneLo)+' – '+plDate(doneHi)+') across '+r0.activeRemaining+' active words.';
+  const tips=[];
+  if(r0.alreadyDone>0)tips.push('Starts from your live progress ('+r0.alreadyDone+' already mastered or known).');
+  if(!capOn&&peakMed>90)tips.push('Your busiest stretch hits ~'+peakMed+' items/day (~'+peakMinMed+' min). Tick "Cap daily workload" at 60–80 items to keep sessions steady.');
+  else if(cfg.goal===5&&doneMed-m90Med>25&&!r0.cappedOut)tips.push('Notice the gap between 90% (Day '+m90Med+') and 100% (Day '+doneMed+'): a few stubborn words resetting from streak 4 to 0 stretch the tail. Use Error Log focus once past 90%.');
+  else if(cfg.goal===3)tips.push('The 3-correct target finishes much faster (+1 and +3 days per word). You can switch to it in Study mode & mastery above.');
+  else tips.push('Due reviews are prioritised first each day; new words fill the remaining space.');
+  box.innerHTML='<div class="pl-hero"><span class="pl-kicker">Estimated finish line · '+cfg.goal+'-correct target</span><div class="pl-main"><span class="pl-big">'+(r0.cappedOut?'4+ years':(cfg.acc<1?'~':'')+plDur(doneMed))+'</span>'+(r0.cappedOut?'':'<span class="pl-date">'+plDate(doneMed)+'</span>')+'</div><p class="pl-sub">'+esc(rangeLine)+'</p></div>'
+    +'<div class="pl-stats">'
+      +'<div class="pl-stat"><div class="pl-v">'+(fpMed===0?'Done':'Day '+fpMed)+'</div><div class="pl-l">First pass done</div><div class="pl-d">'+(fpMed===0?'All words seen':plDate(fpMed))+'</div></div>'
+      +'<div class="pl-stat"><div class="pl-v">Day '+m90Med+'</div><div class="pl-l">90% mastered</div><div class="pl-d">'+plDate(m90Med)+'</div></div>'
+      +'<div class="pl-stat"><div class="pl-v">~'+peakMed+' / day</div><div class="pl-l">Peak workload</div><div class="pl-d">~'+peakMinMed+' min on busiest day</div></div>'
+      +'<div class="pl-stat"><div class="pl-v">~'+avgMinMed+' min</div><div class="pl-l">Avg session</div><div class="pl-d">~'+avgItemsMed+'/day · '+totalMed.toLocaleString()+' total</div></div>'
+    +'</div>'
+    +'<p class="pl-tip">'+esc(tips.join(' '))+'</p>';
+}
+const plannerEl=el('grePlanner');
+if(plannerEl){
+  let plSynced=false;
+  plannerEl.addEventListener('toggle',()=>{
+    if(!plannerEl.open)return;
+    if(!plSynced){el('pl-goal').value=String(goal());plSynced=true;}
+    runPlanner();
+  });
+  ['pl-rate','pl-pace','pl-acc','pl-goal','pl-days','pl-skip','pl-cap-on','pl-cap','pl-progress'].forEach(id=>{
+    const node=el(id); if(node)node.addEventListener('change',runPlanner);
+  });
+}
+if(el('pl-jump'))el('pl-jump').onclick=()=>{
+  const p=el('grePlanner'); if(!p)return;
+  p.open=true; p.scrollIntoView({behavior:'smooth',block:'start'});
+};
 
 // Boot
 (async function(){ load(); syncFormat();loadNext(); updateProg(); })();
