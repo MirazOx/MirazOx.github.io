@@ -306,7 +306,7 @@ const example=w=>'<p class="example">“'+line(w)+'”</p>'
 function header(){
  const n=due().length
  const nav=[['learn','Learn'],['reviews','Reviews'+(n?' ('+n+')':'')],['bank','Word bank'],['explore','Exploration'],['progress','Progress']]
- $('#head').innerHTML='<a class="brand" href="../vocab/" aria-label="Fieldnotes · Back to Vocabulary">'+icon('temple')+'Fieldnotes</a>'+
+ $('#head').innerHTML='<a class="brand" href="../vocab/" aria-label="Fieldnotes · Back to Vocabulary"><img src="../lab.svg?v=2" width="70" height="24" alt="">Fieldnotes</a>'+
  '<nav aria-label="Main">'+nav.map(([p,t])=>btn('nav:'+p,t,p===page?'on':'','',p===page?'aria-current="page"':'')).join('')+'</nav>'+
  '<div class="tools"><span class="streak">'+icon('flame')+streak()+' day'+(streak()===1?'':'s')+'</span><span class="divider"></span>'+btn('settings',icon('settings'),'icon','Settings')+'</div>'
  $('#sub').innerHTML=icon('book')+'500 terms <span class="dot"></span>14 topics <span class="dot"></span>'+batchCount()+' batches'

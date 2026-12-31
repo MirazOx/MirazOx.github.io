@@ -2,6 +2,10 @@
 
 Last updated: 1 January 2027
 
+## The English Lab navigation and logo
+
+The single English Lab listing in Projects leads to ten dashboard cards. The Speaking Lab is inside The English Lab. History & Archaeology is inside Vocabulary. Vocabulary includes all 2,337 distinct terms and their reviews. The TEL wordmark is shared by the hubs, trainers and grammar modules. Speaking Lab cache v12 includes it.
+
 ## Random Fieldnotes batches
 
 Each new batch draws up to ten distinct terms at random from the full remaining pool. Completed and credited terms stay out. Saved batches retain their words on reload and through all three stages. Word bank stays alphabetical for lookup.
@@ -24,9 +28,9 @@ The IELTS header now features Cambridge. Oxford and Walden Pond remain on the da
 
 ## Fieldnotes · History & Archaeology
 
-The Vocabulary hub and dashboard show 500 terms. Fieldnotes now has 50 ten-word batches, 14 topics and 3,500 contexts. Finish flashcards, quiz and typing in order. Missed terms return the following day. Scheduled recall is due on days 3, 7, 14 and 30. Exploration unlocks at 50 completed batches. Backups retain previous practice history, bookmarks and streak days.
+The Vocabulary hub shows 500 History & Archaeology terms. Fieldnotes now has 50 ten-word batches, 14 topics and 3,500 contexts. Finish flashcards, quiz and typing in order. Missed terms return the following day. Scheduled recall is due on days 3, 7, 14 and 30. Exploration unlocks at 50 completed batches. Backups retain previous practice history, bookmarks and streak days.
 
-Trainer controls and backgrounds now use individual palettes across GRE, IELTS, vocabulary, writing, speaking and grammar. Fieldnotes uses bronze and parchment. The Speaking Lab cache is v11.
+Trainer controls and backgrounds now use individual palettes across GRE, IELTS, vocabulary, writing, speaking and grammar. Fieldnotes uses bronze and parchment. The Speaking Lab cache is v12.
 
 ## Illustrated covers
 

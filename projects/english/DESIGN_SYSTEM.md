@@ -19,6 +19,7 @@ Type: Lora for headings and question sentences, DM Sans for everything else. The
 
 ## Components
 
+- `lab.svg` is the red TEL wordmark. Keep its 116 × 40 aspect ratio. Use `tel-icon.svg` for the square favicon.
 - `.lab-nav`, `.lab-brand`, `.switch`: top bar, logo and "All trainers" menu.
 - `.motif` with `.m0` to `.m7`: illustrations from `atlas.webp`.
 - `.trainer` inside `.gallery`: dashboard cards.

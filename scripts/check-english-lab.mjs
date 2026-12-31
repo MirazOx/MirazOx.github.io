@@ -118,7 +118,14 @@ for(const n of ['articles','prepositions','collocations','confusables','idioms',
   check(batches.length===50&&batches.every(b=>b.length===10)&&!duplicates(batches.flat())&&batches.flat().every(id=>words[id]),'Fieldnotes: 50 complete batches')
   check(readings.length>=4&&readings.every(r=>r.qs.length===3&&r.text.join(' ').split(/\s+/).length>=150),'Fieldnotes: reading comprehension')
   new Function(fs.readFileSync(dir+'app.js','utf8'))
-  for(const n of ['','vocab','grammar','articles','prepositions','collocations','confusables','idioms','phrasal-verbs','vocabulary','vocabulary-2','vocabulary-3','critical-writing']){
+  const dashboard=fs.readFileSync('projects/english/index.html','utf8')
+  const projects=fs.readFileSync('interventions/index.html','utf8')
+  check(!dashboard.includes('data-key="fieldnotes"')&&dashboard.includes('href="/projects/english/vocab/"'),'Dashboard groups Fieldnotes under Vocabulary')
+  check(!projects.includes('href="/projects/my200/"')&&projects.includes('href="/projects/english/"')&&dashboard.includes('href="/projects/my200/"'),'Projects groups Speaking under The English Lab')
+  const lab='projects/english/'
+  const pages=['index.html',...fs.readdirSync(lab).map(d=>d+'/index.html').filter(f=>fs.existsSync(lab+f)),...fs.readdirSync(lab+'grammar').filter(f=>f.endsWith('.html')&&f!=='index.html').map(f=>'grammar/'+f),'../my200/index.html']
+  check(pages.every(f=>fs.readFileSync(lab+f,'utf8').includes('lab.svg?v=2')),'TEL mark on all '+pages.length+' English Lab pages')
+  for(const n of ['vocab','grammar','articles','prepositions','collocations','confusables','idioms','phrasal-verbs','vocabulary','vocabulary-2','vocabulary-3','critical-writing']){
     const page=fs.readFileSync('projects/english/'+(n?n+'/':'')+'index.html','utf8')
     check(page.includes('href="/projects/english/fieldnotes/"'),(n||'dashboard')+' links to Fieldnotes')
   }

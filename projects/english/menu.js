@@ -112,11 +112,6 @@ function status(n){
  }
  const saved=read(keys[n]),res=[]
  const now=Date.now()
- if(n==='fieldnotes'){
-   const rows=Object.values(saved.stats||{}).filter(s=>s.tries)
-   const credited=[...(window.WordCredit?.forField().keys()||[])].filter(i=>!saved.stats?.[i]?.tries).length
-   return {seen:rows.length+credited,due:rows.filter(s=>!s.known&&s.due&&s.due<=now).length,res}
- }
  if(n==='writing'){
    const today=Math.floor((now-new Date().getTimezoneOffset()*60000)/86400000)
    const items=Object.values(saved.progress||{})
@@ -145,6 +140,27 @@ function excludedVocabulary(){
    return [n,ids]
  }))
 }
+function vocabularyStatus(){
+ const summary={seen:0,due:0,res:[]}
+ const history=read(keys.fieldnotes)
+ const rows=history.version===2?history.stats||{}:{}
+ const counted=new Set()
+ for(const name of src.filter(isVocabDeck)){
+   const deck=status(name),key=keys[name],stats=read(key).stats||{}
+   summary.seen+=deck.seen
+   summary.due+=deck.due
+   summary.res.push(...deck.res.map(id=>name+'/'+id))
+   // A completed shared term is already credited in its exam deck.
+   for(const [field,id] of window.WordCredit?.decks[key]?.pairs||[]){
+     if(rows[field]?.done||stats[id]?.seen)counted.add(field)
+   }
+ }
+ for(const [id,row] of Object.entries(rows)){
+   if((row.seen||row.tries||row.done)&&!counted.has(+id))summary.seen++
+   if(!row.known&&row.due&&row.due<=Date.now())summary.due++
+ }
+ return summary
+}
 function dashboard(){
  if(page)return
  const excluded=excludedVocabulary()
@@ -152,11 +168,10 @@ function dashboard(){
  for(const n in keys){
   if(n==='vocabulary-2'||n==='vocabulary-3'||n==='ielts-vocabulary')continue
   const a=q('[data-key="'+n+'"]');if(!a)continue
-  let s=status(n);
-  if(n==='vocabulary'){const s2=status('vocabulary-2'),s3=status('vocabulary-3'),si=status('ielts-vocabulary');s={seen:s.seen+s2.seen+s3.seen+si.seen,due:s.due+s2.due+s3.due+si.due,res:[...s.res,...s2.res,...s3.res,...si.res]};}
-  due+=s.due;s.res.forEach(id=>err.add(n+'/'+id))
+  const s=n==='vocabulary'?vocabularyStatus():status(n)
+  due+=s.due;s.res.forEach(id=>err.add(n==='vocabulary'?id:n+'/'+id))
   let line=a.querySelector('.labMuted')||document.createElement('span')
-  const total={fieldnotes:500,grammar:1764,speaking:210,writing:300,vocabulary:1947}[n]||500
+  const total={grammar:1764,speaking:210,writing:300,vocabulary:2337}[n]||500
   const progress=s.seen.toLocaleString('en-GB')+' / '+total.toLocaleString('en-GB')
   const extras=(s.due?' · '+s.due+'\u00a0due':'')+(s.res.length?' · '+s.res.length+'\u00a0to\u00a0fix':'')
   line.className='labMuted'
