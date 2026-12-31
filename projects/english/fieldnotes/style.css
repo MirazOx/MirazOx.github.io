@@ -49,7 +49,7 @@ main{width:min(880px,90%);margin:32px auto 54px}
 .select>svg{position:absolute;pointer-events:none;left:14px;width:18px}
 .select>svg:last-child{left:auto;right:12px;width:16px}
 select,.outline,input{border:1px solid #d8dbd2;border-radius:9px;background:#fffefa;height:44px}
-select{appearance:none;padding:0 35px 0 41px;width:100%;font-size:.92rem;font-weight:500;text-overflow:ellipsis}
+select{-webkit-appearance:none;appearance:none;padding:0 35px 0 41px;width:100%;font-size:.92rem;font-weight:500;text-overflow:ellipsis}
 .filters .select{width:168px}
 .outline{padding:0 16px}
 .outline.icon{width:44px;padding:0}
