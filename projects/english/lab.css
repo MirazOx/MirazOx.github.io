@@ -127,6 +127,39 @@ input.blank{max-width:95%}
   }
   .hub .landscape {min-height:clamp(222px,21vw,278px);padding:clamp(26px,3vw,36px) 4%}
   .hub .landscape h1 {font-size:clamp(38px,4vw,55px)}
+  /* Dashboard hero 5-scene slideshow */
+  .hub .landscape.hero-show {position:relative;overflow:hidden;isolation:isolate;background:var(--wash)}
+  .hero-slides {position:absolute;inset:0;z-index:0}
+  .hero-slide {
+    position:absolute;inset:0;opacity:0;pointer-events:none;
+    transition:opacity 1.1s ease;
+    background:linear-gradient(94deg,var(--slide-wash,var(--wash)) 2%,color-mix(in srgb,var(--slide-wash,var(--wash)) 92%,transparent) 34%,transparent 70%),
+               var(--slide-img) 81% 50% / cover no-repeat var(--slide-wash,var(--wash));
+  }
+  .hero-slide.is-active {opacity:1}
+  .hero-fg {position:relative;z-index:2;color:var(--active-title,var(--title))}
+  .hero-dots {position:absolute;z-index:3;right:16px;bottom:14px;display:flex;gap:7px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.68);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(18,46,57,.1)}
+  .hero-dots button {width:8px;height:8px;padding:0;border:0;border-radius:999px;background:rgba(18,46,57,.3);cursor:pointer;transition:width .25s ease,background .25s ease}
+  .hero-dots button[aria-selected="true"] {width:20px;background:#104e40}
+  :root[data-theme=dark] .hero-slide {
+    background:linear-gradient(94deg,var(--card) 2%,color-mix(in srgb,var(--card) 92%,transparent) 36%,rgba(7,23,37,.28) 72%),
+               var(--slide-img) 81% 50% / cover no-repeat var(--card);
+  }
+  :root[data-theme=dark] .hero-fg {color:#edf4f0}
+  :root[data-theme=dark] .hero-dots {background:rgba(16,30,27,.72);border-color:rgba(255,255,255,.16)}
+  :root[data-theme=dark] .hero-dots button {background:rgba(255,255,255,.35)}
+  :root[data-theme=dark] .hero-dots button[aria-selected="true"] {background:#a0e0c5}
+  @media (prefers-color-scheme:dark) {
+    :root:not([data-theme=light]) .hero-slide {
+      background:linear-gradient(94deg,var(--card) 2%,color-mix(in srgb,var(--card) 92%,transparent) 36%,rgba(7,23,37,.28) 72%),
+                 var(--slide-img) 81% 50% / cover no-repeat var(--card);
+    }
+    :root:not([data-theme=light]) .hero-fg {color:#edf4f0}
+    :root:not([data-theme=light]) .hero-dots {background:rgba(16,30,27,.72);border-color:rgba(255,255,255,.16)}
+    :root:not([data-theme=light]) .hero-dots button {background:rgba(255,255,255,.35)}
+    :root:not([data-theme=light]) .hero-dots button[aria-selected="true"] {background:#a0e0c5}
+  }
+  @media (prefers-reduced-motion:reduce) {.hero-slide,.hero-fg,.hero-dots button {transition:none}}
   /* Hubs keep the live progress summary and full description outside the art. */
   main.wrap>.intro {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;padding:23px 0 28px}
   main.wrap>.intro>div:first-child {display:contents}
@@ -169,5 +202,9 @@ input.blank{max-width:95%}
     .hub .landscape {min-height:212px;padding:23px 5%;background-position:center,69% center}
     .hub .landscape h1 {font-size:clamp(29px,6vw,39px)}
     .hub #resume {max-width:90%;text-wrap:balance}
+    .hero-slide {background-position:center,72% center}
+    .hero-dots {right:10px;bottom:10px;padding:5px 8px;gap:6px}
+    .hero-dots button {width:7px;height:7px}
+    .hero-dots button[aria-selected="true"] {width:16px}
   }
 }

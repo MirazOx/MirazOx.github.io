@@ -4,10 +4,26 @@
 <meta name="description" content="Practise English with 6,911 grammar and vocabulary exercises, 210 speaking patterns and 300 academic writing structures.">
 <link rel="canonical" href="https://mirazhossain.com/projects/english/">
 <meta property="og:title" content="The English Lab"><meta property="og:image" content="https://mirazhossain.com/projects/my200/walden.webp">
-<link rel="icon" href="lab.svg"><link rel="stylesheet" href="lab.css?v=9">
+<link rel="icon" href="lab.svg"><link rel="stylesheet" href="lab.css?v=10">
 <script>try{const theme=localStorage.getItem('english-lab-theme')||localStorage.getItem('miraz-theme');if(theme)document.documentElement.dataset.theme=theme}catch{}</script></head>
 <body class="hub"><div class="shell"><nav class="lab-nav" aria-label="English Lab"><a class="lab-brand" href="/projects/english/"><i class="motif m0" aria-hidden="true"></i>The English Lab</a><button id="theme" type="button">Dark mode</button></nav>
-<main><section class="landscape"><h1>What will you<br>practise today?</h1><a id="resume" href="vocab/">Start with Vocabulary</a></section>
+<main><section class="landscape hero-show" id="heroShow" aria-label="Featured scenes">
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-slide is-active" style="--slide-img:url(covers/english.webp);--slide-wash:#edf8f0;--slide-title:#114635" data-label="Oxford"></div>
+    <div class="hero-slide" style="--slide-img:url(../my200/walden.webp);--slide-wash:#e4ecdb;--slide-title:#143e31" data-label="Walden Pond"></div>
+    <div class="hero-slide" style="--slide-img:url(covers/vocab.webp);--slide-wash:#e6f6f5;--slide-title:#134c56" data-label="Reading Library"></div>
+    <div class="hero-slide" style="--slide-img:url(fieldnotes/forum.webp);--slide-wash:#f6eddc;--slide-title:#3b2615" data-label="Roman Forum"></div>
+    <div class="hero-slide" style="--slide-img:url(covers/grammar.webp);--slide-wash:#ecf7ef;--slide-title:#165345" data-label="Cloister Garden"></div>
+  </div>
+  <div class="hero-fg"><h1>What will you<br>practise today?</h1><a id="resume" href="vocab/">Start with Vocabulary</a></div>
+  <div class="hero-dots" role="tablist" aria-label="Choose scene">
+    <button type="button" role="tab" aria-selected="true" aria-label="Oxford" title="Oxford" data-slide="0"></button>
+    <button type="button" role="tab" aria-selected="false" aria-label="Walden Pond" title="Walden Pond" data-slide="1"></button>
+    <button type="button" role="tab" aria-selected="false" aria-label="Reading Library" title="Reading Library" data-slide="2"></button>
+    <button type="button" role="tab" aria-selected="false" aria-label="Roman Forum" title="Roman Forum" data-slide="3"></button>
+    <button type="button" role="tab" aria-selected="false" aria-label="Cloister Garden" title="Cloister Garden" data-slide="4"></button>
+  </div>
+</section>
 <section class="daily" aria-label="Daily practice"><div><strong>Today’s practice</strong><p id="dailyText">Your progress stays in this browser.</p></div><div class="labFlex"><button class="labCTA" data-lab="mix">Mixed practice</button><button class="toolBtn" data-lab="errors">My errors</button><button class="toolBtn" data-lab="reports">Reported items</button></div></section>
 <div class="section-title"><h2>All trainers</h2><span>6,911 exercises &nbsp;·&nbsp; 210 speaking patterns &nbsp;·&nbsp; 300 writing structures</span></div>
 <section class="gallery" aria-label="Choose a trainer"><a data-key="writing" class="trainer" href="/projects/english/critical-writing/"><img src="critical-writing/pen.webp" alt="" class="motif" style="object-fit:contain;background:none;mix-blend-mode:normal;box-shadow:none"><h3>The Critical Writing Lab</h3><p>Revise sentences and build arguments, paragraphs and essays.</p></a>
@@ -34,4 +50,34 @@ const theme=document.querySelector('#theme'),root=document.documentElement;
 function themeLabel(){const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;theme.textContent=dark?'Light mode':'Dark mode';return dark}
 themeLabel();theme.onclick=()=>{root.dataset.theme=themeLabel()?'light':'dark';themeLabel();try{localStorage.setItem('english-lab-theme',root.dataset.theme)}catch{}};
 addEventListener('pageshow',()=>{try{const match=[...document.querySelectorAll('.trainer')].find(a=>a.dataset.key===localStorage.getItem('english-lab-last'));if(match){const resume=document.querySelector('#resume');resume.href=match.href;resume.textContent='Return to '+match.querySelector('h3').textContent}}catch{}})
+;(()=>{
+  const box=document.querySelector('#heroShow');if(!box)return;
+  const slides=[...box.querySelectorAll('.hero-slide')];
+  const dots=[...box.querySelectorAll('.hero-dots button')];
+  const n=slides.length;
+  let cur=0;
+  try{
+    const prev=Number(localStorage.getItem('english-lab-hero-idx'));
+    cur=Number.isFinite(prev)&&prev>=0?(prev+1)%n:0;
+    localStorage.setItem('english-lab-hero-idx',String(cur));
+  }catch{}
+  const paint=i=>{
+    cur=(i+n)%n;
+    slides.forEach((s,k)=>s.classList.toggle('is-active',k===cur));
+    dots.forEach((d,k)=>d.setAttribute('aria-selected',k===cur?'true':'false'));
+    const title=slides[cur].style.getPropertyValue('--slide-title');
+    if(title)box.style.setProperty('--active-title',title);
+  };
+  paint(cur);
+  let timer=null, paused=false;
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const start=()=>{if(reduced||timer)return;timer=setInterval(()=>{if(!paused&&!document.hidden)paint(cur+1)},5500)};
+  const restart=()=>{if(timer){clearInterval(timer);timer=null}start()};
+  dots.forEach(d=>d.onclick=()=>{paint(Number(d.dataset.slide));restart()});
+  box.addEventListener('pointerenter',()=>paused=true);
+  box.addEventListener('pointerleave',()=>paused=false);
+  box.addEventListener('focusin',()=>paused=true);
+  box.addEventListener('focusout',()=>paused=false);
+  start();
+})();
 </script><script src="menu.js?v=15" data-subject=""></script></body></html>
