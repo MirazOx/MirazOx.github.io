@@ -238,8 +238,21 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
 .word-meta .speak-btn{margin-left:4px}
 .browse-card header .title-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 /* finish-line simulator calculator */
-#grePlanner{margin:10px 0}
-.pl-intro{margin:8px 0 12px !important;font-size:14.5px !important;color:var(--ink2)}
+#dlgPlanner,#dlgSettings{padding:22px 24px}
+#dlgSettings .dlg-sec{padding:12px 0;border-bottom:1px solid var(--line)}
+#dlgSettings .dlg-sec:last-child{border-bottom:0;padding-bottom:0}
+#dlgSettings label.dlg-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0;font-size:15px}
+#dlgSettings label.dlg-row select{font:600 14px/1.35 var(--sans);min-height:40px;padding:7px 11px;border-radius:10px;border:1px solid var(--line);color:var(--brand);background:var(--card);max-width:100%}
+#dlgSettings .dlg-note{font-size:13.5px;line-height:1.5;color:var(--ink2);margin:8px 0 0}
+#dlgSettings .labGuide{border:0;padding:0;margin:0;background:transparent;border-radius:0}
+#dlgSettings .labGuide summary{font-size:15px;padding:4px 0}
+.dlg-links{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:8px}
+.dlg-link{background:none;border:0;padding:4px 0;color:var(--brand);font:600 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.decks-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px}
+.decks-links .pl-jump{margin:0}
+.hdrbtns{gap:6px;flex-wrap:nowrap}
+@media(max-width:620px){.hdrbtns .ghost{padding:6px 9px;font-size:13.5px;min-height:38px;flex:1 1 0;text-align:center}}
+.pl-intro{margin:0 0 12px !important;font-size:14px !important;color:var(--ink2)}
 .pl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:10px 0 12px}
 .pl-field{display:flex;flex-direction:column;gap:4px}
 .pl-field span{font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--ink2)}
@@ -276,38 +289,54 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
   </div>
 
   <header class="top"><div class="lab-heading"><i aria-hidden="true" class="motif m0"></i><div><div class="eyebrow">500 words</div><h1>GRE Vocabulary</h1></div></div><div class="hdrbtns">
-      <button class="ghost" id="btn-theme">Dark mode</button>
       <button class="ghost" id="btn-timer" aria-pressed="false">Timer</button>
-      <button class="ghost" id="btn-mode" onclick="document.getElementById('greSettings').open=!document.getElementById('greSettings').open">Settings</button>
+      <button class="ghost" id="btn-plan">Plan</button>
+      <button class="ghost" id="btn-settings">Settings</button>
+      <button class="ghost" id="btn-theme" aria-label="Toggle dark mode">Dark</button>
     </div>
-  </header><details id="greSettings" class="grePanel"><summary>Study mode &amp; mastery</summary>
- <label>Answer format <select id="greMode"><option value="path">Guided · choose, then type</option><option value="type">Typing only · sentence</option><option value="recall">Typing only · definition</option><option value="choice">MCQ only</option><option value="word">Flashcards · self-rated</option></select></label>
- <label>Mastery target <select id="greCount"><option value="5">5 correct</option><option value="3">3 correct</option></select></label><p>Guided practice starts with recognition, then alternates definition and sentence recall. Reviews come after 1, 3, 7 and 14 days. Early practice keeps your streak unchanged. A miss restarts it. Changing the target keeps past mastery.</p></details>
+  </header>
 
-<details id="grePlanner" class="grePanel"><summary>Finish-line calculator</summary>
-<p class="pl-intro">Pick your pace and study habits to simulate the app's exact spaced-repetition schedule and see when you'll finish.</p>
-<div class="pl-grid">
-  <label class="pl-field"><span>New words per day</span><select id="pl-rate"><option value="5">5 new words / day</option><option value="10">10 new words / day</option><option value="15">15 new words / day</option><option value="20" selected>20 new words / day</option><option value="25">25 new words / day</option><option value="30">30 new words / day</option><option value="40">40 new words / day</option><option value="50">50 new words / day</option></select></label>
-  <label class="pl-field"><span>Reading style</span><select id="pl-pace"><option value="fast">Quick review (~30s new · ~12s review)</option><option value="balanced" selected>Balanced (~60s new · ~20s review)</option><option value="deep">Deep study (~90s new · ~30s review)</option></select></label>
-  <label class="pl-field"><span>Expected accuracy</span><select id="pl-acc"><option value="1">Perfect (100% · no misses)</option><option value="0.95">Easy (95% · brushing up)</option><option value="0.9">Strong (90% · occasional misses)</option><option value="0.85" selected>Steady (85% · typical first pass)</option><option value="0.8">Challenging (80% · many new words)</option><option value="0.7">Very tough (70% · starting fresh)</option></select></label>
-  <label class="pl-field"><span>Mastery target</span><select id="pl-goal"><option value="5" selected>5 correct (+1, +3, +7, +14 days)</option><option value="3">3 correct (+1, +3 days)</option></select></label>
-  <label class="pl-field"><span>Study schedule</span><select id="pl-days"><option value="7" selected>Every day (7 days / week)</option><option value="6">6 days / week (1 rest day)</option><option value="5">Weekdays only (5 days / week)</option></select></label>
-  <label class="pl-field"><span>Already know (“I know it”)</span><select id="pl-skip"><option value="0" selected>0 words skipped</option><option value="50">~50 words skipped</option><option value="100">~100 words skipped</option><option value="150">~150 words skipped</option><option value="200">~200 words skipped</option><option value="250">~250 words skipped</option></select></label>
-</div>
-<div class="pl-checks">
-  <label class="pl-check"><input type="checkbox" id="pl-cap-on"><span>Cap daily workload at</span><select id="pl-cap" aria-label="Daily workload cap" disabled><option value="40">40 items</option><option value="60" selected>60 items</option><option value="80">80 items</option><option value="100">100 items</option><option value="120">120 items</option></select></label>
-  <label class="pl-check"><input type="checkbox" id="pl-progress"><span>Start from my current progress</span></label>
-</div>
-<div class="pl-out" id="pl-out" aria-live="polite"></div>
-</details>
+  <dialog id="dlgSettings" class="labBox" aria-labelledby="dlgSettingsTitle">
+    <div class="labTop"><h2 id="dlgSettingsTitle">Settings</h2><button type="button" id="closeSettings">Close</button></div>
+    <div class="dlg-sec">
+      <label class="dlg-row">Answer format <select id="greMode"><option value="path">Guided · choose, then type</option><option value="type">Typing only · sentence</option><option value="recall">Typing only · definition</option><option value="choice">MCQ only</option><option value="word">Flashcards · self-rated</option></select></label>
+      <label class="dlg-row">Mastery target <select id="greCount"><option value="5">5 correct</option><option value="3">3 correct</option></select></label>
+      <p class="dlg-note">Guided practice starts with recognition, then alternates definition and sentence recall. Reviews come after 1, 3, 7 and 14 days. Early practice keeps your streak unchanged. A miss restarts it. Changing the target keeps past mastery.</p>
+    </div>
+    <div class="dlg-sec">
+      <details class="grePanel labGuide" id="guide"><summary>How to get the most out of this trainer</summary>
+      <ol><li>Read the clue and commit to an answer before you ask for help. In Guided mode you choose first, then type the word from its definition or inside a sentence.</li><li>When you miss a word, read its example sentences and memory hook aloud and work out why your answer did not fit. Then write the sentence suggested under “Your turn”.</li><li>Use the Word family, Often used with and Distinction notes shown on every card (and searchable in Browse) instead of relying on a one-word translation.</li></ol>
+      <p><b>Learning routine:</b> Answer the words that are due first, then add about ten new ones. Fifteen focused minutes a day will do more than two hours on a Sunday.</p>
+      <p><b>Repetition and recall:</b> Reviews arrive after 1, 3, 7 and 14 days. Practising early does not lengthen a streak, so let the gap do its work. Once Guided mode feels easy, switch to Typing only.</p>
+      <p><b>Use it in real communication:</b> Pick three words from today and write one sentence for each about something you read this week. If you cannot picture who would say the sentence, check the example again.</p>
+      <p class="guideWarn"><b>Worst way to use it:</b> Stay in Flashcards mode, press “I know it” because the word looks familiar, and never type a single one from memory.</p>
+      </details>
+    </div>
+    <div class="dlg-sec">
+      <div class="dlg-links">
+        <button type="button" class="dlg-link" id="settingsToPlan">Finish-line calculator →</button>
+        <button type="button" class="dlg-link" data-lab="mix" id="settingsToMix">Mixed practice (all 7 trainers) →</button>
+      </div>
+    </div>
+  </dialog>
 
-<details class="grePanel labGuide" id="guide"><summary>How to get the most out of this trainer</summary>
-<ol><li>Read the clue and commit to an answer before you ask for help. In Guided mode you choose first, then type the word from its definition or inside a sentence.</li><li>When you miss a word, read its example sentences and memory hook aloud and work out why your answer did not fit. Then write the sentence suggested under “Your turn”.</li><li>Open Word families to look up related forms, common partners and usage notes across all 500 words instead of relying on a one-word translation.</li></ol>
-<p><b>Learning routine:</b> Answer the words that are due first, then add about ten new ones. Fifteen focused minutes a day will do more than two hours on a Sunday.</p>
-<p><b>Repetition and recall:</b> Reviews arrive after 1, 3, 7 and 14 days. Practising early does not lengthen a streak, so let the gap do its work. Once Guided mode feels easy, switch to Typing only.</p>
-<p><b>Use it in real communication:</b> Pick three words from today and write one sentence for each about something you read this week. If you cannot picture who would say the sentence, check the example again.</p>
-<p class="guideWarn"><b>Worst way to use it:</b> Stay in Flashcards mode, press “I know it” because the word looks familiar, and never type a single one from memory.</p>
-</details>
+  <dialog id="dlgPlanner" class="labBox" aria-labelledby="dlgPlannerTitle">
+    <div class="labTop"><h2 id="dlgPlannerTitle">Finish-line calculator</h2><button type="button" id="closePlanner">Close</button></div>
+    <p class="pl-intro">Pick your pace and study habits to simulate the app's exact spaced-repetition schedule and see when you'll finish.</p>
+    <div class="pl-grid">
+      <label class="pl-field"><span>New words per day</span><select id="pl-rate"><option value="5">5 new words / day</option><option value="10">10 new words / day</option><option value="15">15 new words / day</option><option value="20" selected>20 new words / day</option><option value="25">25 new words / day</option><option value="30">30 new words / day</option><option value="40">40 new words / day</option><option value="50">50 new words / day</option></select></label>
+      <label class="pl-field"><span>Reading style</span><select id="pl-pace"><option value="fast">Quick review (~30s new · ~12s review)</option><option value="balanced" selected>Balanced (~60s new · ~20s review)</option><option value="deep">Deep study (~90s new · ~30s review)</option></select></label>
+      <label class="pl-field"><span>Expected accuracy</span><select id="pl-acc"><option value="1">Perfect (100% · no misses)</option><option value="0.95">Easy (95% · brushing up)</option><option value="0.9">Strong (90% · occasional misses)</option><option value="0.85" selected>Steady (85% · typical first pass)</option><option value="0.8">Challenging (80% · many new words)</option><option value="0.7">Very tough (70% · starting fresh)</option></select></label>
+      <label class="pl-field"><span>Mastery target</span><select id="pl-goal"><option value="5" selected>5 correct (+1, +3, +7, +14 days)</option><option value="3">3 correct (+1, +3 days)</option></select></label>
+      <label class="pl-field"><span>Study schedule</span><select id="pl-days"><option value="7" selected>Every day (7 days / week)</option><option value="6">6 days / week (1 rest day)</option><option value="5">Weekdays only (5 days / week)</option></select></label>
+      <label class="pl-field"><span>Already know (“I know it”)</span><select id="pl-skip"><option value="0" selected>0 words skipped</option><option value="50">~50 words skipped</option><option value="100">~100 words skipped</option><option value="150">~150 words skipped</option><option value="200">~200 words skipped</option><option value="250">~250 words skipped</option></select></label>
+    </div>
+    <div class="pl-checks">
+      <label class="pl-check"><input type="checkbox" id="pl-cap-on"><span>Cap daily workload at</span><select id="pl-cap" aria-label="Daily workload cap" disabled><option value="40">40 items</option><option value="60" selected>60 items</option><option value="80">80 items</option><option value="100">100 items</option><option value="120">120 items</option></select></label>
+      <label class="pl-check"><input type="checkbox" id="pl-progress"><span>Start from my current progress</span></label>
+    </div>
+    <div class="pl-out" id="pl-out" aria-live="polite"></div>
+  </dialog>
 
   <nav class="tabs" aria-label="Sections">
     <button data-v="learn" class="active">Learn</button>
@@ -373,7 +402,10 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
       <div class="stat"><div class="n" id="s-acc">—</div><div class="l">Accuracy</div></div>
       <div class="stat"><div class="n" id="s-err">0</div><div class="l">Total Errors</div></div>
     </div>
-    <button type="button" class="pl-jump" id="pl-jump">Estimate your finish line →</button>
+    <div class="decks-links">
+      <button type="button" class="pl-jump" id="pl-jump">Finish-line calculator →</button>
+      <button type="button" class="pl-jump" data-lab="mix">Mixed practice (all 7 trainers) →</button>
+    </div>
     
     <div class="deck" data-deck>
       <h3><span>[ NEMESIS ] <span class="c">Wrong 4+ times</span></span><span class="c" id="d-nem-c">0</span></h3>
@@ -471,7 +503,7 @@ let studyMode = 'word';
 
 let theme = localStorage.getItem('gre500_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light');
 document.documentElement.setAttribute('data-theme', theme);
-  document.getElementById('btn-theme').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  document.getElementById('btn-theme').textContent = theme === 'dark' ? 'Light' : 'Dark';
 
 
 function blank(i){ return {seen:0,correct:0,wrong:0,confused:0,streak:0,mastered:false,known:false,iknow:0,last:0}; }
@@ -2161,7 +2193,7 @@ if(el('btn-next')) el('btn-next').onclick = goNextWord;
 el('btn-theme').onclick = () => {
   theme = theme === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', theme);
-  document.getElementById('btn-theme').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  document.getElementById('btn-theme').textContent = theme === 'dark' ? 'Light' : 'Dark';
   localStorage.setItem('gre500_theme', theme);
 };
 
@@ -2393,25 +2425,30 @@ function runPlanner(){
     +'</div>'
     +'<p class="pl-tip">'+esc(tips.join(' '))+'</p>';
 }
-const plannerEl=el('grePlanner');
-if(plannerEl){
-  let plSynced=false;
-  plannerEl.addEventListener('toggle',()=>{
-    if(!plannerEl.open)return;
-    if(!plSynced){el('pl-goal').value=String(goal());plSynced=true;}
-    runPlanner();
-  });
-  ['pl-rate','pl-pace','pl-acc','pl-goal','pl-days','pl-skip','pl-cap-on','pl-cap','pl-progress'].forEach(id=>{
-    const node=el(id); if(node)node.addEventListener('change',runPlanner);
-  });
-}
-if(el('pl-jump'))el('pl-jump').onclick=()=>{
-  const p=el('grePlanner'); if(!p)return;
-  p.open=true; p.scrollIntoView({behavior:'smooth',block:'start'});
+const dlgSettings=el('dlgSettings'), dlgPlanner=el('dlgPlanner');
+let plSynced=false;
+const openPlanner=()=>{
+  if(!dlgPlanner)return;
+  if(!plSynced){el('pl-goal').value=String(goal());plSynced=true;}
+  runPlanner();
+  if(!dlgPlanner.open)dlgPlanner.showModal();
+  dlgPlanner.scrollTop=0;
 };
+if(el('btn-settings')&&dlgSettings)el('btn-settings').onclick=()=>{if(!dlgSettings.open)dlgSettings.showModal();dlgSettings.scrollTop=0;};
+if(el('closeSettings')&&dlgSettings)el('closeSettings').onclick=()=>dlgSettings.close();
+if(dlgSettings)dlgSettings.addEventListener('click',e=>{if(e.target===dlgSettings)dlgSettings.close();});
+if(el('btn-plan'))el('btn-plan').onclick=openPlanner;
+if(el('closePlanner')&&dlgPlanner)el('closePlanner').onclick=()=>dlgPlanner.close();
+if(dlgPlanner)dlgPlanner.addEventListener('click',e=>{if(e.target===dlgPlanner)dlgPlanner.close();});
+if(el('settingsToPlan'))el('settingsToPlan').onclick=()=>{if(dlgSettings)dlgSettings.close();openPlanner();};
+if(el('settingsToMix'))el('settingsToMix').onclick=()=>{if(dlgSettings&&dlgSettings.open)dlgSettings.close();};
+['pl-rate','pl-pace','pl-acc','pl-goal','pl-days','pl-skip','pl-cap-on','pl-cap','pl-progress'].forEach(id=>{
+  const node=el(id); if(node)node.addEventListener('change',runPlanner);
+});
+if(el('pl-jump'))el('pl-jump').onclick=openPlanner;
 
 // Boot
 (async function(){ load(); syncFormat();loadNext(); updateProg(); })();
 </script>
-<script>try{localStorage.setItem("english-lab-last","vocabulary")}catch{}</script><script src="../menu.js?v=9" data-subject="vocabulary"></script></body>
+<script>try{localStorage.setItem("english-lab-last","vocabulary")}catch{}</script><script src="../menu.js?v=10" data-subject="vocabulary"></script></body>
 </html>

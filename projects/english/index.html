@@ -33,4 +33,4 @@ const theme=document.querySelector('#theme'),root=document.documentElement;
 function themeLabel(){const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;theme.textContent=dark?'Light mode':'Dark mode';return dark}
 themeLabel();theme.onclick=()=>{root.dataset.theme=themeLabel()?'light':'dark';themeLabel();try{localStorage.setItem('english-lab-theme',root.dataset.theme)}catch{}};
 addEventListener('pageshow',()=>{try{const match=[...document.querySelectorAll('.trainer')].find(a=>a.dataset.key===localStorage.getItem('english-lab-last'));if(match){const resume=document.querySelector('#resume');resume.href=match.href;resume.textContent='Return to '+match.querySelector('h3').textContent}}catch{}})
-</script><script src="menu.js?v=9" data-subject=""></script></body></html>
+</script><script src="menu.js?v=10" data-subject=""></script></body></html>
