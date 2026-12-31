@@ -342,7 +342,7 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
     <div class="dlg-sec">
       <label class="dlg-row">Answer format <select id="greMode"><option value="path">Guided · choose, then type</option><option value="type">Typing only · sentence</option><option value="recall">Typing only · definition</option><option value="choice">MCQ only</option><option value="word">Flashcards · self-rated</option></select></label>
       <label class="dlg-row">Mastery target <select id="greCount"><option value="5">5 correct</option><option value="3">3 correct</option></select></label>
-      <div class="set-cap-row"><label><input type="checkbox" id="set-cap-on"><span>Daily item cap</span></label><select id="set-cap-limit" aria-label="Daily item cap limit" disabled><option value="20">20 / day</option><option value="30">30 / day</option><option value="40">40 / day</option><option value="50">50 / day</option><option value="60" selected>60 / day</option><option value="80">80 / day</option><option value="100">100 / day</option><option value="120">120 / day</option></select></div>
+      <div class="set-cap-row"><label><input type="checkbox" id="set-cap-on" checked><span>Daily item cap</span></label><select id="set-cap-limit" aria-label="Daily item cap limit"><option value="20">20 / day</option><option value="30">30 / day</option><option value="40">40 / day</option><option value="50">50 / day</option><option value="60" selected>60 / day</option><option value="80">80 / day</option><option value="100">100 / day</option><option value="120">120 / day</option></select></div>
       <p class="dlg-note">Guided practice starts with recognition, then alternates definition and sentence recall. Reviews come after 1, 3, 7 and 14 days. Early practice keeps your streak unchanged. A miss restarts it. Changing the target keeps past mastery. Strict typing mode requires the exact target word or form.</p>
     </div>
     <div class="dlg-sec">
@@ -373,7 +373,7 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
       <label class="pl-field"><span>Already know (“I know it”)</span><select id="pl-skip"><option value="0" selected>0 words skipped</option><option value="50">~50 words skipped</option><option value="100">~100 words skipped</option><option value="150">~150 words skipped</option><option value="200">~200 words skipped</option><option value="250">~250 words skipped</option></select></label>
     </div>
     <div class="pl-checks">
-      <label class="pl-check"><input type="checkbox" id="pl-cap-on"><span>Cap daily workload at</span><select id="pl-cap" aria-label="Daily workload cap" disabled><option value="20">20 items</option><option value="30">30 items</option><option value="40">40 items</option><option value="50">50 items</option><option value="60" selected>60 items</option><option value="80">80 items</option><option value="100">100 items</option><option value="120">120 items</option></select></label>
+      <label class="pl-check"><input type="checkbox" id="pl-cap-on" checked><span>Cap daily workload at</span><select id="pl-cap" aria-label="Daily workload cap"><option value="20">20 items</option><option value="30">30 items</option><option value="40">40 items</option><option value="50">50 items</option><option value="60" selected>60 items</option><option value="80">80 items</option><option value="100">100 items</option><option value="120">120 items</option></select></label>
       <label class="pl-check"><input type="checkbox" id="pl-progress"><span>Start from my current progress</span></label>
     </div>
     <div class="pl-out" id="pl-out" aria-live="polite"></div>
@@ -633,7 +633,7 @@ function clearFocus() {
 // Logic
 const todayKey=()=>new Date().toLocaleDateString('sv-SE');
 const capCfg=()=>{
-  if(!STATE.dailyCap||typeof STATE.dailyCap!=='object')STATE.dailyCap={enabled:false,limit:60};
+  if(!STATE.dailyCap||typeof STATE.dailyCap!=='object')STATE.dailyCap={enabled:true,limit:60};
   const limit=Number(STATE.dailyCap.limit)||60;
   return {enabled:!!STATE.dailyCap.enabled,limit};
 };
