@@ -14,7 +14,9 @@ Last updated: 31 December 2026
 
 Each of the 500 headwords has two writing situations in `writingTopics`. The “Your turn” prompt alternates between them using the existing attempt count. Across six attempts learners write two sentences, two questions and two sentences of up to 15 words. A missed answer resets the streak but keeps the prompt rotation going.
 
-Each headword also carries four additional example sentences (five distinct sentences total including `W.ex`) and one tailored memory hook in `wordDepth`, choosing the strongest anchor from `Root`, `Origin`, `Antonym`, `Confusable with`, `Typical use` or `Purpose`. Learn displays all five sentences and the memory hook on reveal; Browse shows the primary sentence and hook with a collapsible “More examples (4)” panel and includes the extra sentences and hooks in search. Existing numeric progress records, `localStorage` keys and `W.links` remain unchanged.
+Each headword also carries four additional example sentences (five distinct sentences total including `W.ex`) and one tailored memory hook in `wordDepth`, choosing the strongest anchor from `Root`, `Origin`, `Antonym`, `Confusable with`, `Typical use` or `Purpose`. Learn displays all five sentences and the memory hook on reveal; Browse shows the primary sentence and hook with a collapsible “More examples (4)” panel and includes the extra sentences and hooks in search. Existing numeric progress records and `localStorage` keys remain unchanged.
+
+All 500 headwords now include `links` (related forms, common collocations and usage distinctions), powering both the card reveals and the 500-word “Word families” lookup dialog. Genuine secondary and easily misread GRE trap notes now cover 117 words (up from 55), with matching trap examples and seven precision refinements (`analgesia`, `axiom`, `crescendo`, `sanguine`, `prevaricate`, `iniquity`, `metaphor`). One-tap British-English pronunciation audio (`speechSynthesis`, no external APIs) appears on Learn (word front and revealed answer) and Browse cards.
 
 ## Grammar practice
 

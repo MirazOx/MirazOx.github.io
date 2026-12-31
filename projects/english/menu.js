@@ -201,7 +201,7 @@ function special(){
  if(page==='vocabulary'){
   const group=WORDS.filter(w=>w.links)
   const draw=()=>{const t=q('#lookup').value.toLowerCase();q('#wordList').innerHTML=group.filter(w=>(w.word+' '+w.links.join(' ')).toLowerCase().includes(t)).map(w=>'<article><b>'+safe(w.word)+'</b><p>'+safe(w.def)+'</p><p>'+safe(w.links[0])+' · '+safe(w.links[1])+'</p><p>'+safe(w.links[2])+'</p></article>').join('')||'<p>No matching entries.</p>'}
-  open('Word families','<p>'+group.length+' selected words with related forms, common pairings and usage notes.</p><input type="search" id="lookup" aria-label="Search word families" placeholder="Try cogent or veracity"><div id="wordList"></div>');q('#lookup').oninput=draw;draw();return
+  open('Word families','<p>'+group.length+' words with related forms, common pairings and usage notes.</p><input type="search" id="lookup" aria-label="Search word families" placeholder="Try cogent or veracity"><div id="wordList"></div>');q('#lookup').oninput=draw;draw();return
  }
  const group=drills[page].map(([title,q,answers,why],i)=>({n:page,id:'extra'+i,title,q,answers:answers.split('|').map(x=>x.split('/')),why})).filter(x=>!isHeld(page,x.id))
  if(!group.length)return reports()
