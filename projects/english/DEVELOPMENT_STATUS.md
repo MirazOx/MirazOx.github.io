@@ -10,7 +10,14 @@ Last updated: 31 December 2026
 - Trainer-specific guidance in all ten dashboard trainers.
 - `scripts/check-english-lab.mjs` for data and guidance.
 
-## GRE Vocabulary
+## Vocabulary cluster (`vocab/`)
+
+The Vocabulary hub (`/projects/english/vocab/`) mirrors the Grammar practice hub and links both active GRE trainers with live combined progress (`1,100` words, **zero overlap**, `5,500` unique example sentences), plus planned cards for IELTS Vocabulary and General Frequent Vocabulary.
+
+- **GRE Vocabulary I (`vocabulary/`, emerald green, `gre500_v1`):** 500 core words, 5-correct default target (`+1, +3, +7, +14` days), 117 GRE trap notes.
+- **GRE Vocabulary II (`vocabulary-2/`, cobalt indigo, `gre2_v1`, `gre2.svg`):** 600 zero-overlap GregMat-core words, **3-correct recommended default** (`+1, +3` days; `2` and `5` selectable), 271 GRE trap notes, full `links`, `wordDepth` (4 extra examples + tailored memory hook per word), `writingTopics`, British-English `Listen` audio, strict `Mock` test tab, daily item cap (default on at `60/day`, synced with `Plan`), and the Finish-line calculator.
+
+## GRE Vocabulary (I & II)
 
 Each of the 500 headwords has two writing situations in `writingTopics`. The “Your turn” prompt alternates between them using the existing attempt count. Across six attempts learners write two sentences, two questions and two sentences of up to 15 words. A missed answer resets the streak but keeps the prompt rotation going.
 

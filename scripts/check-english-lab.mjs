@@ -8,42 +8,52 @@ const guide=(name,html)=>{
   check(g.includes('<summary>How to get the most out of this trainer</summary>')&&(g.match(/<li>/g)||[]).length===3&&
     ['Learning routine:','Repetition and recall:','Use it in real communication:','Worst way to use it:'].every(t=>g.includes(t)),name+': guidance section complete')
 }
-for(const n of ['articles','prepositions','collocations','confusables','idioms','phrasal-verbs','vocabulary']){
+for(const n of ['articles','prepositions','collocations','confusables','idioms','phrasal-verbs','vocabulary','vocabulary-2']){
   const html=fs.readFileSync(`projects/english/${n}/index.html`,'utf8')
   // Same pattern as getBank() in projects/english/menu.js, so this also proves Mixed practice can read the bank.
   const m=html.match(/const (?:_D|BANK)\s*=\s*(\[[\s\S]*?\]);\s*const (?:subject|BY|WORDS)\b/)
   if(!m){check(false,n+': question bank not found');continue}
   const bank=JSON.parse(m[1]),q=bank.map(b=>b.gap||b.q)
-  check(bank.length===500,`${n}: ${bank.length} items`)
+  const expectedCount=n==='vocabulary-2'?600:500
+  check(bank.length===expectedCount,`${n}: ${bank.length} items`)
   check(!duplicates(bank.map((b,i)=>b.id??b.word??i))&&!duplicates(q),n+': no duplicate ids or questions')
   check(q.every(x=>/_{2,}/.test(x||''))&&bank.every(b=>(b.accept||b.a||[b.fit]).every(Boolean)),n+': every item has a gap and an answer')
-  if(n==='vocabulary'){
+  if(n==='vocabulary'||n==='vocabulary-2'){
     const block=html.slice(html.indexOf('const writingTopics ='),html.indexOf('let shown=false;'))
     const {writingTopics, yourTurn}=new Function(block+';return {writingTopics,yourTurn}')()
     const all=bank.flatMap(w=>writingTopics[w.word]||[])
-    check(all.length===1000&&!duplicates(all)&&bank.every(w=>writingTopics[w.word]?.length===2),
-      'vocabulary: two distinct writing situations for each headword')
+    check(all.length===expectedCount*2&&!duplicates(all)&&bank.every(w=>writingTopics[w.word]?.length===2),
+      n+': two distinct writing situations for each headword')
     check(bank.every(({word})=>{
       const prompts=Array.from({length:6},(_,i)=>yourTurn(word,i))
       return !duplicates(prompts)&&prompts.every((p,i)=>p.includes(word)&&p.includes(writingTopics[word][i%2]))
-    })&&html.includes('esc(yourTurn(W.word,s.seen))'),'vocabulary: prompts rotate by attempts independently of the streak')
-    check(bank.every(w=>Array.isArray(w.links)&&w.links.length===3&&w.links.every(x=>typeof x==='string'&&x.trim()&&!x.includes('*'))),'vocabulary: word family, collocation and distinction links for all 500 words')
-    check(bank.filter(w=>w.gre).length>=115&&bank.every(w=>!(w.gre||'').includes('*')||w.word==='abate'),'vocabulary: '+bank.filter(w=>w.gre).length+' GRE trap notes intact and expanded')
-    check(html.includes('function speakWord(')&&html.includes('data-speak='),'vocabulary: one-tap pronunciation audio controls present')
-    check(html.includes('id="dlgPlanner"')&&html.includes('id="dlgSettings"')&&html.includes('function runPlanner('),'vocabulary: compact dialogs for Settings and Finish-line calculator present')
-    check(html.includes('id="v-mock"')&&html.includes('function mockStart(')&&html.includes('id="cap-banner"'),'vocabulary: inline Mock Test and daily cap alert present')
+    })&&html.includes('esc(yourTurn(W.word,s.seen))'),n+': prompts rotate by attempts independently of the streak')
+    check(bank.every(w=>Array.isArray(w.links)&&w.links.length===3&&w.links.every(x=>typeof x==='string'&&x.trim()&&!x.includes('*'))),n+': word family, collocation and distinction links for all '+expectedCount+' words')
+    check(bank.filter(w=>w.gre).length>=(n==='vocabulary-2'?250:115)&&bank.every(w=>!(w.gre||'').includes('*')||w.word==='abate'),n+': '+bank.filter(w=>w.gre).length+' GRE trap notes intact and expanded')
+    check(html.includes('function speakWord(')&&html.includes('data-speak='),n+': one-tap pronunciation audio controls present')
+    check(html.includes('id="dlgPlanner"')&&html.includes('id="dlgSettings"')&&html.includes('function runPlanner('),n+': compact dialogs for Settings and Finish-line calculator present')
+    check(html.includes('id="v-mock"')&&html.includes('function mockStart(')&&html.includes('id="cap-banner"'),n+': inline Mock Test and daily cap alert present')
     const dm=html.match(/const wordDepth\s*=\s*(\{[\s\S]*?\n\});\s*function loadNext\b/)
     const wordDepth=dm?JSON.parse(dm[1]):null
     const hookLabels=new Set(['Root','Origin','Antonym','Confusable with','Typical use','Purpose'])
-    check(!!wordDepth&&Object.keys(wordDepth).length===500&&bank.every(w=>wordDepth[w.word]),'vocabulary: wordDepth covers all 500 headwords')
+    check(!!wordDepth&&Object.keys(wordDepth).length===expectedCount&&bank.every(w=>wordDepth[w.word]),n+': wordDepth covers all '+expectedCount+' headwords')
     if(wordDepth){
       const allExtra=bank.flatMap(w=>wordDepth[w.word]?.ex||[])
       const allOrig=bank.map(w=>w.ex)
-      check(bank.every(w=>Array.isArray(wordDepth[w.word]?.ex)&&wordDepth[w.word].ex.length===4&&wordDepth[w.word].ex.every(Boolean))&&!duplicates([...allOrig,...allExtra]),'vocabulary: 4 unique extra examples per word (2,500 distinct total)')
-      check(bank.every(w=>{const h=wordDepth[w.word]?.hook;return Array.isArray(h)&&h.length===2&&hookLabels.has(h[0])&&Boolean(h[1]?.trim())&&!h[1].includes('*')})&&allExtra.every(s=>!s.includes('*')),'vocabulary: valid tailored memory hook for every word')
+      check(bank.every(w=>Array.isArray(wordDepth[w.word]?.ex)&&wordDepth[w.word].ex.length===4&&wordDepth[w.word].ex.every(Boolean))&&!duplicates([...allOrig,...allExtra]),n+': 4 unique extra examples per word ('+(expectedCount*5)+' distinct total)')
+      check(bank.every(w=>{const h=wordDepth[w.word]?.hook;return Array.isArray(h)&&h.length===2&&hookLabels.has(h[0])&&Boolean(h[1]?.trim())&&!h[1].includes('*')})&&allExtra.every(s=>!s.includes('*')),n+': valid tailored memory hook for every word')
     }
   }
   guide(n,html)
+}
+{
+  const p1=JSON.parse(fs.readFileSync('projects/english/vocabulary/index.html','utf8').match(/const _D\s*=\s*(\[[\s\S]*?\]);\s*const WORDS\b/)[1])
+  const p2=JSON.parse(fs.readFileSync('projects/english/vocabulary-2/index.html','utf8').match(/const _D\s*=\s*(\[[\s\S]*?\]);\s*const WORDS\b/)[1])
+  const s1=new Set(p1.map(w=>w.word.toLowerCase())), overlap=p2.filter(w=>s1.has(w.word.toLowerCase()))
+  check(overlap.length===0,'vocabulary cluster: zero headword overlap between GRE I (500) and GRE II (600)')
+  const vhub=fs.readFileSync('projects/english/vocab/index.html','utf8')
+  check(vhub.includes('/projects/english/vocabulary/')&&vhub.includes('/projects/english/vocabulary-2/'),'vocabulary cluster: hub links to both trainers')
+  guide('vocab-hub',vhub)
 }
 const s=new Function(fs.readFileSync('projects/my200/data.js','utf8')+';return {cards,topics,extraExamples}')()
 check(s.cards.length===210&&!duplicates(s.cards.map(c=>c[0])),`speaking: ${s.cards.length} unique frames`)

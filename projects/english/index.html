@@ -1,18 +1,18 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The English Lab · Miraz Hossain</title>
-<meta name="description" content="Practise English with 5,264 grammar and vocabulary exercises, 210 speaking patterns and 300 academic writing structures.">
+<meta name="description" content="Practise English with 5,864 grammar and vocabulary exercises, 210 speaking patterns and 300 academic writing structures.">
 <link rel="canonical" href="https://mirazhossain.com/projects/english/">
 <meta property="og:title" content="The English Lab"><meta property="og:image" content="https://mirazhossain.com/projects/my200/walden.webp">
 <link rel="icon" href="lab.svg"><link rel="stylesheet" href="lab.css?v=7">
 <script>try{const theme=localStorage.getItem('english-lab-theme')||localStorage.getItem('miraz-theme');if(theme)document.documentElement.dataset.theme=theme}catch{}</script></head>
 <body class="hub"><div class="shell"><nav class="lab-nav" aria-label="English Lab"><a class="lab-brand" href="/projects/english/"><i class="motif m0" aria-hidden="true"></i>The English Lab</a><button id="theme" type="button">Dark mode</button></nav>
-<main><section class="landscape"><h1>What will you<br>practise today?</h1><a id="resume" href="vocabulary/">Start with GRE Vocabulary</a></section>
+<main><section class="landscape"><h1>What will you<br>practise today?</h1><a id="resume" href="vocab/">Start with Vocabulary</a></section>
 <section class="daily" aria-label="Daily practice"><div><strong>Today’s practice</strong><p id="dailyText">Your progress stays in this browser.</p></div><div class="labFlex"><button class="labCTA" data-lab="mix">Mixed practice</button><button class="toolBtn" data-lab="errors">My errors</button><button class="toolBtn" data-lab="reports">Reported items</button></div></section>
-<div class="section-title"><h2>All trainers</h2><span>5,264 exercises &nbsp;·&nbsp; 210 speaking patterns &nbsp;·&nbsp; 300 writing structures</span></div>
+<div class="section-title"><h2>All trainers</h2><span>5,864 exercises &nbsp;·&nbsp; 210 speaking patterns &nbsp;·&nbsp; 300 writing structures</span></div>
 <section class="gallery" aria-label="Choose a trainer"><a data-key="writing" class="trainer" href="/projects/english/critical-writing/"><img src="critical-writing/pen.webp" alt="" class="motif" style="object-fit:contain;background:none;mix-blend-mode:normal;box-shadow:none"><h3>The Critical Writing Lab</h3><p>Revise sentences and build arguments, paragraphs and essays.</p></a>
 <a data-key="grammar" class="trainer" href="/projects/english/grammar/"><svg class="motif" style="background:none;mix-blend-mode:normal;box-shadow:none" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#155e49"/><path d="M7 10q7-1 12 3v17q-6-4-12-3zm26 0q-7-1-12 3v17q6-4 12-3z" fill="#fcfcf0"/><path d="M25 8v12l2.5-2 2.5 1V7z" fill="#f4a54c"/></svg><h3>Grammar practice</h3><p>Practise tenses, causative verbs, conditionals and active and passive voice.</p></a>
-<a data-key="vocabulary" class="trainer" href="/projects/english/vocabulary/"><i class="motif m0" aria-hidden="true"></i><h3>GRE Vocabulary</h3><p>Recall a word, then use it in context.</p></a>
+<a data-key="vocabulary" class="trainer" href="/projects/english/vocab/"><i class="motif m0" aria-hidden="true"></i><h3>Vocabulary</h3><p>GRE I (500) &amp; GRE II (600) with zero overlap. IELTS &amp; General coming soon.</p></a>
 <a data-key="prepositions" class="trainer" href="/projects/english/prepositions/"><i class="motif m1" aria-hidden="true"></i><h3>Prepositions</h3><p>Compare similar phrases in context.</p></a>
 <a data-key="phrasal-verbs" class="trainer" href="/projects/english/phrasal-verbs/"><i class="motif m2" aria-hidden="true"></i><h3>Phrasal verbs</h3><p>Practise particles, meanings and word order.</p></a>
 <a data-key="idioms" class="trainer" href="/projects/english/idioms/"><i class="motif m3" aria-hidden="true"></i><h3>Idioms</h3><p>Recall an expression from its meaning.</p></a>
@@ -33,4 +33,4 @@ const theme=document.querySelector('#theme'),root=document.documentElement;
 function themeLabel(){const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;theme.textContent=dark?'Light mode':'Dark mode';return dark}
 themeLabel();theme.onclick=()=>{root.dataset.theme=themeLabel()?'light':'dark';themeLabel();try{localStorage.setItem('english-lab-theme',root.dataset.theme)}catch{}};
 addEventListener('pageshow',()=>{try{const match=[...document.querySelectorAll('.trainer')].find(a=>a.dataset.key===localStorage.getItem('english-lab-last'));if(match){const resume=document.querySelector('#resume');resume.href=match.href;resume.textContent='Return to '+match.querySelector('h3').textContent}}catch{}})
-</script><script src="menu.js?v=11" data-subject=""></script></body></html>
+</script><script src="menu.js?v=12" data-subject=""></script></body></html>

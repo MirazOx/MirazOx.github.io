@@ -1,8 +1,8 @@
 (()=>{
 'use strict'
 const page=document.currentScript.dataset.subject, q=s=>document.querySelector(s)
-const keys={grammar:['english-lab.tense-practice.v1','english-lab.causatives.v1','english-lab.conditionals.v1','voice-practice-v1'],writing:'critical-writing-v1',vocabulary:'gre500_v1',prepositions:'preposition-drill-v1','phrasal-verbs':'phrasalverbs-500-v1',idioms:'idioms-500-v1',collocations:'collocations-500-v1',confusables:'confusables-500-v1',articles:'articles-500-v2',speaking:'my200-studio-1'}
-const names={grammar:'Grammar practice',writing:'The Critical Writing Lab','phrasal-verbs':'Phrasal verbs',vocabulary:'GRE Vocabulary',prepositions:'Prepositions',idioms:'Idioms',confusables:'Confusables',articles:'Articles',collocations:'Collocations',speaking:'The Speaking Lab'}
+const keys={grammar:['english-lab.tense-practice.v1','english-lab.causatives.v1','english-lab.conditionals.v1','voice-practice-v1'],writing:'critical-writing-v1',vocabulary:'gre500_v1','vocabulary-2':'gre2_v1',prepositions:'preposition-drill-v1','phrasal-verbs':'phrasalverbs-500-v1',idioms:'idioms-500-v1',collocations:'collocations-500-v1',confusables:'confusables-500-v1',articles:'articles-500-v2',speaking:'my200-studio-1'}
+const names={grammar:'Grammar practice',writing:'The Critical Writing Lab','phrasal-verbs':'Phrasal verbs',vocabulary:'GRE Vocabulary I','vocabulary-2':'GRE Vocabulary II',prepositions:'Prepositions',idioms:'Idioms',confusables:'Confusables',articles:'Articles',collocations:'Collocations',speaking:'The Speaking Lab'}
 const drills={
  "articles":[
  ["At the newsroom","Yesterday I interviewed ___ economist. ___ economist had just published ___ report on rents. ___ report focused on Dhaka.","an|the|a|the","Introduce someone with an before a vowel sound. Use the once the reader can identify that person or report."],
@@ -76,12 +76,12 @@ if(menu){
  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
 }
-if(page==='writing'||page==='grammar')return
+if(page==='writing'||page==='grammar'||page==='vocab')return
 const src=Object.keys(keys).filter(k=>k!=='grammar'&&k!=='speaking'&&k!=='writing')
 let series=[],step=0,score=0,round='',focus=null,custom=false
 const active=()=>{
  if(!page)return null
- if(page==='vocabulary')return STATE.cur!=null&&q('#v-learn.show')?{id:STATE.cur,t:WORDS[STATE.cur].gap}:null
+ if(page==='vocabulary'||page==='vocabulary-2')return STATE.cur!=null&&q('#v-learn.show')?{id:STATE.cur,t:WORDS[STATE.cur].gap}:null
  let c=tab==='mock'&&typeof mockState!=='undefined'?(!mockState?.done?mockState?.qs[ mockState.i ]:null):['practice','fix','mock'].includes(tab)?cur:null
  return c?{id:c.id,t:c.q}:null
 }
@@ -118,11 +118,11 @@ function status(n){
  let seen=0,due=0
  const blocked=flagged()
  for(const [id,r] of Object.entries(saved.stats||saved.q||{})){
-   if(n==='vocabulary'&&!r.seen)continue
+   if((n==='vocabulary'||n==='vocabulary-2')&&!r.seen)continue
    seen++
    if(blocked[n+'/'+id])continue
    if(r.due&&r.due<=now||r.st==='ready')due++
-   if(r.st==='err'||(n==='vocabulary'&&(r.wrong||r.confused)&&!r.mastered&&!r.known))res.push(id)
+   if(r.st==='err'||((n==='vocabulary'||n==='vocabulary-2')&&(r.wrong||r.confused)&&!r.mastered&&!r.known))res.push(id)
  }
  return {seen,due,res}
 }
@@ -130,17 +130,20 @@ function dashboard(){
  if(page)return
  let due=0,err=new Set(Object.keys(ledger()))
  for(const n in keys){
+  if(n==='vocabulary-2')continue
   const a=q('[data-key="'+n+'"]');if(!a)continue
-  const s=status(n);due+=s.due;s.res.forEach(id=>err.add(n+'/'+id))
+  let s=status(n);
+  if(n==='vocabulary'){const s2=status('vocabulary-2');s={seen:s.seen+s2.seen,due:s.due+s2.due,res:[...s.res,...s2.res]};}
+  due+=s.due;s.res.forEach(id=>err.add(n+'/'+id))
   let line=a.querySelector('.labMuted')||document.createElement('span')
-  line.className='labMuted';line.textContent=(s.seen?s.seen+' of '+(n==='grammar'?'1,764':n==='speaking'?210:n==='writing'?300:500)+' practised':'Ready to start')+(s.due?' · '+s.due+' due':'')+(s.res.length?' · '+s.res.length+' to fix':'')
+  line.className='labMuted';line.textContent=(s.seen?s.seen+' of '+(n==='grammar'?'1,764':n==='speaking'?210:n==='writing'?300:n==='vocabulary'?'1,100':500)+' practised':'Ready to start')+(s.due?' · '+s.due+' due':'')+(s.res.length?' · '+s.res.length+' to fix':'')
   a.append(line)
  }
  let s=stats()
  q('#dailyText').textContent=s.n+(s.n===1?' attempt':' attempts')+' today · '+due+' due for review · '+err.size+' to revisit'
 }
 if(!page){dashboard();window.addEventListener('pageshow',dashboard);window.addEventListener('storage',dashboard)}
-else if(page!=='vocabulary'){
+else if(page!=='vocabulary'&&page!=='vocabulary-2'){
  const row=document.createElement('div');row.className='labBar'
  const labels={articles:'Paragraphs',prepositions:'Contrast pairs',confusables:'Paired sentences','phrasal-verbs':'Word order & meanings',idioms:'Reverse recall',collocations:'New contexts',vocabulary:'Word families'}
  row.innerHTML=button('special',labels[page])+button('report','Report a question')
@@ -176,7 +179,7 @@ async function getBank(n){
  return JSON.parse(found[1])
 }
 function project(n,b,i){
- return {n,id:String(b.id??i),q:b.gap||b.q,answers:[b.accept||b.a||[b.fit]],help:n==='vocabulary'?b.def:['idioms','phrasal-verbs'].includes(n)?b.mean:'',why:[b.mean,b.vs&&b.vs+' · '+b.vsmean,b.note,b.x,b.ex].filter(Boolean).join(' ')}
+ return {n,id:String(b.id??i),q:b.gap||b.q,answers:[b.accept||b.a||[b.fit]],help:(n==='vocabulary'||n==='vocabulary-2')?b.def:['idioms','phrasal-verbs'].includes(n)?b.mean:'',why:[b.mean,b.vs&&b.vs+' · '+b.vsmean,b.note,b.x,b.ex].filter(Boolean).join(' ')}
 }
 async function mix(errors){
  focus=null;open(errors?'My errors':'Mixed practice','<p>Preparing your questions…</p>')

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vocabulary · The English Lab</title>
+<meta name="description" content="1,100 zero-overlap GRE vocabulary words across two distinct trainers — with IELTS and General Frequent Vocabulary planned next.">
+<link rel="canonical" href="https://mirazhossain.com/projects/english/vocab/">
+<link rel="stylesheet" href="../lab.css?v=7"><link rel="icon" href="../lab.svg">
+<script>try{const theme=localStorage.getItem('english-lab-theme')||localStorage.getItem('miraz-theme');if(theme)document.documentElement.dataset.theme=theme}catch{}</script>
+<style>
+*{box-sizing:border-box}
+:root{--muted:var(--ink2);--green:var(--brand)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,-apple-system,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{width:min(1080px,90%);margin:auto}
+.top,.brand,.row,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.muted,footer{font-size:.9rem;color:var(--muted)}
+h1,h2,p{margin:0}
+.intro{padding:clamp(32px,5vw,60px) 0 34px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+h1,h2{font-family:var(--serif);line-height:1.05;font-weight:400;letter-spacing:-.04em}
+h1{font-size:clamp(2.65rem,6vw,4.5rem)}.intro p{margin-top:15px;max-width:560px;color:var(--muted);font-size:1.08rem}
+.summary{border-left:1px solid var(--line);padding-left:34px;flex-shrink:0;min-width:240px}
+.summary b{font:normal 2rem var(--serif);display:block}
+.summary span{color:var(--muted);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid a,.soon-card{color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;gap:14px;padding:25px 28px;transition:box-shadow .15s,border-color .15s}
+.grid a:hover,.grid a:focus-visible{border-color:var(--tone);box-shadow:0 6px 20px rgba(17,63,47,.08)}.grid a:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+.soon-card{border-style:dashed;opacity:.78;background:var(--paper)}
+.row{font-size:.83rem;color:var(--muted);font-weight:500}
+.badge-pill{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--pale);color:var(--tone)}
+.icon{display:grid;place-items:center;color:var(--tone);background:var(--pale);width:46px;height:46px;border-radius:13px;padding:5px}
+.icon img{width:100%;height:100%;object-fit:contain}
+.icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:clamp(1.95rem,3.5vw,2.45rem)}
+.sample{font:1.12rem/1.52 var(--serif);margin:-2px 0 4px;color:var(--ink)}
+.sample em{font-style:italic;color:var(--tone);border-bottom:2px solid var(--accent)}
+.foot{font-size:.88rem;color:var(--muted);margin-top:auto;border-top:1px solid var(--line);padding-top:16px}
+.foot strong{color:var(--tone);font-weight:600}.arrow{font-size:1.15rem}
+progress{display:block;width:100%;height:6px;appearance:none;border:none;border-radius:9px;overflow:hidden;background:var(--line);color:var(--green);margin:9px 0}
+progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--green)}progress::-moz-progress-bar{background:var(--green)}
+footer{padding:28px 0 38px;line-height:1.65}
+.card-gre1{--pale:#e2f2e9;--tone:#125549;--accent:#9fd6bf}
+.card-gre2{--pale:#e8effb;--tone:#1f437e;--accent:#b6c8ea}
+.card-ielts{--pale:#fdf0df;--tone:#91431a;--accent:#f0bd88}
+.card-gen{--pale:#ebeafa;--tone:#554597;--accent:#c1b9ee}
+:root[data-theme="dark"] .card-gre1{--pale:#1e4035;--tone:#a0e0c5;--accent:#376754}
+:root[data-theme="dark"] .card-gre2{--pale:#1d2e4c;--tone:#9bc0ff;--accent:#405f99}
+:root[data-theme="dark"] .card-ielts{--pale:#3d2914;--tone:#f4c082;--accent:#8a5a2b}
+:root[data-theme="dark"] .card-gen{--pale:#2b2548;--tone:#c5baff;--accent:#6155a3}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .card-gre1{--pale:#1e4035;--tone:#a0e0c5;--accent:#376754}
+  :root:not([data-theme="light"]) .card-gre2{--pale:#1d2e4c;--tone:#9bc0ff;--accent:#405f99}
+  :root:not([data-theme="light"]) .card-ielts{--pale:#3d2914;--tone:#f4c082;--accent:#8a5a2b}
+  :root:not([data-theme="light"]) .card-gen{--pale:#2b2548;--tone:#c5baff;--accent:#6155a3}
+}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:14px}.intro{align-items:stretch;flex-direction:column;gap:18px;padding-bottom:22px}.summary{padding:0;border:0}.summary b{font-size:1.35rem}.grid a,.soon-card{padding:20px;gap:12px}.intro p{font-size:1rem}.foot{font-size:.83rem}.sample{font-size:1.05rem}}
+@media(max-width:390px){.foot{flex-wrap:wrap}}
+.lab-nav{margin:0;border:0}.labGuide{margin-top:25px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="English Lab" class="lab-nav"><a class="lab-brand" href="/projects/english/"><i class="motif m0" aria-hidden="true"></i>The English Lab</a><details class="switch"><summary>All trainers</summary><div><a href="/projects/english/vocab/" aria-current="page">Vocabulary hub</a><a href="/projects/english/vocabulary/">GRE Vocabulary I</a><a href="/projects/english/vocabulary-2/">GRE Vocabulary II</a><a href="/projects/english/prepositions/">Prepositions</a><a href="/projects/english/phrasal-verbs/">Phrasal verbs</a><a href="/projects/english/idioms/">Idioms</a><a href="/projects/english/collocations/">Collocations</a><a href="/projects/english/confusables/">Confusables</a><a href="/projects/english/articles/">Articles</a><a href="/projects/english/critical-writing/">The Critical Writing Lab</a><a href="/projects/english/grammar/">Grammar practice</a><a href="/projects/my200/">The Speaking Lab</a></div></details></nav></div></header>
+<main class="wrap">
+<div class="intro">
+  <div>
+    <h1>Vocabulary</h1>
+    <p><strong>1,100 GRE words · Zero overlap · 5,500 example sentences</strong></p>
+    <p>Two distinct trainers covering the core GRE &amp; GregMat lexicon, each with five sentences per word, tailored memory hooks, word families, audio pronunciation, mock tests and daily caps.</p>
+  </div>
+  <div class="summary" id="summary" hidden>
+    <b id="overall"></b>
+    <progress id="meter" max="1100" value="0" aria-label="Words practised"></progress>
+    <span id="todo"></span>
+  </div>
+</div>
+
+<div class="grid">
+  <a href="/projects/english/vocabulary/" class="card-gre1">
+    <div class="row">
+      <span class="icon"><img src="../gre.svg" alt=""></span>
+      <span class="badge-pill">Part I · Emerald</span>
+    </div>
+    <h2>GRE Vocabulary I</h2>
+    <p class="sample">Core 500 high-frequency words with <em>5-correct spaced mastery</em> (+1, +3, +7, +14 days) and 117 GRE trap notes.</p>
+    <div class="foot"><span data-deck="gre500_v1" data-total="500">500 words · 2,500 sentences</span><strong>Open Part I <span class="arrow">→</span></strong></div>
+  </a>
+
+  <a href="/projects/english/vocabulary-2/" class="card-gre2">
+    <div class="row">
+      <span class="icon"><img src="../gre2.svg" alt=""></span>
+      <span class="badge-pill">Part II · Indigo</span>
+    </div>
+    <h2>GRE Vocabulary II</h2>
+    <p class="sample">600 zero-overlap GregMat-core words with a faster <em>3-correct target</em> (+1, +3 days) and 271 GRE trap notes.</p>
+    <div class="foot"><span data-deck="gre2_v1" data-total="600">600 words · 3,000 sentences</span><strong>Open Part II <span class="arrow">→</span></strong></div>
+  </a>
+
+  <div class="soon-card card-ielts">
+    <div class="row">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+      <span class="badge-pill">Coming next</span>
+    </div>
+    <h2>IELTS Vocabulary</h2>
+    <p class="sample">Topic-grouped academic &amp; band-7–9 lexicon for Reading, Writing and Speaking — built on the same active-recall engine.</p>
+    <div class="foot"><span>Planned module</span><span>In queue</span></div>
+  </div>
+
+  <div class="soon-card card-gen">
+    <div class="row">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      <span class="badge-pill">Planned</span>
+    </div>
+    <h2>General Frequent Vocabulary</h2>
+    <p class="sample">High-utility everyday and journalistic words for crisp, confident writing and conversation outside exam prep.</p>
+    <div class="foot"><span>Planned module</span><span>In queue</span></div>
+  </div>
+</div>
+
+<details class="grePanel labGuide" id="guide"><summary>How to get the most out of this trainer</summary>
+<ol>
+  <li>Start with <strong>GRE Vocabulary I</strong> (emerald green) to lock in the core 500 words, then move to <strong>GRE Vocabulary II</strong> (cobalt indigo) for 600 more with zero overlap.</li>
+  <li>Read the memory hook and at least two or three of the five example sentences whenever you miss a word, and hit <strong>Listen</strong> to check pronunciation aloud.</li>
+  <li>Use the <strong>Finish-line calculator</strong> (<code>Plan</code>) and the <strong>Daily item cap</strong> inside each trainer so your workload stays sustainable.</li>
+</ol>
+<p><strong>Learning routine:</strong> Clear due reviews first, then add 10–20 new words a day. Consistency beats cramming.</p>
+<p><strong>Repetition and recall:</strong> Part I uses a strict 5-correct climb (+1, +3, +7, +14 days); Part II defaults to a brisker 3-correct climb (+1, +3 days) so 600 extra words stay achievable.</p>
+<p><strong>Use it in real communication:</strong> Complete the “Your turn” prompt under the examples and try using two words from today in a message or journal note.</p>
+<p class="guideWarn"><strong>Worst way to use it:</strong> Opening both decks at once on day one and pushing past your daily cap until recall drops.</p>
+</details>
+
+<footer id="note">Progress stays in this browser. Each trainer keeps its own saved record and export/import backup inside Decks.</footer>
+</main>
+<script>
+try{localStorage.setItem('english-lab-last','vocabulary')}catch{}
+function refresh(){
+  const now=Date.now();
+  let seenAll=0, masAll=0, dueAll=0;
+  document.querySelectorAll('[data-deck]').forEach(el=>{
+    el.dataset.base ||= el.textContent;
+    el.textContent=el.dataset.base;
+    try{
+      const raw=localStorage.getItem(el.dataset.deck);
+      if(!raw)return;
+      const s=JSON.parse(raw), stats=s.stats||{};
+      const total=Number(el.dataset.total)||500;
+      let seen=0, mas=0, due=0;
+      for(const r of Object.values(stats)){
+        if(!r)continue;
+        if(r.seen)seen++;
+        if(r.mastered||r.known)mas++;
+        else if(r.due&&r.due<=now)due++;
+      }
+      seenAll+=seen; masAll+=mas; dueAll+=due;
+      if(seen||mas){
+        el.textContent=mas+' / '+total+' mastered · '+seen+' seen'+(due?' · '+due+' due':'');
+      }
+    }catch{}
+  });
+  const sum=document.getElementById('summary');
+  sum.hidden=!(seenAll||masAll);
+  document.getElementById('overall').textContent=masAll.toLocaleString('en-GB')+' / 1,100 mastered';
+  document.getElementById('meter').value=masAll;
+  document.getElementById('todo').textContent=seenAll.toLocaleString('en-GB')+' seen'+(dueAll?' · '+dueAll+' due today':'');
+}
+refresh();addEventListener('pageshow',refresh);addEventListener('storage',refresh);addEventListener('focus',refresh);
+</script>
+<script src="../menu.js?v=12" data-subject="vocab"></script></body></html>
