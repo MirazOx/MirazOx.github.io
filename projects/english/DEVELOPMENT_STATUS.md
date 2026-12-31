@@ -5,7 +5,7 @@ Last updated: 31 December 2026
 ## Working
 
 - Dashboard with progress, resume link, Mixed practice, My errors and Reported items.
-- Seven 500-item trainers with scheduled reviews and extra drills. Six have mock tests; GRE Vocabulary does not.
+- Seven 500-item trainers with scheduled reviews, extra drills and mock tests.
 - The Speaking Lab with 210 frames, reviews, challenges, a weekly test, a corrections log, device transfer and offline use.
 - Trainer-specific guidance in all ten dashboard trainers.
 - `scripts/check-english-lab.mjs` for data and guidance.
@@ -18,7 +18,7 @@ Each headword also carries four additional example sentences (five distinct sent
 
 All 500 headwords now include `links` (related forms, common collocations and usage distinctions), powering both the card reveals and the 500-word “Word families” lookup dialog. Genuine secondary and easily misread GRE trap notes now cover 117 words (up from 55), with matching trap examples and seven precision refinements (`analgesia`, `axiom`, `crescendo`, `sanguine`, `prevaricate`, `iniquity`, `metaphor`). One-tap British-English pronunciation audio (`speechSynthesis`, no external APIs) appears on Learn (word front and revealed answer) and Browse cards.
 
-The top header keeps four compact buttons (`Timer`, `Plan`, `Settings`, `Dark`/`Light`) so practice begins immediately beneath the tabs with no stacked panels or toolbar strip above the card. `Settings` opens a dialog containing study mode, mastery target, the trainer guide (`#guide`) and a link to Mixed practice; `Plan` opens the “Finish-line calculator” dialog (`#dlgPlanner`, also linked from Decks alongside Mixed practice). The separate “Word families” modal button and “Report a question” bar are removed on GRE Vocabulary because word families appear on every card and in Browse search. The calculator runs the exact `+1, +3, +7, +14`-day spaced-repetition simulation in the background (no chart) using daily new words, reading style, expected accuracy, mastery target, weekly schedule, skipped familiar words, an optional daily workload cap, and optional live progress from `STATE.stats`.
+The top header keeps four compact buttons (`Timer`, `Plan`, `Settings`, `Dark`/`Light`) so practice begins immediately beneath the tabs with no stacked panels or toolbar strip above the card. `Settings` opens a dialog containing study mode, mastery target, daily item cap, the trainer guide (`#guide`) and a link to Mixed practice; `Plan` opens the “Finish-line calculator” dialog (`#dlgPlanner`, also linked from Decks alongside Mixed practice). The separate “Word families” modal button and “Report a question” bar are removed on GRE Vocabulary because word families appear on every card and in Browse search. The calculator runs the exact `+1, +3, +7, +14`-day spaced-repetition simulation in the background (no chart) using daily new words, reading style, expected accuracy, mastery target, weekly schedule, skipped familiar words, an optional daily workload cap, and optional live progress from `STATE.stats`. A daily item cap setting in Settings (synced with the calculator) tracks today's attempts and notifies the learner upon reaching and going past the cap. A dedicated **Mock** tab (`#v-mock`) provides reshuffled strict exact-match quizzes (all words, GRE Traps, practised, or weak & missed; 10–50 questions; mixed, strict typing, or MCQ) with a full review breakdown, optional Error Log forwarding and saved recent history.
 
 ## Grammar practice
 

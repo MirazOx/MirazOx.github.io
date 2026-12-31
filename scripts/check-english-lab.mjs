@@ -31,6 +31,7 @@ for(const n of ['articles','prepositions','collocations','confusables','idioms',
     check(bank.filter(w=>w.gre).length>=115&&bank.every(w=>!(w.gre||'').includes('*')||w.word==='abate'),'vocabulary: '+bank.filter(w=>w.gre).length+' GRE trap notes intact and expanded')
     check(html.includes('function speakWord(')&&html.includes('data-speak='),'vocabulary: one-tap pronunciation audio controls present')
     check(html.includes('id="dlgPlanner"')&&html.includes('id="dlgSettings"')&&html.includes('function runPlanner('),'vocabulary: compact dialogs for Settings and Finish-line calculator present')
+    check(html.includes('id="v-mock"')&&html.includes('function mockStart(')&&html.includes('id="cap-banner"'),'vocabulary: inline Mock Test and daily cap alert present')
     const dm=html.match(/const wordDepth\s*=\s*(\{[\s\S]*?\n\});\s*function loadNext\b/)
     const wordDepth=dm?JSON.parse(dm[1]):null
     const hookLabels=new Set(['Root','Origin','Antonym','Confusable with','Typical use','Purpose'])

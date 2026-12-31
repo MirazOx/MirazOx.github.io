@@ -277,6 +277,47 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
 .pl-tip{margin:0 !important;font-size:13.5px !important;line-height:1.5 !important;color:var(--ink) !important;border-left:3px solid var(--brand);padding:2px 0 2px 10px}
 .pl-jump{background:none;border:0;padding:0;margin:0 0 14px;color:var(--brand);font:600 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media(max-width:620px){.pl-grid{grid-template-columns:1fr}.pl-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* daily cap banner */
+.cap-banner{display:none;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:10px;margin:0 0 12px;font-family:var(--sans);font-size:13.5px;line-height:1.4;background:var(--brand-bg);border:1px solid var(--brand-border);color:var(--ink)}
+.cap-banner.show{display:flex}
+.cap-banner.is-over{background:var(--redbg);border-color:var(--red);color:var(--ink)}
+.cap-banner.is-over strong{color:var(--red)}
+.cap-banner button{background:none;border:0;padding:2px 0;font:600 13px var(--sans);color:var(--brand);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.cap-banner.is-over button{color:var(--red)}
+.set-cap-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0;font-size:15px}
+.set-cap-row label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.set-cap-row input[type="checkbox"]{width:16px;height:16px;accent-color:var(--brand);margin:0;cursor:pointer}
+.set-cap-row select{font:600 14px/1.35 var(--sans);min-height:38px;padding:5px 10px;border-radius:10px;border:1px solid var(--line);color:var(--brand);background:var(--card)}
+.set-cap-row select:disabled{opacity:.45;cursor:not-allowed}
+/* mock test */
+.mock-panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:22px 24px;box-shadow:var(--shadow)}
+.mock-panel h2{font-family:var(--serif);font-weight:500;font-size:26px;margin:0 0 6px;color:var(--ink)}
+.mock-sub{margin:0 0 16px;font-size:14.5px;color:var(--ink2);line-height:1.5}
+.mock-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-family:var(--mono);font-size:12px;color:var(--ink2);letter-spacing:.04em}
+.mock-fb{margin-top:14px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.mock-fb.ok{border-left:4px solid var(--green)}
+.mock-fb.bad{border-left:4px solid var(--red)}
+.mock-fb .mock-verdict{font-weight:700;font-size:14.5px;margin:0 0 4px}
+.mock-fb.ok .mock-verdict{color:var(--green)}
+.mock-fb.bad .mock-verdict{color:var(--red)}
+.mock-fb p{margin:4px 0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.mock-fb .mock-ex{font-family:var(--serif);font-style:italic;color:var(--ink2);font-size:15px}
+.mock-score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.mock-score .big{font-family:var(--serif);font-size:clamp(34px,7vw,44px);font-weight:600;line-height:1;color:var(--ink)}
+.mock-score .pct{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--brand)}
+.mock-review{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.mock-item{border:1px solid var(--line);border-left:3.5px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--paper);overflow-wrap:anywhere}
+.mock-item.ok{border-left-color:var(--green)}
+.mock-item.bad{border-left-color:var(--red)}
+.mock-item .mi-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.mock-item .mi-w{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink)}
+.mock-item p{margin:3px 0;font-size:13.5px;color:var(--ink2);line-height:1.45}
+.mock-hist{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.mock-hist h3{font-family:var(--sans);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin:0 0 8px}
+.mock-hist-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dotted var(--line);font-size:13.5px;color:var(--ink2)}
+.mock-hist-row:last-child{border-bottom:0}
+.mock-hist-row b{color:var(--ink)}
+.mock-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 </style>
 <link rel="stylesheet" href="../lab.css?v=7"><link rel="icon" href="../gre.svg"></head>
 <body>
@@ -301,7 +342,8 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
     <div class="dlg-sec">
       <label class="dlg-row">Answer format <select id="greMode"><option value="path">Guided · choose, then type</option><option value="type">Typing only · sentence</option><option value="recall">Typing only · definition</option><option value="choice">MCQ only</option><option value="word">Flashcards · self-rated</option></select></label>
       <label class="dlg-row">Mastery target <select id="greCount"><option value="5">5 correct</option><option value="3">3 correct</option></select></label>
-      <p class="dlg-note">Guided practice starts with recognition, then alternates definition and sentence recall. Reviews come after 1, 3, 7 and 14 days. Early practice keeps your streak unchanged. A miss restarts it. Changing the target keeps past mastery.</p>
+      <div class="set-cap-row"><label><input type="checkbox" id="set-cap-on"><span>Daily item cap</span></label><select id="set-cap-limit" aria-label="Daily item cap limit" disabled><option value="20">20 / day</option><option value="30">30 / day</option><option value="40">40 / day</option><option value="50">50 / day</option><option value="60" selected>60 / day</option><option value="80">80 / day</option><option value="100">100 / day</option><option value="120">120 / day</option></select></div>
+      <p class="dlg-note">Guided practice starts with recognition, then alternates definition and sentence recall. Reviews come after 1, 3, 7 and 14 days. Early practice keeps your streak unchanged. A miss restarts it. Changing the target keeps past mastery. Strict typing mode requires the exact target word or form.</p>
     </div>
     <div class="dlg-sec">
       <details class="grePanel labGuide" id="guide"><summary>How to get the most out of this trainer</summary>
@@ -332,7 +374,7 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
       <label class="pl-field"><span>Already know (“I know it”)</span><select id="pl-skip"><option value="0" selected>0 words skipped</option><option value="50">~50 words skipped</option><option value="100">~100 words skipped</option><option value="150">~150 words skipped</option><option value="200">~200 words skipped</option><option value="250">~250 words skipped</option></select></label>
     </div>
     <div class="pl-checks">
-      <label class="pl-check"><input type="checkbox" id="pl-cap-on"><span>Cap daily workload at</span><select id="pl-cap" aria-label="Daily workload cap" disabled><option value="40">40 items</option><option value="60" selected>60 items</option><option value="80">80 items</option><option value="100">100 items</option><option value="120">120 items</option></select></label>
+      <label class="pl-check"><input type="checkbox" id="pl-cap-on"><span>Cap daily workload at</span><select id="pl-cap" aria-label="Daily workload cap" disabled><option value="20">20 items</option><option value="30">30 items</option><option value="40">40 items</option><option value="50">50 items</option><option value="60" selected>60 items</option><option value="80">80 items</option><option value="100">100 items</option><option value="120">120 items</option></select></label>
       <label class="pl-check"><input type="checkbox" id="pl-progress"><span>Start from my current progress</span></label>
     </div>
     <div class="pl-out" id="pl-out" aria-live="polite"></div>
@@ -341,6 +383,7 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
   <nav class="tabs" aria-label="Sections">
     <button data-v="learn" class="active">Learn</button>
     <button data-v="decks">Decks</button>
+    <button data-v="mock">Mock</button>
     <button data-v="log">Error Log <span class="badge" id="nav-log-badge" style="display:none;"></span></button>
     <button data-v="browse">Browse</button>
   </nav>
@@ -353,6 +396,10 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
         <span id="p-txt">0 / 500 mastered</span>
       </div>
       <div class="bar"><div id="p-bar"></div></div>
+    </div>
+    <div class="cap-banner" id="cap-banner" role="status" aria-live="polite">
+      <span id="cap-banner-text"></span>
+      <button type="button" id="cap-adjust">Adjust cap</button>
     </div>
     <div class="card">
       <div class="prompt">Recall the meaning</div>
@@ -434,6 +481,11 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
       <input type="file" id="file-import" accept=".json" style="display:none">
       <button id="btn-reset" class="danger">Hard Reset</button>
     </div>
+  </section>
+
+  <!-- MOCK -->
+  <section id="v-mock" class="view">
+    <div id="mock-root"></div>
   </section>
 
   <!-- LOG -->
@@ -581,10 +633,60 @@ function clearFocus() {
 
 
 // Logic
+const todayKey=()=>new Date().toLocaleDateString('sv-SE');
+const capCfg=()=>{
+  if(!STATE.dailyCap||typeof STATE.dailyCap!=='object')STATE.dailyCap={enabled:false,limit:60};
+  const limit=Number(STATE.dailyCap.limit)||60;
+  return {enabled:!!STATE.dailyCap.enabled,limit};
+};
+function todayCount(){
+  const dk=todayKey();
+  if(!STATE.today||STATE.today.d!==dk){
+    let count=0;
+    const now=new Date(), y=now.getFullYear(), m=now.getMonth(), d=now.getDate();
+    if(Array.isArray(STATE.log)){
+      for(const e of STATE.log){
+        const dt=new Date(e.t);
+        if(dt.getFullYear()===y&&dt.getMonth()===m&&dt.getDate()===d)count++;
+      }
+    }
+    STATE.today={d:dk,n:count};
+  }
+  return STATE.today.n||0;
+}
+function syncCapUI(){
+  const c=capCfg();
+  if(el('set-cap-on'))el('set-cap-on').checked=c.enabled;
+  if(el('set-cap-limit')){el('set-cap-limit').value=String(c.limit);el('set-cap-limit').disabled=!c.enabled;}
+  if(el('pl-cap-on'))el('pl-cap-on').checked=c.enabled;
+  if(el('pl-cap')){el('pl-cap').value=String(c.limit);el('pl-cap').disabled=!c.enabled;}
+}
+function setDailyCap(enabled,limit){
+  const prev=capCfg();
+  STATE.dailyCap={enabled:!!enabled,limit:Number(limit)||prev.limit||60};
+  save();
+  syncCapUI();
+  updateProg();
+}
+function renderCapBanner(){
+  const b=el('cap-banner'), txt=el('cap-banner-text');
+  if(!b||!txt)return;
+  const c=capCfg(), n=todayCount();
+  if(!c.enabled||n<c.limit){b.classList.remove('show','is-over');return;}
+  b.classList.add('show');
+  if(n===c.limit){
+    b.classList.remove('is-over');
+    txt.innerHTML='<strong>Daily cap reached ('+n+' / '+c.limit+').</strong> Good place to wrap up for today.';
+  }else{
+    b.classList.add('is-over');
+    txt.innerHTML='<strong>Over daily cap: '+n+' / '+c.limit+' items today</strong> (+'+(n-c.limit)+' extra). Rest if recall feels tired.';
+  }
+}
 const goal=()=>STATE.goal===3?3:5;
 const mode=()=>STATE.mode||'path';
 function syncFormat(){
  el('greMode').value=mode();el('greCount').value=String(goal());el('countText').textContent=goal()+' correct across spaced reviews';
+ syncCapUI();
 }
 function record(result){
  if(STATE.cur==null)return;
@@ -603,9 +705,18 @@ function record(result){
  }
  const stage=studyMode==='word'?'self':studyMode==='choice'?'choice':'typed';
  s[stage]??=[0,0];s[stage][+ok]++;
+ const dk=todayKey();
+ if(!STATE.today||STATE.today.d!==dk)STATE.today={d:dk,n:todayCount()};
+ STATE.today.n=(STATE.today.n||0)+1;
+ const c=capCfg(), tCount=STATE.today.n;
  STATE.log.unshift({w:w.word,r:result,t:now,streak:s.streak,wrong:s.wrong,stage});
  STATE.log.length=Math.min(STATE.log.length,800);
  save();
+ if(c.enabled){
+   if(tCount===c.limit)toast('DAILY CAP REACHED ('+tCount+'/'+c.limit+') — SOLID SESSION.');
+   else if(tCount===c.limit+1)toast('OVER DAILY CAP ('+tCount+'/'+c.limit+') — CONSIDER STOPPING.');
+   else if(tCount>c.limit&&(tCount-c.limit)%10===0)toast('STILL OVER DAILY CAP ('+tCount+'/'+c.limit+').');
+ }
  return !ok?'Review this word again.':s.known?'Known word reviewed.':s.mastered?'Mastered · '+w.word:(!eligible?'Early practice · ':'')+s.streak+' of '+goal()+' · Next review '+new Date(s.due).toLocaleDateString('en-GB',{month:'short',day:'numeric'});
 }
 /* "I know it": a confidence shortcut. First click sends the word back for one
@@ -1799,8 +1910,10 @@ function updateProg(){
       if(el('btn-clear-focus')) el('btn-clear-focus').style.display = 'none';
   }
   const lastT = (STATE.log && STATE.log.length) ? STATE.log[0].t : 0;
-  el('p-txt').innerHTML = mas+' / '+N+' MASTERED' + (lastT ? ' <span class="muted" style="font-weight:400">· last practised '+ago(lastT)+'</span>' : '');
+  const c = capCfg(), tc = todayCount();
+  el('p-txt').innerHTML = mas+' / '+N+' MASTERED' + (c.enabled ? ' · <span style="font-weight:600;color:'+(tc>c.limit?'var(--red)':'var(--brand)')+'">'+tc+'/'+c.limit+' today</span>' : (lastT ? ' <span class="muted" style="font-weight:400">· last practised '+ago(lastT)+'</span>' : ''));
   el('p-bar').style.width=(mas/N*100)+'%';
+  renderCapBanner();
 
   const badge = el('nav-log-badge');
   if(badge) {
@@ -2132,6 +2245,7 @@ function switchView(v){
   document.querySelectorAll('.view').forEach(s=>s.classList.remove('show'));
   el('v-'+v).classList.add('show');
   if(v==='decks')renderDecks();
+  if(v==='mock')renderMock();
   if(v==='log')renderLog();
   if(v==='browse')renderBrowse();
 }
@@ -2446,6 +2560,191 @@ if(el('settingsToMix'))el('settingsToMix').onclick=()=>{if(dlgSettings&&dlgSetti
   const node=el(id); if(node)node.addEventListener('change',runPlanner);
 });
 if(el('pl-jump'))el('pl-jump').onclick=openPlanner;
+if(el('set-cap-on'))el('set-cap-on').addEventListener('change',e=>{
+  const lim=el('set-cap-limit')?Number(el('set-cap-limit').value):60;
+  setDailyCap(e.target.checked,lim);
+  if(dlgPlanner&&dlgPlanner.open)runPlanner();
+});
+if(el('set-cap-limit'))el('set-cap-limit').addEventListener('change',e=>{
+  setDailyCap(el('set-cap-on')?.checked,Number(e.target.value));
+  if(dlgPlanner&&dlgPlanner.open)runPlanner();
+});
+if(el('pl-cap-on'))el('pl-cap-on').addEventListener('change',e=>{
+  setDailyCap(e.target.checked,el('pl-cap')?Number(el('pl-cap').value):60);
+});
+if(el('pl-cap'))el('pl-cap').addEventListener('change',e=>{
+  setDailyCap(el('pl-cap-on')?.checked,Number(e.target.value));
+});
+if(el('cap-adjust'))el('cap-adjust').onclick=()=>{if(dlgSettings&&!dlgSettings.open){syncCapUI();dlgSettings.showModal();dlgSettings.scrollTop=0;}};
+
+/* ---------- inline Mock Test (strict exact-match grading) ---------- */
+let mockState=null;
+function mockPoolList(pool){
+  let idxs=WORDS.map((_,i)=>i).filter(i=>!paused(i));
+  if(pool==='seen')return idxs.filter(i=>(STATE.stats[i]?.seen||0)>0);
+  if(pool==='weak')return idxs.filter(i=>{const s=STATE.stats[i];return s&&(s.wrong+s.confused>0)&&!s.mastered&&!s.known;});
+  if(pool==='gre')return idxs.filter(i=>!!WORDS[i].gre);
+  return idxs;
+}
+function mockBuildQuestion(idx,face){
+  const W=WORDS[idx];
+  const expected=face==='recall'?W.word:W.fit;
+  let opts=null;
+  if(face==='choice'){
+    const group=WORDS.filter(z=>z!==W&&z.form===W.form&&z.pos.split('/')[0]===W.pos.split('/')[0]&&z.fit!==W.fit);
+    const rest=WORDS.filter(z=>z!==W&&z.pos.split('/')[0]===W.pos.split('/')[0]&&!group.includes(z));
+    opts=[W,...group.sort(()=>Math.random()-.5).concat(rest.sort(()=>Math.random()-.5)).slice(0,3)].sort(()=>Math.random()-.5).map(z=>z.fit);
+  }
+  return {idx,face,expected,opts,given:'',ok:null};
+}
+function mockStart(){
+  const pool=el('mock-pool').value;
+  const len=Number(el('mock-len').value)||20;
+  const fmt=el('mock-fmt').value;
+  const sendErr=el('mock-to-err').checked;
+  const list=mockPoolList(pool).sort(()=>Math.random()-.5);
+  if(!list.length){toast('NO WORDS IN THAT POOL');return;}
+  const take=list.slice(0,Math.min(len,list.length));
+  const faces=fmt==='mixed'?['choice','recall','type']:[fmt];
+  const qs=take.map((idx,k)=>mockBuildQuestion(idx,faces[k%faces.length]));
+  mockState={pool,fmt,sendErr,qs,i:0,done:false,logged:false,started:Date.now()};
+  renderMock();
+}
+function mockGrade(given){
+  if(!mockState||mockState.done)return;
+  const q=mockState.qs[mockState.i];
+  if(q.ok!==null)return;
+  const clean=t=>String(t||'').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  q.given=String(given||'').trim();
+  q.ok=clean(q.given)===clean(q.expected);
+  renderMock();
+}
+function mockFinish(){
+  mockState.done=true;
+  if(!mockState.logged){
+    mockState.logged=true;
+    const right=mockState.qs.filter(q=>q.ok).length;
+    const total=mockState.qs.length;
+    if(mockState.sendErr){
+      const now=Date.now();
+      for(const q of mockState.qs){
+        if(!q.ok){
+          const s=st(q.idx);
+          s.wrong++; s.seen++; s.last=now; s.mastered=false; s.streak=0; s.due=0;
+          STATE.log.unshift({w:WORDS[q.idx].word,r:'miss',t:now,streak:0,wrong:s.wrong,stage:'mock'});
+        }
+      }
+      STATE.log.length=Math.min(STATE.log.length,800);
+    }
+    if(!Array.isArray(STATE.mocks))STATE.mocks=[];
+    STATE.mocks.unshift({t:Date.now(),right,total,pool:mockState.pool,fmt:mockState.fmt});
+    STATE.mocks.length=Math.min(STATE.mocks.length,10);
+    save();
+    updateProg();
+  }
+  renderMock();
+}
+function renderMock(){
+  const root=el('mock-root');
+  if(!root)return;
+  if(!mockState){
+    const cAll=mockPoolList('all').length, cSeen=mockPoolList('seen').length, cWeak=mockPoolList('weak').length, cGre=mockPoolList('gre').length;
+    const hist=Array.isArray(STATE.mocks)?STATE.mocks:[];
+    const poolLbl={all:'All 500',seen:'Practised',weak:'Weak & missed',gre:'GRE Traps'};
+    const fmtLbl={mixed:'Mixed',type:'Strict typing · sentence',recall:'Strict typing · definition',choice:'MCQ only'};
+    root.innerHTML='<div class="mock-panel">'
+      +'<h2>Mock test</h2>'
+      +'<p class="mock-sub">A freshly shuffled quiz with strict exact-match grading. Pick your pool, length and format below.</p>'
+      +'<div class="pl-grid">'
+        +'<label class="pl-field"><span>Word pool</span><select id="mock-pool">'
+          +'<option value="all">All words ('+cAll+')</option>'
+          +'<option value="gre">GRE Trap words ('+cGre+')</option>'
+          +'<option value="seen"'+(cSeen?'':' disabled')+'>Practised words ('+cSeen+')</option>'
+          +'<option value="weak"'+(cWeak?'':' disabled')+'>Weak &amp; missed ('+cWeak+')</option>'
+        +'</select></label>'
+        +'<label class="pl-field"><span>Length</span><select id="mock-len"><option value="10">10 questions</option><option value="20" selected>20 questions</option><option value="30">30 questions</option><option value="50">50 questions</option></select></label>'
+        +'<label class="pl-field"><span>Format</span><select id="mock-fmt"><option value="mixed" selected>Mixed (MCQ + strict typing)</option><option value="type">Strict typing · sentence</option><option value="recall">Strict typing · definition</option><option value="choice">MCQ only</option></select></label>'
+      +'</div>'
+      +'<div class="pl-checks"><label class="pl-check"><input type="checkbox" id="mock-to-err" checked><span>Send missed words to Error Log</span></label></div>'
+      +'<div class="mock-actions"><button type="button" class="btn-primary" id="mock-start" style="border-radius:10px;padding:11px 20px;font-size:15px;font-weight:600">Start mock test</button></div>'
+      +(hist.length?'<div class="mock-hist"><h3>Recent tests</h3>'+hist.map(h=>'<div class="mock-hist-row"><span><b>'+h.right+'/'+h.total+'</b> ('+Math.round(h.right/h.total*100)+'%) · '+esc(poolLbl[h.pool]||h.pool)+' · '+esc(fmtLbl[h.fmt]||h.fmt)+'</span><span>'+ago(h.t)+'</span></div>').join('')+'</div>':'')
+      +'</div>';
+    el('mock-start').onclick=mockStart;
+    return;
+  }
+  if(mockState.done){
+    const right=mockState.qs.filter(q=>q.ok).length, total=mockState.qs.length, pct=Math.round(right/total*100);
+    const missed=mockState.qs.filter(q=>!q.ok).length;
+    root.innerHTML='<div class="mock-panel">'
+      +'<h2>Test complete</h2>'
+      +'<div class="mock-score"><span class="big">'+right+' / '+total+'</span><span class="pct">'+pct+'%</span></div>'
+      +'<p class="mock-sub">'+(missed?(mockState.sendErr?missed+' missed word'+(missed===1?' was':'s were')+' sent to your Error Log so you can drill them cleanly.':missed+' missed word'+(missed===1?'':'s')+'. Error Log was left unchanged.'):'Flawless run — every single answer matched exactly.')+'</p>'
+      +'<div class="mock-actions">'
+        +'<button type="button" class="btn-primary" id="mock-new" style="border-radius:10px;padding:10px 18px;font-weight:600">New mock test</button>'
+        +(missed&&mockState.sendErr?'<button type="button" class="btn-outline" id="mock-fix" style="border-radius:10px;padding:10px 18px;font-weight:600">Practise Error Log</button>':'')
+      +'</div>'
+      +'<div class="mock-review">'+mockState.qs.map((q,k)=>{
+        const W=WORDS[q.idx];
+        return '<div class="mock-item '+(q.ok?'ok':'bad')+'">'
+          +'<div class="mi-h"><span class="mi-w">'+(k+1)+'. '+esc(W.word)+' <span class="pos">'+esc(W.pos)+'</span>'+speakBtnHtml(W.word,true)+'</span><span class="tag '+(q.ok?'t-c':'t-m')+'">'+(q.ok?'CORRECT':'MISSED')+'</span></div>'
+          +(!q.ok?'<p>Your answer: <b>'+esc(q.given||'(blank)')+'</b> · Expected: <b>'+esc(q.expected)+'</b></p>':'')
+          +'<p>'+esc(W.def)+'</p>'
+          +(W.gre?'<p style="color:var(--brand)"><b>GRE TRAP:</b> '+esc(W.gre)+'</p>':'')
+        +'</div>';
+      }).join('')+'</div></div>';
+    el('mock-new').onclick=()=>{mockState=null;renderMock();};
+    if(el('mock-fix'))el('mock-fix').onclick=()=>{mockState=null;setFocus('err');};
+    return;
+  }
+  const q=mockState.qs[mockState.i], W=WORDS[q.idx], total=mockState.qs.length;
+  const pct=Math.round((mockState.i+(q.ok!==null?1:0))/total*100);
+  const promptTxt=q.face==='recall'?'Recall the headword · '+W.pos:q.face==='choice'?'Choose the best fit':'Type the exact form that fits';
+  const mainTxt=q.face==='recall'?W.def:W.gap.replace('___','______');
+  let bodyHtml='';
+  if(q.face==='choice'){
+    bodyHtml='<div class="mcq-opts">'+q.opts.map(opt=>{
+      let cls='mcq-btn';
+      if(q.ok!==null){if(opt===q.expected)cls+=' correct';else if(opt===q.given)cls+=' wrong';}
+      return '<button type="button" class="'+cls+'"'+(q.ok!==null?' disabled':'')+' data-mopt="'+esc(opt)+'">'+esc(opt)+'</button>';
+    }).join('')+'</div>';
+  }else if(q.ok===null){
+    bodyHtml='<form id="mockForm" class="answerLine"><input id="mockInput" aria-label="Your answer" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="Type your exact answer"><button class="labCTA" type="submit">Check</button><button class="labLink" type="button" id="mockSkip">Reveal</button></form>'
+      +'<p class="small">'+(q.face==='recall'?'Starts with '+esc(W.word[0])+' · '+W.word.length+' letters':'Meaning · '+esc(W.def))+'</p>';
+  }else{
+    bodyHtml='<p class="small" style="margin:8px 0 0">Your answer: <b>'+esc(q.given||'(revealed)')+'</b></p>';
+  }
+  let fbHtml='';
+  if(q.ok!==null){
+    const isLast=mockState.i===total-1;
+    fbHtml='<div class="mock-actions" style="margin-top:14px"><button type="button" class="btn-primary" id="mockNext" style="width:100%;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:600">'+(isLast?'See results →':'Next question →')+'</button></div>'
+      +'<div class="mock-fb '+(q.ok?'ok':'bad')+'">'
+        +'<div class="mock-verdict">'+(q.ok?'Correct':'Missed — exact target: '+esc(q.expected))+'</div>'
+        +'<p><b>'+esc(W.word)+'</b> · '+esc(W.pos)+' '+esc(W.ipa||'')+speakBtnHtml(W.word,true)+'</p>'
+        +'<p>'+esc(W.def)+'</p>'
+        +(W.gre?'<p style="color:var(--brand)"><b>GRE TRAP:</b> '+esc(W.gre)+'</p>':'')
+        +'<p class="mock-ex">'+esc(W.ex)+'</p>'
+      +'</div>';
+  }
+  root.innerHTML='<div class="mock-panel">'
+    +'<div class="mock-top"><span>MOCK TEST · '+(mockState.i+1)+' OF '+total+'</span><button type="button" class="dlg-link" id="mockQuit" style="padding:0">Quit</button></div>'
+    +'<div class="bar" style="margin-bottom:16px"><div style="width:'+pct+'%"></div></div>'
+    +'<div class="prompt">'+esc(promptTxt)+'</div>'
+    +'<div class="word" style="font-size:clamp(1.3rem,4vw,1.8rem);margin-bottom:12px">'+esc(mainTxt)+'</div>'
+    +bodyHtml+fbHtml+'</div>';
+  if(el('mockQuit'))el('mockQuit').onclick=()=>{mockState=null;renderMock();};
+  if(q.face==='choice'&&q.ok===null){
+    root.querySelectorAll('[data-mopt]').forEach(b=>b.onclick=()=>mockGrade(b.dataset.mopt));
+  }
+  if(el('mockForm')){
+    el('mockForm').onsubmit=e=>{e.preventDefault();if(el('mockInput').value.trim())mockGrade(el('mockInput').value);};
+    el('mockInput').focus();
+  }
+  if(el('mockSkip'))el('mockSkip').onclick=()=>mockGrade('');
+  if(el('mockNext'))el('mockNext').onclick=()=>{
+    if(mockState.i<total-1){mockState.i++;renderMock();}
+    else mockFinish();
+  };
+}
 
 // Boot
 (async function(){ load(); syncFormat();loadNext(); updateProg(); })();
