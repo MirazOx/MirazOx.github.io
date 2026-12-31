@@ -124,8 +124,13 @@ nav.tabs button.active{color:var(--ink);border-bottom-color:var(--ink);font-weig
 .btns button:hover{border-color:var(--ink)}
 #btn-show{grid-column:2/-1;background:var(--btn);border-color:var(--btn);color:var(--btntext)}
 #btn-show:hover{opacity:.92}
-#btn-next{grid-column:1/-1;background:var(--btn);border-color:var(--btn);color:var(--btntext)}
-#btn-next:hover{opacity:.92}
+#q-btns-next-top{margin-top:14px}
+#btn-next-top{grid-column:1/-1;background:var(--btn);border-color:var(--btn);color:var(--btntext);transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .18s ease,opacity .16s ease;box-shadow:0 2px 10px -4px rgba(0,0,0,.3)}
+#btn-next-top:hover{opacity:1;transform:translateY(-1px);box-shadow:0 11px 24px -9px rgba(0,0,0,.45)}
+#btn-next-top:active{transform:translateY(0)}
+#q-btns-next{margin-top:16px}
+#btn-next{grid-column:1/-1;background:transparent;border:1px solid var(--line);color:var(--ink2);font-size:14px;font-weight:500;min-height:42px;padding:9px 14px;box-shadow:none}
+#btn-next:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-bg);opacity:1}
 .b-miss{color:var(--red) !important;border-color:var(--red) !important}
 .b-miss:hover{background:var(--red) !important;color:#fff !important}
 
@@ -273,6 +278,9 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
       <div class="ipa" id="q-ipa"></div>
       <div id="q-hint" style="display:none; font-family: var(--serif); font-size: 1.2rem; font-style: italic; color: var(--ink2); margin-top: 1.5rem; text-align: center;"></div>
       <div id="q-mcq" style="display:none; width: 100%;"></div>
+      <div class="btns" id="q-btns-next-top" style="display:none">
+        <button id="btn-next-top" type="button">Next Word [Space]</button>
+      </div>
       <div class="reveal" id="q-reveal" style="display:none">
         <p class="def" id="q-def"></p>
         <div class="gre" id="q-gre" style="display:none"></div>
@@ -294,7 +302,7 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
         <button data-r="confused">Confused [3]</button>
       </div>
       <div class="btns" id="q-btns-next" style="display:none">
-        <button id="btn-next" style="grid-column: 1 / -1;">Next Word [Space]</button>
+        <button id="btn-next" type="button" style="grid-column: 1 / -1;">Next Word →</button>
       </div>
       <div class="flash" id="q-flash"></div>
     </div>
@@ -1590,6 +1598,7 @@ function loadNext(keepCurrent = false){
     el('q-btns-back').style.display='none';
     el('q-mcq').style.display='none';
     el('q-btns-next').style.display='none';
+    el('q-btns-next-top').style.display='none';
     el('q-flash').textContent= STATE.focus === 'err' ? 'All active words from your error log have reached mastery! Exit focus to return to the full queue.' : 'Return for scheduled reviews or choose a deck for extra practice.';
     el('q-dots').innerHTML=''; el('q-seen').textContent='';
     updateProg(); return;
@@ -1606,6 +1615,7 @@ function loadNext(keepCurrent = false){
   el('q-mcq').innerHTML = '';
   el('q-mcq').style.display = 'none';
   el('q-btns-next').style.display = 'none';
+  el('q-btns-next-top').style.display = 'none';
   el('q-btns-front').style.display = 'none';
   el('q-btns-back').style.display = 'none';
 
@@ -2052,19 +2062,16 @@ function checkGRE(t){
  el('q-def').innerHTML='<b>'+(ok?'Correct':'Target answer')+' · '+esc(expected)+'</b><br>'+esc(w.word+' · '+w.pos+' '+w.ipa)+'<br>'+esc(w.def);
  el('q-reveal').style.display='block';shown=true;
  el('q-flash').textContent=record(ok?'correct':'miss');
- paintDots(st(STATE.cur));updateProg();el('q-btns-next').style.display='grid';
+ paintDots(st(STATE.cur));updateProg();el('q-btns-next').style.display='grid';el('q-btns-next-top').style.display='grid';
  if(ok&&mode()==='path'&&studyMode==='choice'){
   el('q-flash').textContent+=' · Recognition';
  }
 }
 el('greMode').onchange=e=>{STATE.mode=e.target.value;save();shown=false;loadNext(true)};
 el('greCount').onchange=e=>{STATE.goal=Number(e.target.value);save();syncFormat();if(STATE.cur!=null)paintDots(st(STATE.cur));updateProg()};
-if(el('btn-next')) {
-  el('btn-next').onclick = () => {
-      loadNext();
-      el('q-flash').textContent='';
-  };
-}
+const goNextWord = () => { loadNext(); el('q-flash').textContent=''; };
+if(el('btn-next-top')) el('btn-next-top').onclick = goNextWord;
+if(el('btn-next')) el('btn-next').onclick = goNextWord;
 
 
 el('btn-theme').onclick = () => {
