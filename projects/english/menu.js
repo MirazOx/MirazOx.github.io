@@ -143,7 +143,7 @@ if(!page){dashboard();window.addEventListener('pageshow',dashboard);window.addEv
 else if(page!=='vocabulary'){
  const row=document.createElement('div');row.className='labBar'
  const labels={articles:'Paragraphs',prepositions:'Contrast pairs',confusables:'Paired sentences','phrasal-verbs':'Word order & meanings',idioms:'Reverse recall',collocations:'New contexts',vocabulary:'Word families'}
- row.innerHTML=button('special',labels[page])+button('mix','Mixed practice')+button('report','Report a question')
+ row.innerHTML=button('special',labels[page])+button('report','Report a question')
  q('.tabs').after(row)
 }
 function logAttempt(n,id,ok,item){

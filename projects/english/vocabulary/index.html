@@ -357,7 +357,6 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
     <div class="dlg-sec">
       <div class="dlg-links">
         <button type="button" class="dlg-link" id="settingsToPlan">Finish-line calculator →</button>
-        <button type="button" class="dlg-link" data-lab="mix" id="settingsToMix">Mixed practice (all 7 trainers) →</button>
       </div>
     </div>
   </dialog>
@@ -451,7 +450,6 @@ nav.tabs button.active{border-bottom-color:var(--brand);border-bottom-width:3px;
     </div>
     <div class="decks-links">
       <button type="button" class="pl-jump" id="pl-jump">Finish-line calculator →</button>
-      <button type="button" class="pl-jump" data-lab="mix">Mixed practice (all 7 trainers) →</button>
     </div>
     
     <div class="deck" data-deck>
@@ -2555,7 +2553,6 @@ if(el('btn-plan'))el('btn-plan').onclick=openPlanner;
 if(el('closePlanner')&&dlgPlanner)el('closePlanner').onclick=()=>dlgPlanner.close();
 if(dlgPlanner)dlgPlanner.addEventListener('click',e=>{if(e.target===dlgPlanner)dlgPlanner.close();});
 if(el('settingsToPlan'))el('settingsToPlan').onclick=()=>{if(dlgSettings)dlgSettings.close();openPlanner();};
-if(el('settingsToMix'))el('settingsToMix').onclick=()=>{if(dlgSettings&&dlgSettings.open)dlgSettings.close();};
 ['pl-rate','pl-pace','pl-acc','pl-goal','pl-days','pl-skip','pl-cap-on','pl-cap','pl-progress'].forEach(id=>{
   const node=el(id); if(node)node.addEventListener('change',runPlanner);
 });
@@ -2749,5 +2746,5 @@ function renderMock(){
 // Boot
 (async function(){ load(); syncFormat();loadNext(); updateProg(); })();
 </script>
-<script>try{localStorage.setItem("english-lab-last","vocabulary")}catch{}</script><script src="../menu.js?v=10" data-subject="vocabulary"></script></body>
+<script>try{localStorage.setItem("english-lab-last","vocabulary")}catch{}</script><script src="../menu.js?v=11" data-subject="vocabulary"></script></body>
 </html>
