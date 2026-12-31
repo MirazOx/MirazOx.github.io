@@ -2,6 +2,10 @@
 
 Last updated: 1 January 2027
 
+## Dashboard and Vocabulary hub
+
+Cards show trainer names, counts and progress. Keep descriptions and promotional copy out of the cards. The Vocabulary hub retains its overall progress meter below the artwork.
+
 ## Shared vocabulary credit
 
 There are 92 reviewed Fieldnotes links to IELTS and 18 to GRE, giving 2,337 distinct entries across five collections. Credit is read from the originating deck on this browser. Completed Fieldnotes words appear in Known and leave default, error and mock queues. A native Known or Mastered record in the other direction removes that term from new Fieldnotes work. Original scores and existing review records stay intact.

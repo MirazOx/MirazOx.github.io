@@ -148,7 +148,12 @@ function dashboard(){
   if(n==='vocabulary'){const s2=status('vocabulary-2'),s3=status('vocabulary-3'),si=status('ielts-vocabulary');s={seen:s.seen+s2.seen+s3.seen+si.seen,due:s.due+s2.due+s3.due+si.due,res:[...s.res,...s2.res,...s3.res,...si.res]};}
   due+=s.due;s.res.forEach(id=>err.add(n+'/'+id))
   let line=a.querySelector('.labMuted')||document.createElement('span')
-  line.className='labMuted';line.textContent=(s.seen?s.seen+' of '+(n==='fieldnotes'?500:n==='grammar'?'1,764':n==='speaking'?210:n==='writing'?300:n==='vocabulary'?'1,947':500)+' practised':'Ready to start')+(s.due?' · '+s.due+' due':'')+(s.res.length?' · '+s.res.length+' to fix':'')
+  const total={fieldnotes:500,grammar:1764,speaking:210,writing:300,vocabulary:1947}[n]||500
+  const progress=s.seen.toLocaleString('en-GB')+' / '+total.toLocaleString('en-GB')
+  const extras=(s.due?' · '+s.due+'\u00a0due':'')+(s.res.length?' · '+s.res.length+'\u00a0to\u00a0fix':'')
+  line.className='labMuted'
+  line.textContent=progress+extras
+  a.setAttribute('aria-label',a.querySelector('h3').textContent+', '+s.seen+' of '+total+' practised'+extras)
   a.append(line)
  }
  let s=stats()
