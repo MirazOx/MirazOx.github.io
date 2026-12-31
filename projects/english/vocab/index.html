@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vocabulary · The English Lab</title>
-<meta name="description" content="Practise 1,407 GRE words, 540 zero-overlap IELTS words grounded in Cambridge Books 1–21 Reading, and 500 history and archaeology terms.">
+<meta name="description" content="Practise 1,407 GRE words, 540 IELTS words grounded in Cambridge Books 1–21 Reading, and 500 history and archaeology terms.">
 <link rel="canonical" href="https://mirazhossain.com/projects/english/vocab/">
-<link rel="stylesheet" href="../lab.css?v=11"><link rel="icon" href="../lab.svg">
+<link rel="stylesheet" href="../lab.css?v=12"><link rel="icon" href="../lab.svg">
 <script>try{const theme=localStorage.getItem('english-lab-theme')||localStorage.getItem('miraz-theme');if(theme)document.documentElement.dataset.theme=theme}catch{}</script>
 <style>
 *{box-sizing:border-box}
@@ -78,12 +78,12 @@ footer{padding:28px 0 38px;line-height:1.65}
 <div class="intro">
   <div>
     <h1>Vocabulary</h1>
-    <p><strong>1,407 GRE words · 540 IELTS words · 500 history and archaeology terms</strong></p>
-    <p>Start with IELTS Vocabulary (zero overlap with all 1,407 GRE words), move up through the three GRE decks, or explore <a href="#by-subject" style="color:var(--brand)">subject-specific vocabulary</a>. Each deck tracks progress separately.</p>
+    <p><strong>2,337 distinct vocabulary entries across GRE, IELTS and Fieldnotes</strong></p>
+    <p>Study a term once. A finished Fieldnotes batch gives you credit in IELTS and GRE. Words marked Known or Mastered there also count in <a href="#by-subject" style="color:var(--brand)">Fieldnotes</a>.</p>
   </div>
   <div class="summary" id="summary" hidden>
     <b id="overall"></b>
-    <progress id="meter" max="1947" value="0" aria-label="Words practised"></progress>
+    <progress id="meter" max="2337" value="0" aria-label="Words practised"></progress>
     <span id="todo"></span>
   </div>
 </div>
@@ -92,7 +92,7 @@ footer{padding:28px 0 38px;line-height:1.65}
   <a href="/projects/english/vocabulary/" class="card-gre1">
     <div class="row">
       <span class="icon"><img src="../gre.svg" alt=""></span>
-      <span class="badge-pill">Part I · Emerald</span>
+      <span class="badge-pill">Part I · Forest</span>
     </div>
     <h2>GRE Vocabulary I</h2>
     <p class="sample">Core 500 high-frequency words with <em>5-correct spaced mastery</em> (+1, +3, +7, +14 days) and 134 GRE trap notes.</p>
@@ -125,7 +125,7 @@ footer{padding:28px 0 38px;line-height:1.65}
       <span class="badge-pill">Books 1–21 · Amber</span>
     </div>
     <h2>IELTS Vocabulary</h2>
-    <p class="sample">540 zero-overlap words across 13 real Cambridge Reading topics (100 History &amp; archaeology) with <em>3-correct mastery</em> and paraphrase tips.</p>
+    <p class="sample">540 IELTS words across 13 real Cambridge Reading topics (100 History &amp; archaeology) with <em>3-correct mastery</em> and paraphrase tips.</p>
     <div class="foot"><span data-deck="ielts_vocab_v1" data-total="540">540 words · 2,700 sentences</span><strong>Open IELTS <span class="arrow">→</span></strong></div>
   </a>
 
@@ -153,7 +153,7 @@ footer{padding:28px 0 38px;line-height:1.65}
 
 <details class="grePanel labGuide" id="guide"><summary>How to get the most out of this trainer</summary>
 <ol>
-  <li>Start with <strong>GRE Vocabulary I</strong> (emerald green) to lock in the core 500 words, continue with <strong>GRE Vocabulary II</strong> (cobalt indigo), and finish with <strong>GRE Vocabulary III</strong> (warm plum) for full GregMat core coverage with zero overlap.</li>
+  <li>Start with <strong>GRE Vocabulary I</strong> (forest green) to lock in the core 500 words, continue with <strong>GRE Vocabulary II</strong> (cobalt indigo), and finish with <strong>GRE Vocabulary III</strong> (warm plum) for full GregMat core coverage with zero overlap.</li>
   <li>Read the memory hook and at least two or three of the five example sentences whenever you miss a word, and hit <strong>Listen</strong> to check pronunciation aloud.</li>
   <li>Use the <strong>Finish-line calculator</strong> (<code>Plan</code>) and the <strong>Daily item cap</strong> inside each trainer so your workload stays sustainable.</li>
 </ol>
@@ -163,47 +163,61 @@ footer{padding:28px 0 38px;line-height:1.65}
 <p class="guideWarn"><strong>Worst way to use it:</strong> Opening both decks at once on day one and pushing past your daily cap until recall drops.</p>
 </details>
 
-<footer id="note">Progress stays in this browser. Use Decks for GRE backups or Settings in Fieldnotes to transfer progress.</footer>
+<footer id="note">110 shared terms count once. Complete a Fieldnotes batch or mark a matching deck word Known or Mastered to earn credit in both places. Different meanings count separately. Progress stays in this browser. Use Decks for GRE backups or Settings in Fieldnotes to transfer progress.</footer>
 </main>
+<script src="../shared-words.js?v=1"></script>
 <script>
 try{localStorage.setItem('english-lab-last','vocabulary')}catch{}
 function refresh(){
   const now=Date.now();
   const count=document.getElementById('field-count');
   count.textContent='500 terms';
-  try{
-    const rows=Object.values(JSON.parse(localStorage.getItem('fieldnotes-history-v1')||'{}').stats||{}).filter(r=>r.tries);
-    const due=rows.filter(r=>r.due&&r.due<=now).length;
-    if(rows.length)count.textContent=rows.length+' / 500 practised · '+rows.filter(r=>r.stage===4&&r.done).length+' mastered'+(due?' · '+due+' due':'');
-  }catch{}
   let seenAll=0, masAll=0, dueAll=0;
+  const fieldCredit=window.WordCredit?.forField()||new Map()
+  try{
+    const field=JSON.parse(localStorage.getItem('fieldnotes-history-v1')||'{}')
+    const stats=field.version===2?field.stats||{}:{}
+    const rows=Object.values(stats), local=rows.filter(r=>r.done).length
+    const shared=[...fieldCredit.keys()].filter(id=>!stats[id]?.done).length
+    const due=rows.filter(r=>r.due&&r.due<=now).length
+    const unique=new Set(Object.values(window.WordCredit?.decks||{}).flatMap(d=>d.pairs.map(p=>p[0])))
+    for(const [id,r] of Object.entries(stats)){
+      if(!unique.has(+id)){
+        if(r.seen)seenAll++
+        if(r.done)masAll++
+      }
+    }
+    dueAll+=due
+    if(rows.length||shared)count.textContent=(local+shared)+' / 500 completed'+(shared?' · '+shared+' credited':'')+(due?' · '+due+' due':'')
+  }catch{}
   document.querySelectorAll('[data-deck]').forEach(el=>{
     el.dataset.base ||= el.textContent;
     el.textContent=el.dataset.base;
     try{
       const raw=localStorage.getItem(el.dataset.deck);
-      if(!raw)return;
-      const s=JSON.parse(raw), stats=s.stats||{};
+      const credits=window.WordCredit?.forDeck(el.dataset.deck)||new Set()
+      const s=JSON.parse(raw||'{}'), stats=s.stats||{};
       const total=Number(el.dataset.total)||500;
-      let seen=0, mas=0, due=0;
-      for(const r of Object.values(stats)){
-        if(!r)continue;
-        if(r.seen)seen++;
-        if(r.mastered||r.known)mas++;
-        else if(r.due&&r.due<=now)due++;
+      let seen=0, mas=0, due=0, credited=0;
+      for(let i=0;i<total;i++){
+        const r=stats[i]||{}
+        if(credits.has(i)||r.seen||r.known||r.mastered)seen++
+        if(r.mastered||r.known)mas++
+        else if(credits.has(i)){mas++;credited++}
+        else if(r.due&&r.due<=now)due++
       }
       seenAll+=seen; masAll+=mas; dueAll+=due;
       if(seen||mas){
-        el.textContent=mas+' / '+total+' mastered · '+seen+' seen'+(due?' · '+due+' due':'');
+        el.textContent=mas+' / '+total+' complete'+(credited?' · '+credited+' from Fieldnotes':'')+' · '+seen+' seen'+(due?' · '+due+' due':'');
       }
     }catch{}
   });
   const sum=document.getElementById('summary');
   sum.hidden=!(seenAll||masAll);
-  document.getElementById('overall').textContent=masAll.toLocaleString('en-GB')+' / 1,947 words mastered';
+  document.getElementById('overall').textContent=masAll.toLocaleString('en-GB')+' / 2,337 completed';
   document.getElementById('meter').value=masAll;
   document.getElementById('todo').textContent=seenAll.toLocaleString('en-GB')+' seen'+(dueAll?' · '+dueAll+' due today':'');
 }
 refresh();addEventListener('pageshow',refresh);addEventListener('storage',refresh);addEventListener('focus',refresh);
 </script>
-<script src="../menu.js?v=16" data-subject="vocab"></script></body></html>
+<script src="../menu.js?v=17" data-subject="vocab"></script></body></html>

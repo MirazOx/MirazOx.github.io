@@ -63,6 +63,15 @@ for(const n of ['articles','prepositions','collocations','confusables','idioms',
   const vhub=fs.readFileSync('projects/english/vocab/index.html','utf8')
   check(vhub.includes('/projects/english/vocabulary/')&&vhub.includes('/projects/english/vocabulary-2/')&&vhub.includes('/projects/english/vocabulary-3/')&&vhub.includes('/projects/english/ielts-vocabulary/'),'vocabulary cluster: hub links to all four trainers')
   guide('vocab-hub',vhub)
+  const bridge=new Function('window',fs.readFileSync('projects/english/shared-words.js','utf8')+';return window.WordCredit')({})
+  const field=new Function(fs.readFileSync('projects/english/fieldnotes/course.js','utf8')+';return words')()
+  const canon=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ise$/,'ize')
+  const catalog={gre500_v1:p1,gre2_v1:p2,gre3_v1:p3,ielts_vocab_v1:pi}
+  const allPairs=Object.values(bridge.decks).flatMap(d=>d.pairs)
+  check(allPairs.length===110&&bridge.decks.ielts_vocab_v1.pairs.length===92&&new Set(allPairs.map(p=>p[0])).size===110,'Shared vocabulary: 92 IELTS and 18 GRE terms')
+  for(const [key,{pairs}] of Object.entries(bridge.decks)){
+    check(pairs.every(([f,i,w])=>catalog[key][i].word===w&&canon(field[f].name)===canon(w)),key+' shared IDs match both banks')
+  }
 }
 const s=new Function(fs.readFileSync('projects/my200/data.js','utf8')+';return {cards,topics,extraExamples}')()
 check(s.cards.length===210&&!duplicates(s.cards.map(c=>c[0])),`speaking: ${s.cards.length} unique frames`)

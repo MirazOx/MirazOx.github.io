@@ -24,6 +24,10 @@ Progression: Correctness → Automaticity → Naturalness → Precision → Eloq
 
 Fieldnotes stores version 2 under the original localStorage key `fieldnotes-history-v1`. The old 200-term bank in `fieldnotes/words.js` is retained for ID checks. Keep the first 200 entries of `fieldnotes/course.js` in that order. Its batches array sets the teaching order independently of word IDs. The seven sentence slots correspond to cards, quiz, typing and four scheduled reviews. Reading passages are in `fieldnotes/readings.js`. The word bank is reference only. Exploration has independent scores and sits outside English Lab Mixed practice.
 
+## Shared vocabulary
+
+The reviewed ID pairs in `shared-words.js` connect matching meanings. Keep the deck indices stable and run the vocabulary checks after editing any bank. Credit comes from the source deck on the same browser. A Fieldnotes backup preserves its completed groups and the IDs in the current batch. Keep the original deck backups too when transferring progress. External credit never creates invented answers, streak days or review dates.
+
 ## Architecture
 
 Plain HTML, CSS and JavaScript. No framework, build step, package install, server or paid API.

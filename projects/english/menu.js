@@ -114,7 +114,8 @@ function status(n){
  const now=Date.now()
  if(n==='fieldnotes'){
    const rows=Object.values(saved.stats||{}).filter(s=>s.tries)
-   return {seen:rows.length,due:rows.filter(s=>s.due&&s.due<=now).length,res}
+   const credited=[...(window.WordCredit?.forField().keys()||[])].filter(i=>!saved.stats?.[i]?.tries).length
+   return {seen:rows.length+credited,due:rows.filter(s=>s.due&&s.due<=now).length,res}
  }
  if(n==='writing'){
    const today=Math.floor((now-new Date().getTimezoneOffset()*60000)/86400000)
@@ -125,10 +126,11 @@ function status(n){
    const nowday=Math.floor((now-new Date().getTimezoneOffset()*60000)/86400000)
    return {seen:Object.keys(saved.r||{}).length,due:Object.values(saved.r||{}).filter(s=>s.due<=nowday).length,res}
  }
- let seen=0,due=0
+ const shared=isVocabDeck(n)&&window.WordCredit?window.WordCredit.forDeck(keys[n]):new Set()
+ let seen=shared.size,due=0
  const blocked=flagged()
  for(const [id,r] of Object.entries(saved.stats||saved.q||{})){
-   if(isVocabDeck(n)&&!r.seen)continue
+   if(shared.has(+id)||isVocabDeck(n)&&!r.seen)continue
    seen++
    if(blocked[n+'/'+id])continue
    if(r.due&&r.due<=now||r.st==='ready')due++
@@ -182,7 +184,7 @@ function report(){
  open('Report a question','<p>'+safe(b.t)+'</p><textarea rows="3" id="reportText" aria-label="Reason" placeholder="Another answer works, a clue is missing…"></textarea><p class="labMuted">Save privately and pause this item in future practice. You can export it from Reported items.</p>'+button('saveReport','Save report','labCTA')+button('reports','See reports','labLink'))
 }
 async function getBank(n){
- if(page===n)return page==='vocabulary'?WORDS:BANK
+ if(page===n)return isVocabDeck(n)?WORDS:BANK
  const r=await fetch((page?'../':'./')+n+'/?practice=6');if(!r.ok)throw Error(n)
  const data=await r.text(),found=data.match(/const (?:_D|BANK)\s*=\s*(\[[\s\S]*?\]);\s*const (?:subject|BY|WORDS)\b/)
  if(!found)throw Error('No entries for '+n)
@@ -194,12 +196,13 @@ function project(n,b,i){
 async function mix(errors){
  focus=null;open(errors?'My errors':'Mixed practice','<p>Preparing your questions…</p>')
  let cards={},added=new Set(),set=[],held=flagged()
- const add=x=>{let key=x.n+'/'+x.id;if(!added.has(key)&&!held[key]){added.add(key);set.push(x)}}
+ const shared=Object.fromEntries(src.filter(isVocabDeck).map(n=>[n,window.WordCredit?.forDeck(keys[n])||new Set()]))
+ const add=x=>{if(shared[x.n]?.has(+x.id))return;let key=x.n+'/'+x.id;if(!added.has(key)&&!held[key]){added.add(key);set.push(x)}}
  if(errors)Object.values(ledger()).forEach(add)
  try{
  await Promise.all(src.map(async n=>{
   const bank=await getBank(n),s=status(n),saved=read(keys[n])
-  let pool=bank.map((b,i)=>project(n,b,i)).filter(x=>!held[n+'/'+x.id])
+  let pool=bank.map((b,i)=>project(n,b,i)).filter(x=>!held[n+'/'+x.id]&&!shared[n]?.has(+x.id))
   if(errors)pool=pool.filter(x=>s.res.includes(x.id))
   const rank=x=>{let r=(saved.q||saved.stats||{})[x.id];return r?.due<=Date.now()&&r?.due||r?.st==='ready'?0:s.res.includes(x.id)?1:2}
   cards[n]=pick(pool).sort((a,b)=>rank(a)-rank(b))
