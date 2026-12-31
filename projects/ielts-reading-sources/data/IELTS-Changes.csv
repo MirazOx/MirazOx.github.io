@@ -1,0 +1,448 @@
+﻿id,field,old,new,reason
+C03-T1-P1,status,Open,Matched,Source identified
+C03-T1-P1,source,,Cambridge University Press,Source identified
+C03-T1-P1,source_description,,"The Cambridge Encyclopedia of Space • edited by Michael Rycroft, 1990",Source identified
+C03-T1-P1,source_url,,https://archive.org/details/cambridgeencyclo0000rycr,Source identified
+C03-T1-P1,notes,The steam pigeon of Archytas and Chinese fire arrows.,The machine gun on a boat analogy matches word for word.,Source identified
+C03-T1-P2,status,Open,Matched,Source identified
+C03-T1-P2,source,,Scientific American,Source identified
+C03-T1-P2,source_description,,"The Global Tobacco Epidemic • Bartecchi, MacKenzie and Schrier, May 1995",Source identified
+C03-T1-P2,source_url,,https://doi.org/10.1038/scientificamerican0595-44,Source identified
+C03-T1-P2,notes,Nicotine exposure and second-hand smoke.,The sentence on nicotianine appears in the May 1995 issue.,Source identified
+C03-T2-P3,status,Open,Matched,Source identified
+C03-T2-P3,source,,Penguin Books,Source identified
+C03-T2-P3,source_description,,Understanding Organizations • Charles Handy,Source identified
+C03-T2-P3,source_url,,https://archive.org/details/understandingorg0000hand,Source identified
+C03-T2-P3,notes,"Focal roles, role sets and uniform insignia.",Opening sentence and the accountants example match. Several editions carry the text; the one used is unknown.,Source identified
+C03-T3-P2,status,Open,Matched,Source identified
+C03-T3-P2,source,,The Sciences,Source identified
+C03-T3-P2,source_description,,"Secrets of the Forest • Anna Roosevelt, November 1992, pp. 22–28",Source identified
+C03-T3-P2,source_url,,https://doi.org/10.1002/j.2326-1951.1992.tb02428.x,Source identified
+C03-T3-P2,notes,Holmberg and the Sirionó in the Bolivian Amazon.,"Identical title, same subject, and an author who works on Amazonian archaeology. Article text was not available to compare.",Source identified
+C03-T3-P3,status,Open,Matched,Source identified
+C03-T3-P3,source,,Quest (Marshall Cavendish),Source identified
+C03-T3-P3,source_description,,"Science partwork, 1989–1995 • article title not recorded",Source identified
+C03-T3-P3,source_url,,https://archive.org/details/img20250621_17521797,Source identified
+C03-T3-P3,notes,"Weather, atmospheric ions and serotonin.",The divers sentence and the one that follows it match the scanned issue.,Source identified
+C04-T1-P2,status,Open,Matched,Source identified
+C04-T1-P2,source,,Sierra Club Books,Source identified
+C04-T1-P2,source_description,,"The Sierra Club Handbook of Whales and Dolphins • Leatherwood and Reeves, 1983",Source identified
+C04-T1-P2,source_url,,https://archive.org/details/sierraclubhandbo00leat,Source identified
+C04-T1-P2,notes,Taste and eye position in cetaceans.,Stereoscopic vision and taste bud passages match with light editing.,Source identified
+C04-T3-P3,status,Open,Matched,Source identified
+C04-T3-P3,source,,Cambridge University Press,Source identified
+C04-T3-P3,source_description,,"The Cambridge Encyclopedia of Language • David Crystal, 1987, section Obtaining linguistic data",Source identified
+C04-T3-P3,source_url,,https://archive.org/details/cambridgeencycl000crys,Source identified
+C04-T3-P3,notes,Native informants and linguistic corpora.,Opening sentence and the observer’s paradox passage match.,Source identified
+C05-T4-P3,status,Open,Matched,Source identified
+C05-T4-P3,source,,Benjamin Cummings,Source identified
+C05-T4-P3,source_description,,Ecology: The Experimental Analysis of Distribution and Abundance • Charles J. Krebs,Source identified
+C05-T4-P3,source_url,,https://archive.org/details/ecologyexperimen0000kreb,Source identified
+C05-T4-P3,notes,Photoperiodism and breeding cycles.,Photoperiodism sentence matches the 2001 edition. The edition used is unknown.,Source identified
+C08-T4-P3,status,Partial,Matched,Source identified
+C08-T4-P3,source,AntWiki,CSIRO Publishing,Source identified
+C08-T4-P3,source_description,Collecting Ants,"Australian Ants: Their Biology and Identification • Steven Shattuck, 1999",Source identified
+C08-T4-P3,source_url,https://antwiki.org/wiki/Collecting_Ants,https://archive.org/details/australianantsth0000shat,Source identified
+C08-T4-P3,notes,"The opening, jars and taxonomy versus ecology match. An earlier source may underlie both versions.","Near-verbatim sentence on series from a single nest. AntWiki, previously listed as a partial match, carries similar text: https://antwiki.org/wiki/Collecting_Ants",Source identified
+C20-T1-P2,status,Open,Matched,Source identified
+C20-T1-P2,source,,Geographical,Source identified
+C20-T1-P2,source_description,,"Return of the Elm • Mark Rowe, June 2021, p. 34",Source identified
+C20-T1-P2,source_url,,https://www.pressreader.com/uk/geographical/20210601/281968905571722,Source identified
+C20-T1-P2,notes,Mark Rowe is named in the passage. Original outlet unverified.,The magazine’s introduction carries the same Mark Rowe line as the passage.,Source identified
+C20-T4-P3,status,Open,Matched,Source identified
+C20-T4-P3,source,,New Scientist,Source identified
+C20-T4-P3,source_description,,"Guardian dogs feature • Isabelle Groc, 21 May 2022, author’s copy",Source identified
+C20-T4-P3,source_url,,https://www.isabellegroc.com/wp-content/uploads/2022/06/F_guardian-dogs-READ-ONLY-1.pdf,Source identified
+C20-T4-P3,notes,Dan Macon and Linda van Bommel are leads. Original feature unverified.,"Same argument, and four of the five people named in the IELTS task appear in the feature. Bethany Smith was not found in the extracted text.",Source identified
+C09-T1-P1,status,Open,Matched,Source identified
+C09-T1-P1,source,,Gale,Source identified
+C09-T1-P1,source_description,,Encyclopedia of World Biography: William Henry Perkin,Source identified
+C09-T1-P1,source_url,,https://www.encyclopedia.com/people/history/historians-miscellaneous-biographies/william-henry-perkin,Source identified
+C09-T1-P1,notes,Anecdote about Perkin’s laboratory work.,"Several sentences match with light editing, including the Thomas Hall and Robert Pullar passages.",Source identified
+C15-T1-P1,status,Open,Matched,Source identified
+C15-T1-P1,source,,Portable Press,Source identified
+C15-T1-P1,source_description,,"Uncle John’s Curiously Compelling Bathroom Reader: The Nutmeg Wars • 2006, reprinted by Neatorama in 2012",Source identified
+C15-T1-P1,source_url,,https://www.neatorama.com/2012/08/06/The-Nutmeg-Wars/,Source identified
+C15-T1-P1,notes,Several histories cover the Banda Islands trade. No matching publication verified.,"The VOC figures, the lime treatment and the closing sequence match almost word for word. The opening botanical section is not from this article.",Source identified
+C17-T3-P1,status,Open,Matched,Source identified
+C17-T3-P1,source,,Australian Government,Source identified
+C17-T3-P1,source_description,,Species Profile and Threats Database: Thylacinus cynocephalus,Source identified
+C17-T3-P1,source_url,,https://environment.gov.au/cgi-bin/sprat/public/publicspecies.pl?taxon_id=342,Source identified
+C17-T3-P1,notes,"The Tasmanian tiger. Several museum sources share facts, but no single matching text verified.","Description, measurements, Murray Cave fossil and dingo passages match almost word for word.",Source identified
+C14-T4-P3,status,Open,Matched,Source identified
+C14-T4-P3,source,,The Atlantic,Source identified
+C14-T4-P3,source_description,,"How Bad Is Ocean Garbage, Really? • 1 April 2016",Source identified
+C14-T4-P3,source_url,,https://www.theatlantic.com/science/archive/2016/04/ocean-garbage-marine-debris/476481/,Source identified
+C14-T4-P3,notes,Chelsea Rochman’s marine-debris review is identifiable. The story reporting on it is unverified.,"Opening paragraphs match almost word for word, checked on the live article in a browser on 30 December 2026. The Ecological Society of America also lists the article: https://esa.org/2016/publications/",Source identified
+C02-T1-P1,status,Open,Credited,Credit found in the printed book
+C02-T1-P1,source,,The Economist,Credit found in the printed book
+C02-T1-P1,credit_url,,https://archive.org/details/cambridgeielts2s00univ,Credit found in the printed book
+C02-T1-P1,notes,Comparison of airport construction at Chek Lap Kok and Kansai.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C02-T1-P1,source_description,,How to avoid that sinking feeling • 4 February 1995,Credit found in the printed book
+C02-T1-P3,status,Open,Credited,Credit found in the printed book
+C02-T1-P3,source,,Fontana Press,Credit found in the printed book
+C02-T1-P3,credit_url,,https://archive.org/details/cambridgeielts2s00univ,Credit found in the printed book
+C02-T1-P3,notes,"Experiments on how children reason, including work by Hull, the Kendlers and Hewson.","Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search. The link is the 1979 US edition. Replaces the Open University reader named in the previous edition, which reprints the same sentence. Cambridge prints the title as Understanding Children’s Minds.",Credit found in the printed book
+C02-T1-P3,source_description,,"Children’s Minds • Margaret Donaldson, 1987 edition",Credit found in the printed book
+C02-T1-P3,source_url,,https://archive.org/details/childrensminds00dona,Credit found in the printed book
+C02-T2-P2,status,Open,Credited,Credit found in the printed book
+C02-T2-P2,source,,Cambridge University Press,Credit found in the printed book
+C02-T2-P2,credit_url,,https://archive.org/details/cambridgeielts2s00univ,Credit found in the printed book
+C02-T2-P2,notes,The Rowntree Mackintosh example is distinctive. A possible connection to David Crystal remains unverified.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search. Text also compared.",Credit found in the printed book
+C02-T2-P2,source_description,,"The Cambridge Encyclopedia of Language • David Crystal, 1987",Credit found in the printed book
+C02-T2-P2,source_url,,https://archive.org/details/cambridgeencycl000crys,Credit found in the printed book
+C02-T2-P3,status,Open,Credited,Credit found in the printed book
+C02-T2-P3,source,,UNSW Press,Credit found in the printed book
+C02-T2-P3,credit_url,,https://archive.org/details/cambridgeielts2s00univ,Credit found in the printed book
+C02-T2-P3,notes,"Port cities and waterfronts, including Bombay and Calcutta.","Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search. Text also compared. The link is the University of Hawaii Press edition.",Credit found in the printed book
+C02-T2-P3,source_description,,"Brides of the Sea • chapter by Rhoads Murphey, edited by Frank Broeze, 1989",Credit found in the printed book
+C02-T2-P3,source_url,,https://archive.org/details/bridesofseaportc0000unse,Credit found in the printed book
+C02-T3-P2,status,Open,Credited,Credit found in the printed book
+C02-T3-P2,source,,Understanding Global Issues,Credit found in the printed book
+C02-T3-P2,credit_url,,https://archive.org/details/cambridgeielts2s00univ,Credit found in the printed book
+C02-T3-P2,notes,Figures on distances travelled in Western Europe between 1965 and 1995.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C02-T3-P2,source_description,,The Motor Car: Preparing for the 21st Century • October 1995,Credit found in the printed book
+C02-T3-P3,status,Open,Credited,Credit found in the printed book
+C02-T3-P3,source,,Maclean’s,Credit found in the printed book
+C02-T3-P3,credit_url,,https://archive.org/details/cambridgeielts2s00univ,Credit found in the printed book
+C02-T3-P3,notes,Toronto welfare checks using biometrics.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search. Issue date from citations in later books on surveillance.",Credit found in the printed book
+C02-T3-P3,source_description,,"The Keyless Society • Vince Beiser, 25 August 1997",Credit found in the printed book
+C02-T4-P2,status,Matched,Credited,Credit found in the printed book
+C02-T4-P2,credit_url,,https://archive.org/details/cambridgeielts2s00univ,Credit found in the printed book
+C02-T4-P2,notes,"Australian Homeschool Journal, issue 40, pp. 27–28, labels the essay a New Scientist reprint.","Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C02-T4-P3,status,Open,Credited,Credit found in the printed book
+C02-T4-P3,source,,Faber & Faber,Credit found in the printed book
+C02-T4-P3,credit_url,,https://archive.org/details/cambridgeielts2s00univ,Credit found in the printed book
+C02-T4-P3,notes,Human Genome Project budget stated in pounds.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search. Text also compared. The link is the US edition.",Credit found in the printed book
+C02-T4-P3,source_description,,"Perilous Knowledge • Tom Wilkie, 1993",Credit found in the printed book
+C02-T4-P3,source_url,,https://archive.org/details/perilousknowledg00wilk,Credit found in the printed book
+C08-T1-P2,status,Open,Credited,Credit found in the printed book
+C08-T1-P2,source,,Gale,Credit found in the printed book
+C08-T1-P2,credit_url,,https://archive.org/details/ielts8cambridgeb0000unse,Credit found in the printed book
+C08-T1-P2,notes,Grand Canyon collision and US air traffic control.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C08-T1-P2,source_description,,World of Invention: Air Traffic Control in the USA • 1999,Credit found in the printed book
+C08-T3-P1,status,Open,Credited,Credit found in the printed book
+C08-T3-P1,source,,New Scientist,Credit found in the printed book
+C08-T3-P1,credit_url,,https://archive.org/details/ielts8cambridgeb0000unse,Credit found in the printed book
+C08-T3-P1,notes,"Jean-Claude Diels, Ralph Bernstein and EPRI research on lasers.","Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C08-T3-P1,source_description,,"Striking Back at Lightning • Hazel Muir, 7 October 1995",Credit found in the printed book
+C08-T3-P2,status,Open,Credited,Credit found in the printed book
+C08-T3-P2,source,,Open University Press,Credit found in the printed book
+C08-T3-P2,credit_url,,https://archive.org/details/ielts8cambridgeb0000unse,Credit found in the printed book
+C08-T3-P2,notes,A work by Eysenck has a similar title but its opening differs.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search. Text also compared.",Credit found in the printed book
+C08-T3-P2,source_description,,"Gifted or Able? Realizing Children’s Potential • Peter Young and Colin Tyre, 1992",Credit found in the printed book
+C08-T3-P2,source_url,,https://archive.org/details/giftedorablereal0000youn,Credit found in the printed book
+C08-T4-P1,status,Open,Credited,Credit found in the printed book
+C08-T4-P1,source,,Oxford Review of Education,Credit found in the printed book
+C08-T4-P1,credit_url,,https://archive.org/details/cambridgeielts8w0000unse,Credit found in the printed book
+C08-T4-P1,notes,Comparisons of mathematics lessons in Japan and the UK.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C08-T4-P1,source_description,,"The Teaching of Mathematics in Japan: An English Perspective • Julia Whitburn, 1995, 21(3), pp. 347–360",Credit found in the printed book
+C08-T4-P1,source_url,,https://doi.org/10.1080/0305498950210307,Credit found in the printed book
+C08-T4-P2,status,Open,Credited,Credit found in the printed book
+C08-T4-P2,source,,The Straits Times,Credit found in the printed book
+C08-T4-P2,credit_url,,https://archive.org/details/ielts8cambridgeb0000unse,Credit found in the printed book
+C08-T4-P2,notes,Kaiser Jamil and the Commonwealth Institute of Biological Control.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C08-T4-P2,source_description,,"Biological control of pests gaining popularity • Radhakrishna Rao, 1989",Credit found in the printed book
+C09-T1-P2,status,Open,Credited,Credit found in the printed book
+C09-T1-P2,source,,Current Affairs Bulletin,Credit found in the printed book
+C09-T1-P2,credit_url,,https://archive.org/details/cambridgeielts9a0000unse,Credit found in the printed book
+C09-T1-P2,notes,Australian SETI work and the Parkes radio telescope.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C09-T1-P2,source_description,,"Is there anybody out there? • Ray P. Norris, October 1993",Credit found in the printed book
+C09-T1-P3,status,Matched,Credited,Credit found in the printed book
+C09-T1-P3,credit_url,,https://archive.org/details/cambridgeielts9a0000unse,Credit found in the printed book
+C09-T1-P3,notes,"Opening, Joyce and Gauthier measurements and the double return to land match this essay.","Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search. Cambridge gives the title as The giant turtle’s tale.",Credit found in the printed book
+C09-T2-P1,status,Matched,Credited,Credit found in the printed book
+C09-T2-P1,credit_url,,https://archive.org/details/cambridgeielts9a0000unse,Credit found in the printed book
+C09-T2-P1,notes,"The 2008 thesis contains the New Zealand prevalence figure, working party and acoustic-access discussion. Earlier versions may exist.","Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search. Cambridge credits Stuart J. McLaren’s article on noise in classrooms. The linked thesis is a related work by the same author.",Credit found in the printed book
+C09-T2-P2,status,Open,Credited,Credit found in the printed book
+C09-T2-P2,source,,Focus,Credit found in the printed book
+C09-T2-P2,credit_url,,https://archive.org/details/cambridgeielts9a0000unse,Credit found in the printed book
+C09-T2-P2,notes,The passage names Heather Couper and Nigel Henbest. The original outlet remains unidentified.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C09-T2-P2,source_description,,"Venus in Transit • Heather Couper and Nigel Henbest, June 2004",Credit found in the printed book
+C09-T2-P3,status,Matched,Credited,Credit found in the printed book
+C09-T2-P3,credit_url,,https://archive.org/details/cambridgeielts9a0000unse,Credit found in the printed book
+C09-T2-P3,notes,"Subtitle, definition and three barriers to unconventional thinking match the book.","Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C09-T3-P1,status,Matched,Credited,Credit found in the printed book
+C09-T3-P1,credit_url,,https://archive.org/details/cambridgeielts9a0000unse,Credit found in the printed book
+C09-T3-P1,notes,The opening and the explanation of prescriptivism match the publisher’s excerpt.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C09-T3-P2,status,Matched,Credited,Credit found in the printed book
+C09-T3-P2,credit_url,,https://archive.org/details/cambridgeielts9a0000unse,Credit found in the printed book
+C09-T3-P2,notes,"Opening, current-driven blades and Southampton research match.","Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C09-T3-P3,status,Open,Credited,Credit found in the printed book
+C09-T3-P3,source,,Focus,Credit found in the printed book
+C09-T3-P3,credit_url,,https://archive.org/details/cambridgeielts9a0000unse,Credit found in the printed book
+C09-T3-P3,notes,Voyager 1 in 2002 and Shannon’s theory of information.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C09-T3-P3,source_description,,"The Big Idea • Robert Matthews, June 2004",Credit found in the printed book
+C09-T4-P1,status,Matched,Credited,Credit found in the printed book
+C09-T4-P1,credit_url,,https://archive.org/details/cambridgeielts9a0000unse,Credit found in the printed book
+C09-T4-P1,notes,"The sequence of appointments, teaching demonstrations and research matches Britannica’s biography. Exact edition uncertain.","Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C09-T4-P2,status,Open,Credited,Credit found in the printed book
+C09-T4-P2,source,,Blackwell / Open University,Credit found in the printed book
+C09-T4-P2,credit_url,,https://archive.org/details/cambridgeielts9a0000unse,Credit found in the printed book
+C09-T4-P2,notes,William James is cited in the discussion of the self as subject and object.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C09-T4-P2,source_description,,"Children’s Personal and Social Development • Sharon Ding and Karen Littleton, 2005",Credit found in the printed book
+C09-T4-P2,source_url,,https://vufind.lboro.ac.uk/Record/437383,Credit found in the printed book
+C09-T4-P3,status,Open,Credited,Credit found in the printed book
+C09-T4-P3,source,,Mansell / Continuum,Credit found in the printed book
+C09-T4-P3,credit_url,,https://archive.org/details/cambridgeielts9a0000unse,Credit found in the printed book
+C09-T4-P3,notes,Jorvik and historical authenticity in museums.,"Named in the acknowledgements printed in the Cambridge book, read through Internet Archive search.",Credit found in the printed book
+C09-T4-P3,source_description,,"Heritage, Tourism and Society • edited by David T. Herbert, 1995",Credit found in the printed book
+C09-T4-P3,source_url,,https://tuklas.up.edu.ph/Record/UP-99796217602252977,Credit found in the printed book
+C09-T2-P3,source_url,https://store.hbr.org/product/iconoclast-a-neuroscientist-reveals-how-to-think-differently/1501,https://openlibrary.org/works/OL5843703W,Publisher product page now returns 404. Replaced with a catalogue record.
+C12-T1-P3,source_url,https://ftp.philosophynow.org/issues/57/Unprincipled_Principles,https://philosophynow.org/issues/57/Unprincipled_Principles,FTP host has an invalid certificate. Replaced with the main site.
+C16-T4-P2,source_url,https://www.theguardian.com/commentisfree/2018/aug/25/skim-reading-new-normal-maryanne-wolf?trk=public_post_comment-text,https://www.theguardian.com/commentisfree/2018/aug/25/skim-reading-new-normal-maryanne-wolf,Tracking parameter removed.
+C18-T1-P1,source_url,https://www.theguardian.com/cities/2020/jul/08/the-future-of-food-inside-the-worlds-largest-urban-farm-built-on-a-rooftop?MvBriefArticleId=13277,https://www.theguardian.com/cities/2020/jul/08/the-future-of-food-inside-the-worlds-largest-urban-farm-built-on-a-rooftop,Tracking parameter removed.
+C13-T4-P2,source_url,https://www.newscientist.com/article/mg22830423-300-endangered-earth-the-secret-battle-to-save-our-soils/,https://www.newscientist.com/article/2060853-endangered-earth-the-secret-battle-to-save-our-soils/,Updated to the address the site redirects to.
+C15-T3-P3,source_url,https://www.newscientist.com/article/mg22830520-200-why-fairy-tales-are-really-scary-tales/,https://www.newscientist.com/article/2070216-why-fairy-tales-are-really-scary-tales/,Updated to the address the site redirects to.
+C14-T3-P3,source_url,https://museumquestions.com/wp-content/uploads/2023/09/2013-minnesota-childrens-museum-power-of-play-researchsummary.pdf#page=5,https://www.scribd.com/document/486153409/MCMResearchSummary-pdf,Mirrored PDF now returns 404. Replaced with another copy found by search; not opened.
+C01-T2-P3,source_url,,https://openlibrary.org/works/OL3499698W,Blank link filled with a catalogue record. Edition may differ.
+C05-T1-P2,source_url,,https://openlibrary.org/works/OL80261W,Blank link filled with a catalogue record. Edition may differ.
+C06-T2-P3,source_url,,https://openlibrary.org/works/OL3346330W,Blank link filled with a catalogue record. Edition may differ.
+C07-T1-P3,source_url,,https://openlibrary.org/works/OL4550341W,Blank link filled with a catalogue record. Edition may differ.
+C10-T3-P2,source_url,,https://openlibrary.org/works/OL3466953W,Blank link filled with a catalogue record. Edition may differ.
+C11-T1-P1,source_url,,https://openlibrary.org/works/OL15394496W,Blank link filled with a catalogue record. Edition may differ.
+C13-T3-P1,source_url,,https://openlibrary.org/works/OL20035520W,Blank link filled with a catalogue record. Edition may differ.
+C20-T2-P2,notes,The essay on delaying tasks has many reposts. Original outlet unverified.,The essay on delaying tasks has many reposts. Original outlet unverified. Checked and ruled out by wording: Fuschia Sirois in The Conversation (2022).,Research lead added
+C02-T2-P1,credit_url,https://ieltsatcia.com/wp-content/uploads/2021/04/CAMBRIDGE-IELTS-2.pdf,https://web.archive.org/web/2024/https://ieltsatcia.com/wp-content/uploads/2021/04/CAMBRIDGE-IELTS-2.pdf,Domain is parked although it answers 200. Archived PDF used.
+C02-T3-P1,credit_url,https://ieltsatcia.com/wp-content/uploads/2021/04/CAMBRIDGE-IELTS-2.pdf,https://web.archive.org/web/2024/https://ieltsatcia.com/wp-content/uploads/2021/04/CAMBRIDGE-IELTS-2.pdf,Domain is parked although it answers 200. Archived PDF used.
+C20-T2-P2,status,Open,Matched,Original source verified verbatim; overturned earlier false exclusion
+C20-T2-P2,source,,The Conversation,Original source verified verbatim; overturned earlier false exclusion
+C20-T2-P2,source_description,,"Procrastinating is linked to health and career problems – but there are things you can do to stop • Fuschia Sirois, 16 August 2022",Original source verified verbatim; overturned earlier false exclusion
+C20-T2-P2,source_url,,https://theconversation.com/procrastinating-is-linked-to-health-and-career-problems-but-there-are-things-you-can-do-to-stop-188322,Original source verified verbatim; overturned earlier false exclusion
+C20-T2-P2,source_type,,Online publication,Original source verified verbatim; overturned earlier false exclusion
+C20-T2-P2,source_link_status,,working,Original source verified verbatim; overturned earlier false exclusion
+C20-T2-P2,match_basis,,exact_text,Original source verified verbatim; overturned earlier false exclusion
+C20-T2-P2,notes,The essay on delaying tasks has many reposts. Original outlet unverified. Checked and ruled out by wording: Fuschia Sirois in The Conversation (2022).,"Previously falsely ruled out due to light editing of the opening sentence (""telling yourself off"" -> ""berating ourselves""). Verbatim check confirms 363/846 (42.9%) 5-gram overlap, 33 exact 6+ word spans, and 489 matched words (including 55-word and 50-word verbatim runs). Published 16 August 2022.",Original source verified verbatim; overturned earlier false exclusion
+C20-T1-P1,status,Partial,Matched,Verified verbatim dual-source match across description and conservation sections
+C20-T1-P1,source_description,Kākāpō,Kākāpō • Species profile,Verified verbatim dual-source match across description and conservation sections
+C20-T1-P1,second_source,,Wikipedia,Verified verbatim dual-source match across description and conservation sections
+C20-T1-P1,second_description,,Kākāpō • Encyclopaedia article,Verified verbatim dual-source match across description and conservation sections
+C20-T1-P1,second_url,,https://en.wikipedia.org/wiki/K%C4%81k%C4%81p%C5%8D,Verified verbatim dual-source match across description and conservation sections
+C20-T1-P1,match_basis,overlap_only,exact_text,Verified verbatim dual-source match across description and conservation sections
+C20-T1-P1,notes,"The description matches, but the conservation section may use additional sources.","Compiled from both reference entries. New Zealand Birds Online matches 16 verbatim 5+ word spans (140 words) across both the physical/breeding description (incl. a 32-word foraging run) and the closing conservation section (incl. ""hand-raising any failing chicks"" and ""a total of 210 birds was""). Wikipedia uniquely supplies ""longest-living birds, with a reported lifespan of up to 100 years"" (19-word verbatim run; 123 words across 19 spans). Exact revision date unestablished.",Verified verbatim dual-source match across description and conservation sections
+C02-T1-P2,notes,The WHO definition of health and the Ottawa Charter are references within the text.,The WHO 1946 definition of health and the 1986 Ottawa Charter for Health Promotion are primary references inside the text. No single underlying book or article located yet; possibly adapted from a public-health textbook or commissioned overview.,Expanded research notes after web check
+C04-T2-P2,notes,Paul Laver and a 1994 course at the University of Technology Sydney.,Cites Dr Paul Laver (University of Sydney) writing in the Australian Journal of Public Health (1993) and a 1994 four-year course at the University of Technology Sydney. Exact original newspaper/magazine feature not identified.,Expanded research notes with verified journal reference
+C04-T3-P2,notes,Account of the 1991 eruption of Mount Pinatubo.,Opens with the 9 June 1991 eruption of Mount Pinatubo. Original magazine/article source not identified.,Expanded research notes after web check
+C06-T3-P1,notes,Tarkovsky on the Lumière train film. A similar film-history credit belongs to General Training.,Quotes Andrei Tarkovsky on the Lumière brothers’ train film. A similar film-history credit in Book 6 belongs to General Training. Original source remains unidentified.,Expanded research notes after web check
+C08-T1-P3,notes,Ganzfeld experiments with musicians in Edinburgh.,"Describes ganzfeld experiments with artists and musicians at the Koestler Parapsychology Unit, University of Edinburgh (consistent with Kathy Dalton’s 1997 study, ""Exploring the Links: Creativity and Psi in the Ganzfeld""). Exact popular-science article not located.",Expanded research notes with verified Edinburgh study context
+C08-T2-P1,notes,The molten tin and coating sections overlap. The remaining text is unverified.,"The molten tin and coating sections overlap with Pilkington’s technical overview. Checked Sir Alastair Pilkington’s 1969 Royal Society lecture and Bricknell’s Float (2009) as background references, but the exact passage text used by Cambridge remains unverified.",Expanded research notes on partial match
+C11-T2-P1,notes,"The lifting frame, bolts and jacks appear in the same sequence. The precise text used by Cambridge remains uncertain.","The lifting frame, bolts and hydraulic jacks sequence matches the Mary Rose Trust recovery narrative, though only short phrases overlap verbatim (12 words on maryrose.org). Ingenia’s engineering article was checked and ruled out verbatim. Precise Cambridge source remains uncertain.",Expanded research notes after verbatim checks
+C12-T1-P2,notes,Arctophily and trainspotting as examples of collecting.,"Uses arctophily (teddy bears), philately, deltiology and trainspotting as examples of collecting. No unique original publication identified.",Expanded research notes after web check
+C13-T4-P1,notes,Clipper history and the tea and wool trades. No unique original identified.,"Covers clipper history, Robert Burns’s Tam O’Shanter, John Willis, Scott & Linton, and the tea/wool trades. Only brief factual phrases overlap with Royal Museums Greenwich (9 shared 5-grams / 15 words) and Wikipedia (7 shared 5-grams / 14 words). No unique single-source original identified.",Expanded research notes after verbatim checks
+C02-T4-P1,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C02-T4-P1,notes,"Mintel survey, shopper groups and shared wording.","Mintel survey, shopper groups and shared wording. Verified verbatim against live Independent article (145 shared 6-grams; 484 matched words, max 27-word run).",Re-verified carried-over match against passage text
+C04-T1-P1,match_basis,earlier_research,people_and_subject,Re-verified carried-over match against passage text
+C04-T1-P1,notes,Questionnaire and pupil responses about habitats and oxygen correspond to the article.,"Authors (Greaves, Stanisstreet, Boyes & Williams, 1993), questionnaire, 64% habitat finding, and oxygen/misconception details match the study record and summaries. Paywalled full PDF (DOI) could not be fetched for automated n-gram comparison.",Re-verified carried-over match against passage text
+C04-T1-P3,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C04-T1-P3,notes,The spinning-wheel drawings and shape experiments match the author’s copy.,"The spinning-wheel drawings and shape experiments match the author’s copy. Verified verbatim against PDF (111 shared 6-grams; 360 matched words, max 25-word run).",Re-verified carried-over match against passage text
+C04-T4-P1,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C04-T4-P1,notes,"The opening, athlete examples and Dapena quotations match Scientific American Presents.","Opening, athlete examples and Dapena quotations match Scientific American Presents. Verified verbatim against PDF (165 shared 6-grams; 486 matched words, max 30-word run).",Re-verified carried-over match against passage text
+C08-T1-P1,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C08-T1-P1,notes,Title and subtitle match the September 2002 feature.,"Title, subtitle, Babylonians/Egyptians 5,000-year opening, verge escapement and Huygens pendulum details match the September 2002 Scientific American feature (Vol. 287, No. 3, pp. 76–85).",Re-verified carried-over match against passage text
+C08-T2-P2,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C08-T2-P2,notes,"Book framing, the ten-century narrative and historical climate sequence match. Link is a book record.","Book framing, ten-century narrative, and distinctive wording (""irregular seesaw of rapid climatic shifts"") match Brian Fagan’s The Little Ice Age (Basic Books, 2000). Link is a publisher record.",Re-verified carried-over match against passage text
+C08-T2-P3,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C08-T2-P3,notes,Opening and Synnott’s Concordia survey match the introductory chapter.,"Opening framing and Anthony Synnott’s Concordia smell survey match Aroma: The Cultural History of Smell (Routledge, 1994). Link is a publisher record.",Re-verified carried-over match against passage text
+C08-T3-P3,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C08-T3-P3,notes,"The article’s subheading, technical wear analogy and metabolic argument match.","Subheading, technical wear analogy, metabolic argument and verbatim phrasing (""determines death as the last step in a fixed programme"") verified via Wayback capture of PMC1369273 (35 shared 6-grams; 172 matched words).",Re-verified carried-over match against passage text
+C13-T3-P3,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C13-T3-P3,notes,,Opening Harappan civilisation paragraph verified verbatim against University of Cambridge Research Horizons PDF (16 shared 6-grams; 21-word run on preview snippet).,Re-verified carried-over match against passage text
+C14-T1-P1,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C14-T1-P1,notes,,"Verified verbatim against full passage text (609 shared 6-grams; 759 matched words, max 58-word run).",Re-verified carried-over match against passage text
+C14-T1-P2,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C14-T1-P2,notes,,"Verified verbatim phrases (""Witte Fietsenplan"", ""air pollution and consumerism"") against The Guardian article by Renate van der Zee (26 April 2016).",Re-verified carried-over match against passage text
+C14-T1-P3,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C14-T1-P3,notes,,"Verified verbatim against article abstract on CluteJournals (29 shared 6-grams; 44 matched words, max 28-word run).",Re-verified carried-over match against passage text
+C14-T2-P1,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C14-T2-P1,notes,,"Verified verbatim against Dictionary of Canadian Biography entry (421 shared 6-grams; 614 matched words, max 72-word run). Published 1998.",Re-verified carried-over match against passage text
+C14-T2-P2,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C14-T2-P2,notes,,"Verified verbatim against University of Cambridge news article (617 shared 6-grams; 806 matched words, max 78-word run).",Re-verified carried-over match against passage text
+C14-T2-P3,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C14-T2-P3,notes,,"Verified verbatim against The Conversation article (606 shared 6-grams; 721 matched words, max 119-word run).",Re-verified carried-over match against passage text
+C14-T3-P1,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C14-T3-P1,notes,,"Verified verbatim against Cambridge University Press chapter preview (190 shared 6-grams; 216 matched words, max 113-word run).",Re-verified carried-over match against passage text
+C14-T3-P2,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C14-T3-P2,notes,,"Verified verbatim against The Conversation article by Ross Piper (184 shared 6-grams; 294 matched words, max 39-word run).",Re-verified carried-over match against passage text
+C14-T3-P3,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C14-T3-P3,notes,,"Verified verbatim against official Minnesota Children’s Museum PDF on mcm.org (734/1,526 shared 5-grams), replacing the unverified Scribd mirror. Authored by Dr. Rachel E. White (research fall 2012; PDF issued October 2013).",Re-verified carried-over match against passage text
+C14-T4-P1,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C14-T4-P1,notes,,"Verified verbatim via Wayback capture of Smithsonian Magazine article by Marcus Woo, 21 January 2016 (580 shared 6-grams; 731 matched words, max 75-word run).",Re-verified carried-over match against passage text
+C14-T4-P2,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C14-T4-P2,notes,,"Verified verbatim phrase (""spared bullying and social ostracism by others of their kind"") against The Guardian article by David Hone (19 August 2014).",Re-verified carried-over match against passage text
+C16-T3-P3,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C16-T3-P3,notes,,"Verified verbatim against University of Cambridge news article (17 shared 6-grams; 27 matched words, max 15-word run on preview snippet).",Re-verified carried-over match against passage text
+C18-T4-P3,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C18-T4-P3,notes,,"Opening sentence (""This is a book about the life and scientific work of Alfred Wegener, whose reputation today rests with his theory of continental displacements"") matches verbatim; passage also prints ""by Mott T Greene • Introduction"" (Johns Hopkins University Press, 2015).",Re-verified carried-over match against passage text
+C20-T1-P3,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C20-T1-P3,notes,,"Verified verbatim against Aeon article by Tali Sharot (562 shared 6-grams; 798 matched words, max 66-word run).",Re-verified carried-over match against passage text
+C20-T2-P1,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C20-T2-P1,notes,,"Verified verbatim against Natural History Museum page (487 shared 6-grams; 663 matched words, max 61-word run).",Re-verified carried-over match against passage text
+C20-T2-P3,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C20-T2-P3,notes,,"Verified verbatim against The New Yorker article by Zach Helfand (323 shared 6-grams; 539 matched words, max 36-word run). Published online 23 August 2021 (30 August 2021 print issue).",Re-verified carried-over match against passage text
+C20-T3-P1,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C20-T3-P1,notes,,"Verified verbatim phrases (""10,000 years ago"", Andean potatoes, ""aesthetic appeal"") against Wessels Living History Farm page.",Re-verified carried-over match against passage text
+C20-T3-P2,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C20-T3-P2,notes,,"Verified verbatim phrases (""vivid green branching coral, yellow scroll, blue ridge"", Paul Pearce-Kelly) against The Guardian article by Robin McKie (16 May 2021).",Re-verified carried-over match against passage text
+C20-T3-P3,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C20-T3-P3,notes,,"Verified verbatim against University of Cambridge news article (502 shared 6-grams; 666 matched words, max 72-word run).",Re-verified carried-over match against passage text
+C20-T4-P1,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C20-T4-P1,notes,,"Verified verbatim via Wayback capture of Metropolitan Museum of Art essay by Lisa Mintz Messinger, 1 October 2004 (418 shared 6-grams; 623 matched words, max 52-word run).",Re-verified carried-over match against passage text
+C20-T4-P2,match_basis,earlier_research,exact_text,Re-verified carried-over match against passage text
+C20-T4-P2,notes,,"Verified verbatim via Wayback capture of Geographical article published 14 August 2022 (557 shared 6-grams; 762 matched words, max 68-word run).",Re-verified carried-over match against passage text
+C20-T4-P3,match_basis,people_and_subject,exact_text,Re-extracted PDF text; confirmed 405 shared 5-grams and all 5 named researchers including Bethany Smith
+C20-T4-P3,notes,"Same argument, and four of the five people named in the IELTS task appear in the feature. Bethany Smith was not found in the extracted text.","Verified verbatim against Isabelle Groc’s New Scientist author PDF (405/1,490 shared 5-grams). All five named researchers appear in the PDF, including Bethany Smith (missed in the previous extraction).",Re-extracted PDF text; confirmed 405 shared 5-grams and all 5 named researchers including Bethany Smith
+C14-T3-P3,source_description,"The Power of Play • Research summary, mirrored PDF",The Power of Play: A Research Summary on Play and Learning • Dr. Rachel E. White,Replaced unverified Scribd mirror with official working Minnesota Children’s Museum PDF
+C14-T3-P3,source_url,https://www.scribd.com/document/486153409/MCMResearchSummary-pdf,https://mcm.org/wp-content/uploads/2015/09/MCMResearchSummary1.pdf,Replaced unverified Scribd mirror with official working Minnesota Children’s Museum PDF
+C14-T3-P3,source_link_status,unverified,working,Replaced unverified Scribd mirror with official working Minnesota Children’s Museum PDF
+C05-T2-P3,source_description,"English: History, Diversity and Change • David Graddol","English: History, Diversity and Change • David Graddol, Dick Leith and Joan Swann",Added missing co-editors to bibliographic description
+C07-T1-P1,source,The Blind Watchmaker,Longman / Penguin Books,Normalized book title out of source label to publisher name
+C07-T1-P1,source_description,"Let’s Go Bats • Richard Dawkins, permissions via Brockman","The Blind Watchmaker • Richard Dawkins (first published by Longman, 1986; Penguin Books link; permissions via Brockman)",Normalized book title out of source label to publisher name
+C11-T1-P1,source,The Vertical Farm,Thomas Dunne Books / St. Martin’s Press,Normalized book title out of source label to publisher name
+C11-T1-P1,source_description,The Vertical Farm • Dickson Despommier,"The Vertical Farm: Feeding the World in the 21st Century • Dickson Despommier, 2010",Normalized book title out of source label to publisher name
+C08-T2-P2,source_description,The Little Ice Age • Brian Fagan,"The Little Ice Age: How Climate Made History, 1300–1850 • Brian Fagan, 2000",Added full subtitle and verified original publication year
+C08-T2-P3,source_description,"Aroma: The Cultural History of Smell • Classen, Howes and Synnott","Aroma: The Cultural History of Smell • Classen, Howes and Synnott, 1994",Added verified original publication year
+C14-T1-P2,source_description,How this Amsterdam inventor gave bike-sharing to the world,Story of cities #30: how this Amsterdam inventor gave bike-sharing to the world • Renate van der Zee,Added verified author byline
+C14-T2-P1,source_description,Alexander Henderson (1831–1913),Alexander Henderson (1831–1913) • Published 1998,Added verified publication year from DCB page
+C14-T4-P1,source_description,These unusual American ants never get old,"These unusual American ants never get old • Marcus Woo, 21 January 2016",Added verified author and publication date
+C18-T4-P3,source_description,"Alfred Wegener • Mott T. Greene, introduction","Alfred Wegener: Science, Exploration, and the Theory of Continental Drift • Mott T. Greene, 2015, introduction",Added full title and verified publication year
+C20-T2-P3,source_description,Invasion of the robot umpires,"Invasion of the robot umpires • Zach Helfand, 23 August 2021 online (30 August 2021 print)",Added verified author byline and online/print dates
+C20-T3-P2,source_description,Could engineered coral save the planet’s reefs from destruction?,"Could engineered coral save the planet’s reefs from destruction? • Robin McKie, 16 May 2021",Added verified author byline
+C20-T4-P1,source_description,Georgia O’Keeffe (1887–1986),"Georgia O’Keeffe (1887–1986) • Lisa Mintz Messinger, 1 October 2004",Added verified author and original essay publication date
+C20-T4-P2,source_description,Adapting to survive on the front line of climate change,Adapting to survive on the front line of climate change • 14 August 2022,Added verified publication date and updated link status (Wayback capture verified)
+C20-T4-P2,source_link_status,unverified,archived_copy,Added verified publication date and updated link status (Wayback capture verified)
+C07-T1-P1,html_date,,1986,Verified original publication year added to timeline chart
+C08-T2-P2,html_date,,2000,Verified original publication year added to timeline chart
+C08-T2-P3,html_date,,1994,Verified original publication year added to timeline chart
+C11-T1-P1,html_date,,2010,Verified original publication year added to timeline chart
+C14-T2-P1,html_date,,1998,Verified original publication year added to timeline chart
+C14-T3-P3,html_date,,2012,Verified original publication year added to timeline chart
+C14-T4-P1,html_date,,2016,Verified original publication year added to timeline chart
+C18-T4-P3,html_date,,2015,Verified original publication year added to timeline chart
+C20-T4-P1,html_date,,2004,Verified original publication year added to timeline chart
+C20-T4-P2,html_date,,2022,Verified original publication year added to timeline chart
+C05-T1-P1,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%985.pdf#page=177,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/05%20Cambridge%20Practice%20Tests%20for%20IELTS%205/Cambridge%20IELTS%205%20with%20Answers_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T1-P1,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T1-P2,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%985.pdf#page=177,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/05%20Cambridge%20Practice%20Tests%20for%20IELTS%205/Cambridge%20IELTS%205%20with%20Answers_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T1-P2,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T1-P3,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%985.pdf#page=177,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/05%20Cambridge%20Practice%20Tests%20for%20IELTS%205/Cambridge%20IELTS%205%20with%20Answers_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T1-P3,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T2-P1,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%985.pdf#page=177,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/05%20Cambridge%20Practice%20Tests%20for%20IELTS%205/Cambridge%20IELTS%205%20with%20Answers_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T2-P1,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T2-P2,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%985.pdf#page=177,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/05%20Cambridge%20Practice%20Tests%20for%20IELTS%205/Cambridge%20IELTS%205%20with%20Answers_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T2-P2,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T2-P3,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%985.pdf#page=177,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/05%20Cambridge%20Practice%20Tests%20for%20IELTS%205/Cambridge%20IELTS%205%20with%20Answers_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T2-P3,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T3-P1,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%985.pdf#page=177,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/05%20Cambridge%20Practice%20Tests%20for%20IELTS%205/Cambridge%20IELTS%205%20with%20Answers_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T3-P1,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T3-P2,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%985.pdf#page=177,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/05%20Cambridge%20Practice%20Tests%20for%20IELTS%205/Cambridge%20IELTS%205%20with%20Answers_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T3-P2,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T3-P3,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%985.pdf#page=177,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/05%20Cambridge%20Practice%20Tests%20for%20IELTS%205/Cambridge%20IELTS%205%20with%20Answers_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T3-P3,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T4-P1,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%985.pdf#page=177,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/05%20Cambridge%20Practice%20Tests%20for%20IELTS%205/Cambridge%20IELTS%205%20with%20Answers_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T4-P1,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T4-P2,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%985.pdf#page=177,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/05%20Cambridge%20Practice%20Tests%20for%20IELTS%205/Cambridge%20IELTS%205%20with%20Answers_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C05-T4-P2,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 5 text
+C07-T1-P1,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%987.pdf#page=181,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/Cambridge%20IELTS%207%20-%20Book%20%2B%20Audio/Cambridge%20IELTS%207%20%28Book%29_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T1-P1,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T1-P2,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%987.pdf#page=181,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/Cambridge%20IELTS%207%20-%20Book%20%2B%20Audio/Cambridge%20IELTS%207%20%28Book%29_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T1-P2,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T1-P3,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%987.pdf#page=181,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/Cambridge%20IELTS%207%20-%20Book%20%2B%20Audio/Cambridge%20IELTS%207%20%28Book%29_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T1-P3,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T2-P1,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%987.pdf#page=181,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/Cambridge%20IELTS%207%20-%20Book%20%2B%20Audio/Cambridge%20IELTS%207%20%28Book%29_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T2-P1,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T2-P2,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%987.pdf#page=181,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/Cambridge%20IELTS%207%20-%20Book%20%2B%20Audio/Cambridge%20IELTS%207%20%28Book%29_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T2-P2,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T2-P3,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%987.pdf#page=181,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/Cambridge%20IELTS%207%20-%20Book%20%2B%20Audio/Cambridge%20IELTS%207%20%28Book%29_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T2-P3,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T3-P1,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%987.pdf#page=181,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/Cambridge%20IELTS%207%20-%20Book%20%2B%20Audio/Cambridge%20IELTS%207%20%28Book%29_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T3-P1,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T3-P2,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%987.pdf#page=181,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/Cambridge%20IELTS%207%20-%20Book%20%2B%20Audio/Cambridge%20IELTS%207%20%28Book%29_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T3-P2,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T3-P3,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%987.pdf#page=181,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/Cambridge%20IELTS%207%20-%20Book%20%2B%20Audio/Cambridge%20IELTS%207%20%28Book%29_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T3-P3,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T4-P1,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%987.pdf#page=181,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/Cambridge%20IELTS%207%20-%20Book%20%2B%20Audio/Cambridge%20IELTS%207%20%28Book%29_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T4-P1,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T4-P2,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%987.pdf#page=181,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/Cambridge%20IELTS%207%20-%20Book%20%2B%20Audio/Cambridge%20IELTS%207%20%28Book%29_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T4-P2,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T4-P3,credit_url,https://file.qyqeducation.com/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%98/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E7%9C%9F%E9%A2%987.pdf#page=181,https://archive.org/download/cambridge-ielts-books/CAMBRIDGE%20IELTS%20%28BOOK%201-%2011%29/Cambridge%20IELTS%207%20-%20Book%20%2B%20Audio/Cambridge%20IELTS%207%20%28Book%29_djvu.txt,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C07-T4-P3,credit_link_status,dead,working,Replaced dead qyqeducation credit link with verified Archive.org Book 7 text
+C11-T1-P1,credit_url,https://studylib.net/doc/28394753/ielts-academic-11,https://archive.org/download/CambridgeIELTS11Academic_201708/Cambridge%20IELTS%2011%20-%20Academic_djvu.txt,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T1-P1,credit_link_status,unverified,working,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T1-P2,credit_url,https://studylib.net/doc/28394753/ielts-academic-11,https://archive.org/download/CambridgeIELTS11Academic_201708/Cambridge%20IELTS%2011%20-%20Academic_djvu.txt,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T1-P2,credit_link_status,unverified,working,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T1-P3,credit_url,https://studylib.net/doc/28394753/ielts-academic-11,https://archive.org/download/CambridgeIELTS11Academic_201708/Cambridge%20IELTS%2011%20-%20Academic_djvu.txt,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T1-P3,credit_link_status,unverified,working,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T2-P2,credit_url,https://studylib.net/doc/28394753/ielts-academic-11,https://archive.org/download/CambridgeIELTS11Academic_201708/Cambridge%20IELTS%2011%20-%20Academic_djvu.txt,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T2-P2,credit_link_status,unverified,working,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T2-P3,credit_url,https://studylib.net/doc/28394753/ielts-academic-11,https://archive.org/download/CambridgeIELTS11Academic_201708/Cambridge%20IELTS%2011%20-%20Academic_djvu.txt,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T2-P3,credit_link_status,unverified,working,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T3-P1,credit_url,https://studylib.net/doc/28394753/ielts-academic-11,https://archive.org/download/CambridgeIELTS11Academic_201708/Cambridge%20IELTS%2011%20-%20Academic_djvu.txt,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T3-P1,credit_link_status,unverified,working,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T3-P2,credit_url,https://studylib.net/doc/28394753/ielts-academic-11,https://archive.org/download/CambridgeIELTS11Academic_201708/Cambridge%20IELTS%2011%20-%20Academic_djvu.txt,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T3-P2,credit_link_status,unverified,working,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T3-P3,credit_url,https://studylib.net/doc/28394753/ielts-academic-11,https://archive.org/download/CambridgeIELTS11Academic_201708/Cambridge%20IELTS%2011%20-%20Academic_djvu.txt,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T3-P3,credit_link_status,unverified,working,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T4-P1,credit_url,https://studylib.net/doc/28394753/ielts-academic-11,https://archive.org/download/CambridgeIELTS11Academic_201708/Cambridge%20IELTS%2011%20-%20Academic_djvu.txt,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T4-P1,credit_link_status,unverified,working,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T4-P2,credit_url,https://studylib.net/doc/28394753/ielts-academic-11,https://archive.org/download/CambridgeIELTS11Academic_201708/Cambridge%20IELTS%2011%20-%20Academic_djvu.txt,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T4-P2,credit_link_status,unverified,working,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T4-P3,credit_url,https://studylib.net/doc/28394753/ielts-academic-11,https://archive.org/download/CambridgeIELTS11Academic_201708/Cambridge%20IELTS%2011%20-%20Academic_djvu.txt,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T4-P3,credit_link_status,unverified,working,Replaced unverified studylib link with verified Archive.org Book 11 text (p. 144)
+C11-T1-P1,source,Thomas Dunne Books / St. Martin’s Press,The Vertical Farm (verticalfarm.com),"Corrected per Book 11 p. 144 printed credit: adapted from http://www.verticalfarm.com/ under CC BY 3.0, not the print book edition"
+C11-T1-P1,source_type,Book,Online publication,"Corrected per Book 11 p. 144 printed credit: adapted from http://www.verticalfarm.com/ under CC BY 3.0, not the print book edition"
+C11-T1-P1,source_description,"The Vertical Farm: Feeding the World in the 21st Century • Dickson Despommier, 2010","The Vertical Farm • Dickson Despommier, verticalfarm.com (CC BY 3.0; Open Library link to related book)","Corrected per Book 11 p. 144 printed credit: adapted from http://www.verticalfarm.com/ under CC BY 3.0, not the print book edition"
+C11-T1-P1,html_date,2010,,Cleared print-book year after confirming Book 11 p. 144 credits verticalfarm.com website
+C05-T1-P1,source_description,"The Story of English • McCrum, Cran and MacNeil","The Story of English • McCrum, Cran and MacNeil, 1986",Verified exact date/author from printed Cambridge Acknowledgements page
+C05-T1-P1,html_date,,1986,Added verified publication year from printed Cambridge Acknowledgements page
+C05-T1-P2,source_description,Paradigms Lost • John L. Casti,"Paradigms Lost • John L. Casti, 1989",Verified exact date/author from printed Cambridge Acknowledgements page
+C05-T1-P2,html_date,,1989,Added verified publication year from printed Cambridge Acknowledgements page
+C05-T1-P3,source_description,The Truth About the Environment • Bjørn Lomborg,"The Truth About the Environment • Bjørn Lomborg, 4 August 2001",Verified exact date/author from printed Cambridge Acknowledgements page
+C05-T1-P3,html_date,,2001,Added verified publication year from printed Cambridge Acknowledgements page
+C05-T2-P1,source_description,Bakelite Style • Tessa Clark,"Bakelite Style • Tessa Clark, 1997",Verified exact date/author from printed Cambridge Acknowledgements page
+C05-T2-P1,html_date,,1997,Added verified publication year from printed Cambridge Acknowledgements page
+C05-T2-P2,source_description,Comic Relief • John McCrone,"Comic Relief • John McCrone, 27 May 2000",Verified exact date/author from printed Cambridge Acknowledgements page
+C05-T2-P2,html_date,,2000,Added verified publication year from printed Cambridge Acknowledgements page
+C05-T2-P3,source_description,"English: History, Diversity and Change • David Graddol, Dick Leith and Joan Swann","English: History, Diversity and Change • David Graddol, Dick Leith and Joan Swann, 1996",Verified exact date/author from printed Cambridge Acknowledgements page
+C05-T2-P3,html_date,,1996,Added verified publication year from printed Cambridge Acknowledgements page
+C05-T4-P1,source_description,A Fragile Balance,A Fragile Balance • September 1994,Verified exact date/author from printed Cambridge Acknowledgements page
+C05-T4-P1,html_date,,1994,Added verified publication year from printed Cambridge Acknowledgements page
+C05-T4-P2,source_description,Flawed Beauty • David Cohen,"Flawed Beauty • David Cohen, 22 September 2001",Verified exact date/author from printed Cambridge Acknowledgements page
+C05-T4-P2,html_date,,2001,Added verified publication year from printed Cambridge Acknowledgements page
+C07-T2-P1,source_description,An Engineering Mystery,An Engineering Mystery • 20 December 2007,Verified exact date/author from printed Cambridge Acknowledgements page
+C07-T2-P1,html_date,,2007,Added verified publication year from printed Cambridge Acknowledgements page
+C07-T2-P2,source_description,The Way We Eat • Michael McCarthy,"The Way We Eat • Michael McCarthy, 5 September 2001",Verified exact date/author from printed Cambridge Acknowledgements page
+C07-T2-P2,html_date,,2001,Added verified publication year from printed Cambridge Acknowledgements page
+C07-T2-P3,source_description,Makete Integrated Transport Project,"Makete Integrated Transport Project • T. Stransberg, Vol. 20 No. 1, June 1993",Verified exact date/author from printed Cambridge Acknowledgements page
+C07-T2-P3,html_date,,1993,Added verified publication year from printed Cambridge Acknowledgements page
+C07-T3-P2,source_description,"Population Genetics, History, and Health Patterns in Native Americans • Mulligan and colleagues","Population Genetics, History, and Health Patterns in Native Americans • Mulligan and colleagues, 2004",Verified exact date/author from printed Cambridge Acknowledgements page
+C07-T3-P2,html_date,,2004,Added verified publication year from printed Cambridge Acknowledgements page
+C07-T3-P3,source_description,Europe Acts to Defend Forests,Europe Acts to Defend Forests • February 1991,Verified exact date/author from printed Cambridge Acknowledgements page
+C07-T3-P3,html_date,,1991,Added verified publication year from printed Cambridge Acknowledgements page
+C07-T4-P1,source_description,Kite Fantastic,Kite Fantastic • 27 October 2001,Verified exact date/author from printed Cambridge Acknowledgements page
+C07-T4-P1,html_date,,2001,Added verified publication year from printed Cambridge Acknowledgements page
+C07-T4-P2,source_description,Endless Harvest • Kieran Mulvaney,"Endless Harvest • Kieran Mulvaney, Issue 3, March–May 2001",Verified exact date/author from printed Cambridge Acknowledgements page
+C07-T4-P2,html_date,,2001,Added verified publication year from printed Cambridge Acknowledgements page
+C11-T1-P3,source_description,Reducing the Effects of Climate Change • Mark Rowe,"Reducing the Effects of Climate Change • Mark Rowe, November 2009",Verified exact date/author from printed Cambridge Acknowledgements page
+C11-T1-P3,html_date,,2009,Added verified publication year from printed Cambridge Acknowledgements page
+C11-T2-P3,source_description,Neuroaesthetics • Kat Austen,"Neuroaesthetics • Kat Austen, 14 July 2012",Verified exact date/author from printed Cambridge Acknowledgements page
+C11-T2-P3,html_date,,2012,Added verified publication year from printed Cambridge Acknowledgements page
+C11-T3-P3,source_description,How the Other Half Thinks • Sherman Stein,"How the Other Half Thinks • Sherman Stein, 2001",Verified exact date/author from printed Cambridge Acknowledgements page
+C11-T3-P3,html_date,,2001,Added verified publication year from printed Cambridge Acknowledgements page
+C11-T4-P1,source_description,A Thing or Two About Twins,"A Thing or Two About Twins • Peter Miller, January 2012",Verified exact date/author from printed Cambridge Acknowledgements page
+C11-T4-P3,source_description,"The Unfolding of Language • Guy Deutscher, also Henry Holt","The Unfolding of Language • Guy Deutscher, 2005, Arrow Books / Henry Holt",Verified exact date/author from printed Cambridge Acknowledgements page
+C11-T4-P3,html_date,,2005,Added verified publication year from printed Cambridge Acknowledgements page
+C02-T1-P2,notes,The WHO 1946 definition of health and the 1986 Ottawa Charter for Health Promotion are primary references inside the text. No single underlying book or article located yet; possibly adapted from a public-health textbook or commissioned overview.,"The WHO 1946 definition of health and the 1986 Ottawa Charter for Health Promotion are primary references inside the text. Mirrors the 1990s Australian public-health textbook framework (e.g. Anne McMurray’s Community Health and Wellness: A Socio-Ecological Approach), though no verbatim match appears in McMurray or Internet Archive’s OCR index. Likely an adapted textbook section or in-house synthesis.","Updated research notes after Internet Archive OCR, PubMed/Crossref, Wayback and printed-credit audit"
+C04-T2-P2,notes,Cites Dr Paul Laver (University of Sydney) writing in the Australian Journal of Public Health (1993) and a 1994 four-year course at the University of Technology Sydney. Exact original newspaper/magazine feature not identified.,"Cites a 1993 Australian Journal of Public Health survey of 289 Sydney alternative-therapy patients and a 1994 UTS four-year course, alongside the 1990 US survey (Eisenberg et al., 1993 NEJM). PubMed (PMID 8399707) and Crossref (10.1111/j.1753-6405.1993.tb00122.x) confirm that the real 1993 AJPH study of 289 Sydney patients was by Peter Lloyd, Deborah Lupton, Diane Wiesner and Stefanie Hasleton — meaning ""Dr Paul Laver"" in the passage is an altered or misprinted version of Dr Peter Lloyd. Original 1994 journalism source remains unlocated in open archives.","Updated research notes after Internet Archive OCR, PubMed/Crossref, Wayback and printed-credit audit"
+C04-T3-P2,notes,Opens with the 9 June 1991 eruption of Mount Pinatubo. Original magazine/article source not identified.,"Opens with the 9 June 1991 eruption of Mount Pinatubo, uses the ""soft-boiled egg"" / ""eggshell"" crust metaphor, and references Mount St Helen’s, Northern Ireland and South Africa. Zero non-IELTS verbatim hits across Google, Google Books and Internet Archive OCR; likely an unindexed 1990s print magazine feature or heavily adapted/in-house text.","Updated research notes after Internet Archive OCR, PubMed/Crossref, Wayback and printed-credit audit"
+C06-T3-P1,notes,Quotes Andrei Tarkovsky on the Lumière brothers’ train film. A similar film-history credit in Book 6 belongs to General Training. Original source remains unidentified.,"Quotes Andrei Tarkovsky’s Sculpting in Time (1986) on the Lumière train film, dates cinema stars to 1910, and places the Lumière screening ""over 100 years ago, on December 8, 1895"" (a misprint for 28 December 1895). A similar film-history credit in Book 6 belongs to General Training. Zero non-IELTS verbatim hits in open archives.","Updated research notes after Internet Archive OCR, PubMed/Crossref, Wayback and printed-credit audit"
+C08-T1-P3,notes,"Describes ganzfeld experiments with artists and musicians at the Koestler Parapsychology Unit, University of Edinburgh (consistent with Kathy Dalton’s 1997 study, ""Exploring the Links: Creativity and Psi in the Ganzfeld""). Exact popular-science article not located.","Describes ganzfeld trials, dates Charles Honorton’s autoganzfeld meta-analysis to ""1987"" (standard papers are 1985 and 1994), and cites the 56% hit rate for musicians at the University of Edinburgh (consistent with Kathy Dalton’s 1997 Koestler Unit study). Checked New Scientist (1993, March 2004 Robert Matthews), The Guardian and Internet Archive OCR with no verbatim match.","Updated research notes after Internet Archive OCR, PubMed/Crossref, Wayback and printed-credit audit"
+C08-T2-P1,notes,"The molten tin and coating sections overlap with Pilkington’s technical overview. Checked Sir Alastair Pilkington’s 1969 Royal Society lecture and Bricknell’s Float (2009) as background references, but the exact passage text used by Cambridge remains unverified.","The molten tin, fire-finish and coating sections overlap with Pilkington’s technical overview, and the ""14 months / £100,000 a month"" anecdote matches Pilkington company histories (incl. Sir Alastair Pilkington’s 1969 Royal Society lecture and Bricknell’s Float, 2009). Exact passage text has zero non-IELTS verbatim hits across Google and Internet Archive.","Updated research notes after Internet Archive OCR, PubMed/Crossref, Wayback and printed-credit audit"
+C11-T2-P1,notes,"The lifting frame, bolts and hydraulic jacks sequence matches the Mary Rose Trust recovery narrative, though only short phrases overlap verbatim (12 words on maryrose.org). Ingenia’s engineering article was checked and ruled out verbatim. Precise Cambridge source remains uncertain.","Explicitly omitted from Book 11’s printed Acknowledgements page (p. 144), which credits all other 11 Academic passages — strong evidence of an in-house synthesis. Technical details (""Solent Ships"", Alexander McKee, lifting frame, bolts, hydraulic jacks, ""stabbing guides"") draw on Mary Rose Trust material and Margaret Rule (1982), though verbatim overlap with maryrose.org is minimal (12 words) and Ingenia was ruled out.","Updated research notes after Internet Archive OCR, PubMed/Crossref, Wayback and printed-credit audit"
+C12-T1-P2,notes,"Uses arctophily (teddy bears), philately, deltiology and trainspotting as examples of collecting. No unique original publication identified.","Written in first-person plural (""many of us psychologists find fascinating"") and uses the variant spelling ""archtophilist"" alongside philatelist, deltiologist and trainspotting. Omitted from Book 12 credits and absent verbatim from Google, Google Books and Internet Archive OCR; likely an original/commissioned IELTS text or unindexed print piece.","Updated research notes after Internet Archive OCR, PubMed/Crossref, Wayback and printed-credit audit"
+C13-T4-P1,notes,"Covers clipper history, Robert Burns’s Tam O’Shanter, John Willis, Scott & Linton, and the tea/wool trades. Only brief factual phrases overlap with Royal Museums Greenwich (9 shared 5-grams / 15 words) and Wikipedia (7 shared 5-grams / 14 words). No unique single-source original identified.","Covers clipper history, Robert Burns’s Tam O’Shanter, John Willis, Scott & Linton, and tea/wool trades. Checked live Royal Museums Greenwich (9 shared 5-grams / 15w), its 2015 Wayback capture (0 overlap) and Wikipedia (7 shared 5-grams / 14w). The phrase ""cutty sark – an old Scottish name for a short nightdress"" also appears in Greenwich Time (19 Jan 2016), suggesting rewritten institutional/museum copy with no single verbatim source.","Updated research notes after Internet Archive OCR, PubMed/Crossref, Wayback and printed-credit audit"
+C06-T3-P3,source_description,"The Serious Search for an Anti-Aging Pill • Lane, Ingram and Roth","The Serious Search for an Anti-Aging Pill • Mark A. Lane, Donald K. Ingram and George S. Roth, August 2002",Added original August 2002 publication date (PMID 12140951)
+C06-T3-P3,notes,,"Cambridge adapted the original August 2002 Scientific American article (Vol. 287, No. 2, pp. 36–41). Later reprints (such as Scientific American Reports, December 2006) were revised by the magazine — e.g., replacing ""rhesus and squirrel monkeys"" with a newer dog study and trimming the infection-fighting drugs sentence — which is why reprints match only partially.",Documented 2002 original vs 2006 reprint wording differences
+C06-T3-P3,html_date,None,2002,Added original August 2002 Scientific American publication year
+C21-T1-P2,source_description,The power of quiet • Kayt Sukel,"The power of quiet: The mental and physical health benefits of silence • Kayt Sukel, 10 August 2022",Added full subtitle and verified 10 August 2022 publication date
+C21-T1-P2,notes,,"Credited to Kayt Sukel’s 10 August 2022 New Scientist feature (also titled ""The Benefits of Silence"" in print). Cambridge heavily condensed the feature and replaced Sukel’s personal opening (""Most days, I am drowning in noise"") with a neutral evolutionary intro, while retaining the same featured researchers (Justin Feinstein, Tal Dotan Ben-Soussan, Eric Pfeifer) and findings.",Documented heavy Cambridge adaptation and paywall intro difference
+C21-T1-P2,html_date,None,2022,Added verified 10 August 2022 New Scientist publication year

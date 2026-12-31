@@ -1,0 +1,81 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" fill="#FAFAFA"/>
+  <rect x="44" y="44" width="1512" height="812" rx="26" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="2"/>
+  <text x="104" y="138" fill="#5E5E5E" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="4">DATA STORY · CAMBRIDGE IELTS BOOKS 1–21 (1996–2026)</text>
+  <text x="104" y="252" fill="#191919" font-family="system-ui, -apple-system, sans-serif" font-size="82" font-weight="700" letter-spacing="-2">IELTS Reading Sources</text>
+  <text x="104" y="324" fill="#5E5E5E" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="400">252 Academic passages traced from books and magazines to the web</text>
+
+  <!-- Legend -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="500" fill="#191919">
+    <rect x="104" y="378" width="18" height="18" rx="4" fill="#257DE0"/>
+    <text x="132" y="394">Book</text>
+    <rect x="218" y="378" width="18" height="18" rx="4" fill="#F47230"/>
+    <text x="246" y="394">Magazine / Journal</text>
+    <rect x="466" y="378" width="18" height="18" rx="4" fill="#00B894"/>
+    <text x="494" y="394">Web</text>
+    <rect x="572" y="378" width="18" height="18" rx="4" fill="#F2A600"/>
+    <text x="600" y="394">Newspaper</text>
+    <rect x="740" y="378" width="18" height="18" rx="4" fill="#EE7FAC"/>
+    <text x="768" y="394">Organisation</text>
+    <rect x="928" y="378" width="18" height="18" rx="4" fill="#D2D2D2"/>
+    <text x="956" y="394">Unresolved (9)</text>
+  </g>
+
+  <!-- Stylized 21-column tile wall (Books 1 -> 21, shifting from Book/Magazine to Web/Newspaper) -->
+  <g transform="translate(104, 444)">
+    <!-- 21 columns x 8 visible rows = 168 stylized tiles evoking the book->web transition -->
+    <!-- Col 1 (Book 1) -->
+    <g transform="translate(0,0)"><rect y="224" width="56" height="24" rx="4" fill="#257DE0"/><rect y="192" width="56" height="24" rx="4" fill="#257DE0"/><rect y="160" width="56" height="24" rx="4" fill="#F47230"/><rect y="128" width="56" height="24" rx="4" fill="#F47230"/><rect y="96" width="56" height="24" rx="4" fill="#F47230"/><rect y="64" width="56" height="24" rx="4" fill="#F47230"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#F2A600"/></g>
+    <!-- Col 2 -->
+    <g transform="translate(66,0)"><rect y="224" width="56" height="24" rx="4" fill="#257DE0"/><rect y="192" width="56" height="24" rx="4" fill="#257DE0"/><rect y="160" width="56" height="24" rx="4" fill="#257DE0"/><rect y="128" width="56" height="24" rx="4" fill="#F47230"/><rect y="96" width="56" height="24" rx="4" fill="#F47230"/><rect y="64" width="56" height="24" rx="4" fill="#F47230"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#D2D2D2"/></g>
+    <!-- Col 3 -->
+    <g transform="translate(132,0)"><rect y="224" width="56" height="24" rx="4" fill="#257DE0"/><rect y="192" width="56" height="24" rx="4" fill="#257DE0"/><rect y="160" width="56" height="24" rx="4" fill="#257DE0"/><rect y="128" width="56" height="24" rx="4" fill="#257DE0"/><rect y="96" width="56" height="24" rx="4" fill="#F47230"/><rect y="64" width="56" height="24" rx="4" fill="#F47230"/><rect y="32" width="56" height="24" rx="4" fill="#F47230"/><rect y="0" width="56" height="24" rx="4" fill="#F47230"/></g>
+    <!-- Col 4 -->
+    <g transform="translate(198,0)"><rect y="224" width="56" height="24" rx="4" fill="#257DE0"/><rect y="192" width="56" height="24" rx="4" fill="#257DE0"/><rect y="160" width="56" height="24" rx="4" fill="#257DE0"/><rect y="128" width="56" height="24" rx="4" fill="#F47230"/><rect y="96" width="56" height="24" rx="4" fill="#F47230"/><rect y="64" width="56" height="24" rx="4" fill="#EE7FAC"/><rect y="32" width="56" height="24" rx="4" fill="#D2D2D2"/><rect y="0" width="56" height="24" rx="4" fill="#D2D2D2"/></g>
+    <!-- Col 5 -->
+    <g transform="translate(264,0)"><rect y="224" width="56" height="24" rx="4" fill="#257DE0"/><rect y="192" width="56" height="24" rx="4" fill="#257DE0"/><rect y="160" width="56" height="24" rx="4" fill="#257DE0"/><rect y="128" width="56" height="24" rx="4" fill="#257DE0"/><rect y="96" width="56" height="24" rx="4" fill="#F47230"/><rect y="64" width="56" height="24" rx="4" fill="#F47230"/><rect y="32" width="56" height="24" rx="4" fill="#F47230"/><rect y="0" width="56" height="24" rx="4" fill="#EE7FAC"/></g>
+    <!-- Col 6 -->
+    <g transform="translate(330,0)"><rect y="224" width="56" height="24" rx="4" fill="#257DE0"/><rect y="192" width="56" height="24" rx="4" fill="#257DE0"/><rect y="160" width="56" height="24" rx="4" fill="#F47230"/><rect y="128" width="56" height="24" rx="4" fill="#F47230"/><rect y="96" width="56" height="24" rx="4" fill="#F47230"/><rect y="64" width="56" height="24" rx="4" fill="#F47230"/><rect y="32" width="56" height="24" rx="4" fill="#EE7FAC"/><rect y="0" width="56" height="24" rx="4" fill="#D2D2D2"/></g>
+    <!-- Col 7 -->
+    <g transform="translate(396,0)"><rect y="224" width="56" height="24" rx="4" fill="#257DE0"/><rect y="192" width="56" height="24" rx="4" fill="#257DE0"/><rect y="160" width="56" height="24" rx="4" fill="#F47230"/><rect y="128" width="56" height="24" rx="4" fill="#F47230"/><rect y="96" width="56" height="24" rx="4" fill="#F47230"/><rect y="64" width="56" height="24" rx="4" fill="#F47230"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#F2A600"/></g>
+    <!-- Col 8 -->
+    <g transform="translate(462,0)"><rect y="224" width="56" height="24" rx="4" fill="#257DE0"/><rect y="192" width="56" height="24" rx="4" fill="#257DE0"/><rect y="160" width="56" height="24" rx="4" fill="#257DE0"/><rect y="128" width="56" height="24" rx="4" fill="#F47230"/><rect y="96" width="56" height="24" rx="4" fill="#F47230"/><rect y="64" width="56" height="24" rx="4" fill="#F2A600"/><rect y="32" width="56" height="24" rx="4" fill="#D2D2D2"/><rect y="0" width="56" height="24" rx="4" fill="#D2D2D2"/></g>
+    <!-- Col 9 -->
+    <g transform="translate(528,0)"><rect y="224" width="56" height="24" rx="4" fill="#257DE0"/><rect y="192" width="56" height="24" rx="4" fill="#257DE0"/><rect y="160" width="56" height="24" rx="4" fill="#F47230"/><rect y="128" width="56" height="24" rx="4" fill="#F47230"/><rect y="96" width="56" height="24" rx="4" fill="#F47230"/><rect y="64" width="56" height="24" rx="4" fill="#00B894"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#EE7FAC"/></g>
+    <!-- Col 10 -->
+    <g transform="translate(594,0)"><rect y="224" width="56" height="24" rx="4" fill="#257DE0"/><rect y="192" width="56" height="24" rx="4" fill="#257DE0"/><rect y="160" width="56" height="24" rx="4" fill="#F47230"/><rect y="128" width="56" height="24" rx="4" fill="#F47230"/><rect y="96" width="56" height="24" rx="4" fill="#00B894"/><rect y="64" width="56" height="24" rx="4" fill="#00B894"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#EE7FAC"/></g>
+    <!-- Col 11 -->
+    <g transform="translate(660,0)"><rect y="224" width="56" height="24" rx="4" fill="#257DE0"/><rect y="192" width="56" height="24" rx="4" fill="#F47230"/><rect y="160" width="56" height="24" rx="4" fill="#F47230"/><rect y="128" width="56" height="24" rx="4" fill="#F47230"/><rect y="96" width="56" height="24" rx="4" fill="#00B894"/><rect y="64" width="56" height="24" rx="4" fill="#00B894"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#D2D2D2"/></g>
+    <!-- Col 12 -->
+    <g transform="translate(726,0)"><rect y="224" width="56" height="24" rx="4" fill="#257DE0"/><rect y="192" width="56" height="24" rx="4" fill="#F47230"/><rect y="160" width="56" height="24" rx="4" fill="#F47230"/><rect y="128" width="56" height="24" rx="4" fill="#00B894"/><rect y="96" width="56" height="24" rx="4" fill="#00B894"/><rect y="64" width="56" height="24" rx="4" fill="#F2A600"/><rect y="32" width="56" height="24" rx="4" fill="#EE7FAC"/><rect y="0" width="56" height="24" rx="4" fill="#D2D2D2"/></g>
+    <!-- Col 13 -->
+    <g transform="translate(792,0)"><rect y="224" width="56" height="24" rx="4" fill="#257DE0"/><rect y="192" width="56" height="24" rx="4" fill="#F47230"/><rect y="160" width="56" height="24" rx="4" fill="#F47230"/><rect y="128" width="56" height="24" rx="4" fill="#00B894"/><rect y="96" width="56" height="24" rx="4" fill="#00B894"/><rect y="64" width="56" height="24" rx="4" fill="#F2A600"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#D2D2D2"/></g>
+    <!-- Col 14 -->
+    <g transform="translate(858,0)"><rect y="224" width="56" height="24" rx="4" fill="#257DE0"/><rect y="192" width="56" height="24" rx="4" fill="#F47230"/><rect y="160" width="56" height="24" rx="4" fill="#F47230"/><rect y="128" width="56" height="24" rx="4" fill="#00B894"/><rect y="96" width="56" height="24" rx="4" fill="#00B894"/><rect y="64" width="56" height="24" rx="4" fill="#00B894"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#EE7FAC"/></g>
+    <!-- Col 15 -->
+    <g transform="translate(924,0)"><rect y="224" width="56" height="24" rx="4" fill="#F47230"/><rect y="192" width="56" height="24" rx="4" fill="#F47230"/><rect y="160" width="56" height="24" rx="4" fill="#00B894"/><rect y="128" width="56" height="24" rx="4" fill="#00B894"/><rect y="96" width="56" height="24" rx="4" fill="#00B894"/><rect y="64" width="56" height="24" rx="4" fill="#00B894"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#EE7FAC"/></g>
+    <!-- Col 16 -->
+    <g transform="translate(990,0)"><rect y="224" width="56" height="24" rx="4" fill="#F47230"/><rect y="192" width="56" height="24" rx="4" fill="#F47230"/><rect y="160" width="56" height="24" rx="4" fill="#F47230"/><rect y="128" width="56" height="24" rx="4" fill="#00B894"/><rect y="96" width="56" height="24" rx="4" fill="#00B894"/><rect y="64" width="56" height="24" rx="4" fill="#00B894"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#F2A600"/></g>
+    <!-- Col 17 -->
+    <g transform="translate(1056,0)"><rect y="224" width="56" height="24" rx="4" fill="#F47230"/><rect y="192" width="56" height="24" rx="4" fill="#F47230"/><rect y="160" width="56" height="24" rx="4" fill="#00B894"/><rect y="128" width="56" height="24" rx="4" fill="#00B894"/><rect y="96" width="56" height="24" rx="4" fill="#00B894"/><rect y="64" width="56" height="24" rx="4" fill="#00B894"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#EE7FAC"/></g>
+    <!-- Col 18 -->
+    <g transform="translate(1122,0)"><rect y="224" width="56" height="24" rx="4" fill="#F47230"/><rect y="192" width="56" height="24" rx="4" fill="#F47230"/><rect y="160" width="56" height="24" rx="4" fill="#F47230"/><rect y="128" width="56" height="24" rx="4" fill="#00B894"/><rect y="96" width="56" height="24" rx="4" fill="#00B894"/><rect y="64" width="56" height="24" rx="4" fill="#00B894"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#EE7FAC"/></g>
+    <!-- Col 19 -->
+    <g transform="translate(1188,0)"><rect y="224" width="56" height="24" rx="4" fill="#F47230"/><rect y="192" width="56" height="24" rx="4" fill="#F47230"/><rect y="160" width="56" height="24" rx="4" fill="#00B894"/><rect y="128" width="56" height="24" rx="4" fill="#00B894"/><rect y="96" width="56" height="24" rx="4" fill="#00B894"/><rect y="64" width="56" height="24" rx="4" fill="#00B894"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#F2A600"/></g>
+    <!-- Col 20 -->
+    <g transform="translate(1254,0)"><rect y="224" width="56" height="24" rx="4" fill="#F47230"/><rect y="192" width="56" height="24" rx="4" fill="#F47230"/><rect y="160" width="56" height="24" rx="4" fill="#00B894"/><rect y="128" width="56" height="24" rx="4" fill="#00B894"/><rect y="96" width="56" height="24" rx="4" fill="#00B894"/><rect y="64" width="56" height="24" rx="4" fill="#00B894"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#EE7FAC"/></g>
+    <!-- Col 21 -->
+    <g transform="translate(1320,0)"><rect y="224" width="56" height="24" rx="4" fill="#F47230"/><rect y="192" width="56" height="24" rx="4" fill="#F47230"/><rect y="160" width="56" height="24" rx="4" fill="#F47230"/><rect y="128" width="56" height="24" rx="4" fill="#00B894"/><rect y="96" width="56" height="24" rx="4" fill="#00B894"/><rect y="64" width="56" height="24" rx="4" fill="#00B894"/><rect y="32" width="56" height="24" rx="4" fill="#F2A600"/><rect y="0" width="56" height="24" rx="4" fill="#F2A600"/></g>
+  </g>
+
+  <!-- Axis ticks -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#5E5E5E">
+    <text x="104" y="742" font-weight="600" fill="#191919">Book 1 · 1996</text>
+    <text x="760" y="742" text-anchor="middle">Book 11 · 2016</text>
+    <text x="1480" y="742" text-anchor="end" font-weight="600" fill="#191919">Book 21 · 2026</text>
+  </g>
+
+  <line x1="104" y1="774" x2="1480" y2="774" stroke="#E2E2E2" stroke-width="1.5"/>
+  <text x="104" y="814" fill="#5E5E5E" font-family="monospace" font-size="20" letter-spacing="2">243 / 252 TRACED  ·  375 VERIFIED LINKS  ·  CSV &amp; JSON DOWNLOADS</text>
+  <text x="1480" y="814" text-anchor="end" fill="#191919" font-family="monospace" font-size="20" font-weight="600">mirazhossain.com</text>
+</svg>
