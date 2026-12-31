@@ -4,7 +4,9 @@ Last updated: 1 January 2027
 
 ## Fieldnotes · History & Archaeology
 
-The Vocabulary hub now has a subject-specific collection of 200 terms across 10 topics. The dashboard and All trainers menus link to `fieldnotes/`. A dedicated progress record keeps mistakes and review dates separate from GRE progress. The Settings panel imports and exports the same progress format as the standalone trainer.
+The Vocabulary hub and dashboard show 500 terms. Fieldnotes now has 50 ten-word batches, 14 topics and 3,500 contexts. Finish flashcards, quiz and typing in order. Missed terms return the following day. Scheduled recall is due on days 3, 7, 14 and 30. Exploration unlocks at 50 completed batches. Backups retain previous practice history, bookmarks and streak days.
+
+Trainer controls and backgrounds now use individual palettes across GRE, IELTS, vocabulary, writing, speaking and grammar. Fieldnotes uses bronze and parchment. The Speaking Lab cache is v11.
 
 ## Illustrated covers
 

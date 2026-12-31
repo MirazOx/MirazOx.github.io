@@ -1,10 +1,10 @@
 /* The original illustration remains available in the standalone HTML download. */
 @media screen {
-  body[data-cover=tenses] {--scene:url(tenses.webp);--wash:#e7f6ed;--tone:#135e4a}
-  body[data-cover=causatives] {--scene:url(causatives.webp);--wash:#fff1e1;--tone:#874018}
-  body[data-cover=conditionals] {--scene:url(conditionals.webp);--wash:#eeecff;--tone:#4e4082}
+  body[data-cover=tenses] {--scene:url(tenses.webp);--wash:#edf4e4;--tone:#45683d}
+  body[data-cover=causatives] {--scene:url(causatives.webp);--wash:#fff1e1;--tone:#8a4b0e}
+  body[data-cover=conditionals] {--scene:url(conditionals.webp);--wash:#eeecff;--tone:#573883}
   body[data-cover=modifiers] {--scene:url(modifiers.webp);--wash:#fff0e9;--tone:#8e3723}
-  body[data-cover=voice] {--scene:url(voice.webp);--wash:#e5f3ff;--tone:#184c72;--primary:#175979;--primary-h:#124665}
+  body[data-cover=voice] {--scene:url(voice.webp);--wash:#e5f3ff;--tone:#335e7c;--primary:#335e7c;--primary-h:#294960}
   body[data-cover] .hero {
     display:block;margin:22px 0;padding:0;
   }

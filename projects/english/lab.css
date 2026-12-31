@@ -208,3 +208,40 @@ input.blank{max-width:95%}
     .hero-dots button[aria-selected="true"] {width:16px}
   }
 }
+
+/* Trainer palettes apply to the shared controls and the lesson itself. */
+:root:has(script[data-subject="ielts-vocabulary"]) {--h:27;--day:#84431e;--night:#f4c082}
+:root:has(script[data-subject="vocabulary"]) {--h:148;--day:#185633;--night:#9edfb3}
+:root:has(script[data-subject="vocabulary-2"]) {--h:222;--day:#244ea6;--night:#a5c1ff}
+:root:has(script[data-subject="vocabulary-3"]) {--h:304;--day:#793569;--night:#ebb2e3}
+:root:has(script[data-subject="prepositions"]) {--h:195;--day:#08657a;--night:#8edbef}
+:root:has(script[data-subject="phrasal-verbs"]) {--h:211;--day:#19558d;--night:#a1ccff}
+:root:has(script[data-subject="idioms"]) {--h:21;--day:#9b4216;--night:#feb787}
+:root:has(script[data-subject="collocations"]) {--h:176;--day:#006962;--night:#8bdfd6}
+:root:has(script[data-subject="confusables"]) {--h:256;--day:#63469d;--night:#ccbbff}
+:root:has(script[data-subject="articles"]) {--h:39;--day:#83550b;--night:#f9cf7d}
+:root:has(script[data-subject="writing"]) {--h:344;--day:#852441;--night:#ffafc5}
+:root:has(script[data-subject="fieldnotes"]) {--h:28;--day:#794720;--night:#edbf84}
+:root:has(script:is([data-subject^="vocabulary"],[data-subject="ielts-vocabulary"],[data-subject="prepositions"],[data-subject="phrasal-verbs"],[data-subject="idioms"],[data-subject="collocations"],[data-subject="confusables"],[data-subject="articles"],[data-subject="writing"],[data-subject="fieldnotes"])) {
+  --trainer-paper:hsl(var(--h) 36% 97%);--trainer-card:#fff;--trainer-ink:hsl(var(--h) 36% 17%);
+  --trainer-muted:hsl(var(--h) 16% 37%);--trainer-edge:hsl(var(--h) 28% 86%);
+  --trainer-accent:var(--day);--trainer-wash:hsl(var(--h) 58% 94%);--trainer-on:#fff
+}
+:root[data-theme=dark]:has(script[data-subject]) {
+  --trainer-paper:hsl(var(--h) 28% 9%);--trainer-card:hsl(var(--h) 24% 14%);--trainer-ink:hsl(var(--h) 38% 94%);
+  --trainer-muted:hsl(var(--h) 23% 77%);--trainer-edge:hsl(var(--h) 20% 30%);
+  --trainer-accent:var(--night);--trainer-wash:hsl(var(--h) 30% 22%);--trainer-on:hsl(var(--h) 45% 13%)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]):has(script[data-subject]) {
+    --trainer-paper:hsl(var(--h) 28% 9%);--trainer-card:hsl(var(--h) 24% 14%);--trainer-ink:hsl(var(--h) 38% 94%);
+    --trainer-muted:hsl(var(--h) 23% 77%);--trainer-edge:hsl(var(--h) 20% 30%);
+    --trainer-accent:var(--night);--trainer-wash:hsl(var(--h) 30% 22%);--trainer-on:hsl(var(--h) 45% 13%)
+  }
+}
+:root body:has(script:is([data-subject^="vocabulary"],[data-subject="ielts-vocabulary"],[data-subject="prepositions"],[data-subject="phrasal-verbs"],[data-subject="idioms"],[data-subject="collocations"],[data-subject="confusables"],[data-subject="articles"],[data-subject="writing"])) {
+  --paper:var(--trainer-paper)!important;--card:var(--trainer-card);--ink:var(--trainer-ink);--ink2:var(--trainer-muted);
+  --line:var(--trainer-edge);--brand:var(--trainer-accent);--btn:var(--brand);--btntext:var(--trainer-on);--brand-text:var(--btntext);
+  --brand-bg:var(--trainer-wash)!important;--brand-border:color-mix(in srgb,var(--brand) 32%,var(--card));
+  --green:var(--brand);--greenbg:var(--brand-bg);--soft:var(--brand-bg);--title:var(--brand);accent-color:var(--brand)
+}

@@ -23,172 +23,16 @@ const $=s=>document.querySelector(s), app=$('#app'), popup=$('#popup')
 const btn=(action,body,cl='',title='',extra='')=>'<button type="button" data-do="'+action+'" class="'+cl+'" '+(title?'title="'+title+'" aria-label="'+title+'"':'')+' '+extra+'>'+body+'</button>'
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const select=(id,label,items,val,ic='')=>'<div class="select">'+(ic?icon(ic):'')+'<select aria-label="'+label+'" id="'+id+'">'+items.map(([k,v])=>'<option value="'+k+'" '+(val==k?'selected':'')+'>'+v+'</option>').join('')+'</select>'+icon('down')+'</div>'
-const words=[],topics=[]
-let topic,field
-for(const line of vocabulary.split('\n')){
- if(line.startsWith('#')){[field,topic]=line.slice(1).split('|');topics.push(topic);continue}
- const [name,ipa,def,sentence]=line.split('|')
- const id=words.length
- const use=['Renaissance','Reformation','Enlightenment'].includes(name)?name:name.toLowerCase()
- words.push({id,name,ipa,def,sentence,topic,field,use})
-}
-const modes=[['cards','Flashcards'],['quiz','Quiz'],['keyboard','Typing']]
-const key='fieldnotes-history-v1',day=86400000
-let state={stats:{},stars:[],days:[],mode:0,filter:'all',size:10,speed:0.88,session:null}
-try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
-let page='practice',revealed=false,hint=false,draft='',bankFilter='all',bankStatus='all',query='',timer
 function toast(t){clearTimeout(timer);$('#notice').textContent=t;timer=setTimeout(()=>$('#notice').textContent='',2700)}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{toast('Storage unavailable. Progress will last for this visit only.')}}
-const stat=id=>state.stats[id]||{tries:0,correct:0,stage:0,due:0,miss:false,seen:0}
-const isDue=id=>stat(id).tries>0&&stat(id).due<=Date.now()
-const marked=id=>state.stars.includes(id)
 const count=f=>words.filter(w=>f(w.id)).length
 const dateNum=()=>{let d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/day}
 function streak(){let n=0,i=dateNum();if(!state.days.includes(i))i--;while(state.days.includes(i--))n++;return n}
-const filters=()=>[['all','All topics'],['History','History'],['Archaeology','Archaeology'],...topics.map(t=>[t,t]),['saved','Saved ('+state.stars.length+')'],['mistakes','Mistakes ('+count(i=>stat(i).miss)+')'],['due','Due for review ('+count(isDue)+')']]
-const matches=(w,k)=>k==='all'||k===w.field||k===w.topic||(k==='saved'&&marked(w.id))||(k==='mistakes'&&stat(w.id).miss)||(k==='due'&&isDue(w.id))
 function random(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-const session=()=>state.session
-const current=()=>words[session().ids[session().pos]]
-const reset=()=>{revealed=false;hint=false;draft=''}
-function start(filter=state.filter,ids=null,shuffle=false){
- state.filter=filter
- if(!ids){
-  let pool=words.filter(w=>matches(w,filter)).map(w=>w.id)
-  // Interleave topics so the initial mixed round samples all ten.
-  pool.sort((a,b)=>a%20-b%20||a-b)
-  if(shuffle)pool=random(pool)
-  const rank=id=>isDue(id)?0:stat(id).tries?2:1
-  if(!shuffle)pool.sort((a,b)=>rank(a)-rank(b)||stat(a).due-stat(b).due)
-  ids=pool.slice(0,state.size)
- }
- state.session={ids,pos:0,answers:{},options:{},done:false}
- page='practice';reset();save();render()
-}
-function header(){
- $('#head').innerHTML='<a class="brand" href="../vocab/" title="Back to Vocabulary" aria-label="Fieldnotes · Back to Vocabulary">'+icon('temple')+'Fieldnotes</a><nav aria-label="Main">'+[['practice','cards','Practice'],['bank','book','Word bank'],['progress','chart','Progress']].map(([p,i,l])=>btn('nav:'+p,icon(i)+l,p===page?'on':'','',p===page?'aria-current="page"':'')).join('')+'</nav><div class="tools"><div class="streak" title="Consecutive days of practice">'+icon('flame')+streak()+' day streak</div><span class="divider"></span>'+btn('settings',icon('settings'),'icon','Settings')+'</div>'
-}
-function badge(w){let h=w.field==='History';return '<span class="badge '+(h?'hist':'')+'">'+icon(h?'temple':'pick')+w.field+'</span>'}
-const star=w=>btn('save:'+w.id,icon('save'),'icon save '+(marked(w.id)?'saved':''),marked(w.id)?'Remove from saved':'Save word','aria-pressed="'+marked(w.id)+'"')
-const audio=w=>btn('play:'+w.id,icon('sound'),'icon sound','Hear '+w.name)
-const phon=w=>'<div class="phon">/'+w.ipa+'/<span class="dot"></span><i>'+(w.name==='In situ'?'adverbial phrase':w.name==='Reparations'?'plural noun':'noun')+'</i></div>'
-const example=w=>'<p class="example">“'+w.sentence.replace('+','<b>'+w.use+'</b>')+'”</p>'
-function record(ok,answer='',assisted=false){
- let s=session(),w=current()
- if(!w||s.answers[w.id])return
- let a=stat(w.id)
- let pass=ok&&!assisted
- a.tries++;if(pass)a.correct++
- a.stage=pass?Math.min(a.stage+1,5):0
- a.miss=!pass
- a.seen=Date.now()
- a.due=a.seen+[0,1,3,7,14,30][a.stage]*day
- state.stats[w.id]=a
- window.labTrack?.(w.id,pass)
- s.answers[w.id]={ok:pass,answer,assisted:assisted&&ok}
- if(!state.days.includes(dateNum()))state.days.push(dateNum())
- save()
- if(state.mode===0)move(1)
- else render()
-}
-function move(d){
- let s=session()
- if(!s.ids.length||s.pos+d<0)return
- if(s.pos+d>=s.ids.length){s.done=true}
- else s.pos+=d
- reset();save();render()
-}
-function flash(w,a){
- let open=revealed||a
- return '<div class="wordline"><h2 class="term '+(w.name.length>12?'long':'')+'">'+w.name+'</h2>'+audio(w)+'</div>'+phon(w)+'<div class="orn"><span></span></div>'+
- (open?'<p class="meaning">'+w.def+'</p>':'')+example(w)+'<div class="actions">'+
- (!open?btn('reveal',icon('eye')+'Reveal meaning','primary'):a?'<span class="low">'+(a.ok?'Marked known':'Added to review')+'</span>'+btn('next','Continue','primary'):btn('again',icon('again')+'Review again','rating miss')+btn('known',icon('check')+'I know it','primary'))+'</div>'
-}
-function choices(w){
- let s=session()
- if(!s.options[w.id]){
-  let other=words.filter(q=>q.topic===w.topic&&q!==w)
-  s.options[w.id]=random([...random(other).slice(0,3).map(q=>q.id),w.id]);save()
- }
- return s.options[w.id]
-}
-const norm=t=>t.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s‐‑–-]+/g,'').replaceAll('isation','ization').replaceAll('aeo','eo')
+const norm=t=>t.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s‐‑–-]+/g,'').replaceAll('isation','ization').replaceAll('aeo','eo').replaceAll('ise','ize')
 function check(w,t){
- let alt={'Artefact':['artifact'],'Baulk':['balk'],'Sherd':['shard','potsherd'],'Palaeography':['paleography'],'Corvée':['corvee labour','corvee labor'],'Ground-penetrating radar':['GPR'],'Terracotta':['terra cotta'],'Stele':['stela'],'Isotope analysis':['isotopic analysis'],'Radiocarbon dating':['carbon dating','carbon-14 dating'],'Reparations':['reparation'],'Coup':['coup d’état',"coup d'etat"]}[w.name]||[]
+ let alt={'Catalogue':['catalog'],'Dwellings':['dwelling'],'Dispatch':['despatch'],'Artefact':['artifact'],'Baulk':['balk'],'Sherd':['shard','potsherd'],'Palaeography':['paleography'],'Corvée':['corvee labour','corvee labor'],'Ground-penetrating radar':['GPR'],'Terracotta':['terra cotta'],'Stele':['stela'],'Isotope analysis':['isotopic analysis'],'Radiocarbon dating':['carbon dating','carbon-14 dating'],'Reparations':['reparation'],'Coup':['coup d’état',"coup d'etat"]}[w.name]||[]
  return [w.name,...alt].some(x=>norm(x)===norm(t))
-}
-function quiz(w,a){
- let typing=state.mode===2
- let out='<p class="gap">'+w.sentence.replace('+',a?'<b>'+w.use+'</b>':'<span class="blank" aria-label="missing term"></span>')+'</p>'
- if(!typing)out+='<div class="grid">'+choices(w).map((id,n)=>btn('choose:'+id,'<span>'+'ABCD'[n]+'</span>'+words[id].name,'option '+(a?(id===w.id?'right':a.answer===id?'wrong':''):''),'',a?'disabled':'')).join('')+'</div>'
- else if(!a)out+='<p class="low">'+w.def+'</p><form id="typeform"><input aria-label="Missing term" name="answer" id="answer" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="Type the missing term" value="'+esc(draft)+'"><button class="primary">Check answer</button></form><div class="flex center" style="justify-content:center">'+(hint?'<span class="low">'+w.use.split(' ').map(n=>n[0]+'·'.repeat(n.length-1)).join(' ')+'</span>':btn('hint','Show hint','outline'))+btn('giveup','Show answer','outline')+'</div>'
- if(a){
-  let other=typing?null:words[a.answer]
-  out+='<div role="status" class="feedback '+(a.ok?'good':'bad')+'"><div class="flex"><b>'+(a.ok?'Correct':a.assisted?'Correct with a hint':'Review')+' · '+w.name+'</b>'+audio(w)+'</div><p>'+w.def+'</p>'+(other&&other!==w?'<small><b>'+other.name+'</b> · '+other.def+'</small>':typing&&!a.ok&&a.answer?'<small>Your answer was “'+esc(a.answer)+'”.</small>':'')+'</div><div class="actions">'+btn('next',session().pos===session().ids.length-1?'See results':'Next word','primary')+'</div>'
- }
- return out
-}
-function summary(){
- let s=session(),n=s.ids.length,known=s.ids.filter(i=>s.answers[i]?.ok),remaining=s.ids.filter(i=>!s.answers[i]?.ok),missed=remaining.filter(i=>s.answers[i])
- return '<section class="panel center"><div class="smallcap">Round complete</div><h2>'+known.length+' of '+n+' '+(state.mode?'correct':'known')+'</h2><p class="note">'+missed.length+' for review · '+(remaining.length-missed.length)+' skipped</p><div class="actions">'+(remaining.length?btn('retry','Practise remaining ('+remaining.length+')','outline'):'')+btn('new','Next round','primary')+'</div></section>'+s.ids.map(id=>entry(words[id],s.answers[id]?.ok?'Known':s.answers[id]?'Review':'Skipped')).join('')
-}
-function practice(){
- let s=session(),w=current(),a=s.answers[w?.id],total=s.ids.length
- let bar='<div class="bar"><div class="mode" aria-label="Practice mode">'+modes.map(([i,t],j)=>btn('mode:'+j,icon(i)+t,j===state.mode?'on':'','','aria-pressed="'+(j===state.mode)+'"')).join('')+'</div><div class="filters flex">'+select('filter','Choose topic',filters(),state.filter,'filter')+btn('shuffle',icon('shuffle'),'outline icon','Shuffle this round')+'</div></div>'
- if(s.done)return bar+summary()
- if(!total)return bar+'<section class="panel center"><h2>'+(state.filter==='saved'?'No saved words yet':state.filter==='due'?'All caught up':'No mistakes to review')+'</h2><p class="note">'+(state.filter==='saved'?'Use the bookmark on a word to save it here.':'Choose another topic to keep practising.')+'</p><div class="actions">'+btn('topic:all','Practise all topics','primary')+'</div></section>'
- let percent=Math.round((s.pos+1)/total*100)
- return bar+'<div class="meter"><span><strong>'+(state.mode?'Question ':'Card ')+(s.pos+1)+'</strong> of '+total+'</span><div class="track"><i style="width:'+percent+'%"></i></div><span>'+percent+'%</span></div><section class="card '+(state.mode===0&&(revealed||a)?'back':'')+'"><div class="wrapline">'+badge(w)+star(w)+'</div>'+(state.mode?quiz(w,a):flash(w,a))+'</section><div class="wrapline under">'+btn('prev',icon('prev')+'Previous','','',s.pos===0?'disabled':'')+'<span class="cue">'+(a?'<kbd>Enter</kbd> to continue':state.mode===0?revealed?'<kbd>1</kbd> Review again <kbd>2</kbd> I know it':'<kbd>Space</kbd> to reveal':state.mode===1?'<kbd>A</kbd> – <kbd>D</kbd> to answer':'<kbd>Enter</kbd> to check')+'</span>'+btn('next',(s.pos===total-1?'Finish':state.mode&&!a?'Skip':'Next')+icon('next'))+'</div>'
-}
-function entry(w,status=''){
- return '<details data-word="'+w.id+'"><summary><b>'+w.name+'</b>'+(marked(w.id)?icon('save'):'')+(status?'<span class="low">'+status+'</span>':badge(w))+icon('down')+'</summary><div class="entry"><div class="low">'+w.field+' · '+w.topic+'</div><div class="flex">'+audio(w)+phon(w)+'</div><p>'+w.def+'</p>'+example(w)+'<div class="flex">'+star(w)+btn('study:'+w.id,'Practise this word','outline')+'</div></div></details>'
-}
-function bank(){
- return '<div class="row"><h2>Word bank</h2>'+btn('bankstart','Practise selection','primary')+'</div><div class="bankbar"><input type="search" id="search" aria-label="Search words and definitions" placeholder="Search words and definitions" value="'+esc(query)+'">'+select('topic','Filter by topic',filters().slice(0,13),bankFilter,'filter')+select('status','Filter by status',[['all','All words'],['new','Unseen'],['learned','Mastered'],...filters().slice(13)],bankStatus,'layers')+'</div><div id="results"></div>'
-}
-function matching(){
- return words.filter(w=>matches(w,bankFilter)&&(bankStatus==='new'?!stat(w.id).tries:bankStatus==='learned'?stat(w.id).stage>=3:matches(w,bankStatus))&&norm(w.name+' '+w.def+' '+w.topic).includes(norm(query))).sort((a,b)=>a.name.localeCompare(b.name))
-}
-function results(){
- const list=matching()
- $('[data-do="bankstart"]').disabled=!list.length
- $('#results').innerHTML='<p class="low">'+list.length+' of '+words.length+' terms</p>'+list.map(w=>entry(w)).join('')+(list.length?'':'<p class="panel center">No matching terms. Try a different search or filter.</p>')
-}
-function progress(){
- const stats=Object.values(state.stats),seen=stats.length,due=count(isDue),mastered=count(i=>stat(i).stage>=3)
- const sum=k=>stats.reduce((a,b)=>a+b[k],0)
- return '<h2>Your progress</h2><div class="stats">'+[[seen+' / 200','Terms practised'],[mastered,'Mastered'],[due,'Due for review'],[seen?Math.round(sum('correct')/sum('tries')*100)+'%':'—','Unaided success']].map(([n,t])=>'<div class="stat"><b>'+n+'</b>'+t+'</div>').join('')+'</div><section class="panel"><h3>Review</h3><p class="note">Missed words and answers with a hint are due immediately. Each unaided success, including “I know it”, schedules a review in 1, 3, 7, 14 and then 30 days. Three consecutive successes earn mastery.</p><div class="actions">'+btn('topic:due','Review due ('+due+')','primary')+btn('topic:mistakes','Mistakes ('+count(i=>stat(i).miss)+')','outline')+btn('saved',icon('save')+'Saved ('+state.stars.length+')','outline')+'</div></section><div class="panel"><h3>Terms practised by topic</h3><p class="note">Select a topic to practise it.</p>'+topics.map(t=>{let n=count(i=>words[i].topic===t&&stat(i).tries);return btn('topic:'+t,'<span>'+t+'</span><span class="track"><i style="width:'+n*5+'%"></i></span><span>'+n+' / 20</span>','topicrow')}).join('')+'</div><p class="low center">Progress is stored in this browser on this device.</p>'
-}
-function backup(){
- const blob=new Blob([JSON.stringify({format:key,stats:state.stats,stars:state.stars,days:state.days})],{type:'application/json'})
- const a=document.createElement('a')
- a.href=URL.createObjectURL(blob);a.download='Fieldnotes-progress.json';a.click()
- setTimeout(()=>URL.revokeObjectURL(a.href),3000)
- $('#backupmsg').textContent='Backup prepared. Keep the JSON file to use on another device.'
-}
-function mergeData(data){
- const validID=x=>Number.isInteger(x)&&x>=0&&x<words.length
- const validCount=x=>Number.isSafeInteger(x)&&x>=0
- if(!data||data.format!==key||!Array.isArray(data.stars)||!data.stars.every(validID)||!Array.isArray(data.days)||!data.days.every(x=>validCount(x)&&x<=dateNum()+1)||!data.stats||typeof data.stats!=='object')throw Error()
- const merged={...state.stats}
- for(let [k,a] of Object.entries(data.stats)){
-  if(!validID(+k)||String(+k)!==k||![a.tries,a.correct,a.stage,a.seen,a.due].every(validCount)||a.correct>a.tries||a.stage>5||typeof a.miss!=='boolean')throw Error()
-  if((merged[k]?.seen||0)<a.seen)merged[k]={tries:a.tries,correct:a.correct,stage:a.stage,seen:a.seen,due:a.due,miss:a.miss}
- }
- state.stats=merged;state.days=[...new Set([...state.days,...data.days])];state.stars=[...new Set([...state.stars,...data.stars])]
-}
-async function restore(file){
- if(!file)return
- try{
-  if(file.size>2000000)throw Error()
-  mergeData(JSON.parse(await file.text()))
-  popup.close();save();render();toast('Progress merged')
- }catch{if($('#backupmsg'))$('#backupmsg').textContent='Choose a valid Fieldnotes progress backup.'}
-}
-
-function settings(){
- popup.innerHTML='<div class="wrapline"><h2>Settings</h2>'+btn('close',icon('x'),'icon','Close')+'</div><label for="size">Words per round</label>'+select('size','Round length',[5,10,20,50,100,200].map(n=>[n,n+' words']),state.size)+'<label for="speed">Pronunciation speed</label>'+select('speed','Speech speed',[[0.7,'Slow'],[0.88,'Steady'],[1,'Normal']],state.speed)+'<p class="note">Pronunciation uses an English voice available on your device. Progress is saved in this browser.</p><p class="note">Changing the round length starts a new round. Your word history is kept.</p>'+btn('apply','Save settings','primary')+'<div class="backup"><h3>Progress backup</h3><p class="note">Import keeps the latest result for each word and combines bookmarks and practice days.</p><div class="actions">'+btn('export','Export progress','outline')+btn('import','Import progress','outline')+'</div><input id="backupfile" hidden type="file" accept=".json,application/json"><div role="status" id="backupmsg"></div></div>'
- popup.showModal()
 }
 function speak(id){
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return toast('Audio is unavailable in this browser. See the phonetic spelling in the word bank.')
@@ -200,96 +44,409 @@ function speak(id){
  voice.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))toast('Audio unavailable. The word bank includes phonetic spellings.')}
  synth.speak(voice)
 }
+const day=86400000,key='fieldnotes-history-v1',offsets=[3,7,14,30]
+const stages=['Flashcards','Quiz','Typing'],all=words.map((w,id)=>{w.id=id;return id})
+const validId=i=>Number.isInteger(i)&&!!words[i]
+const unique=a=>[...new Set(a)]
+const number=n=>Number.isSafeInteger(n)&&n>=0
+const midnight=n=>{let d=new Date(n*day);return +new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}
+const dateLabel=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+const blank=()=>({version:2,stars:[],days:[],speed:.88,stats:{},previous:{},completed:0,round:null,explored:{},reading:{},last:null})
+function readState(o){
+ const x=blank()
+ if(!o)return x
+ const require=ok=>{if(!ok)throw Error('Invalid progress')}
+ require(Array.isArray(o.stars)&&o.stars.every(validId)&&Array.isArray(o.days)&&o.days.every(number)&&o.stats&&typeof o.stats==='object')
+ x.stars=unique(o.stars);x.days=unique(o.days)
+ if([.7,.88,1].includes(o.speed))x.speed=o.speed
+ function scores(rows){
+   require(rows&&typeof rows==='object'&&!Array.isArray(rows))
+   for(const [i,r] of Object.entries(rows))require(validId(+i)&&String(+i)===i&&number(r.tries)&&number(r.correct)&&r.correct<=r.tries)
+   return rows
+ }
+ if(!o.version||o.version===1){x.previous=scores(o.stats);return x}
+ require(o.version===2&&number(o.completed)&&o.completed<=batches.length)
+ x.previous=scores(o.previous);x.stats=scores(o.stats);x.explored=scores(o.explored);x.reading=scores(o.reading)
+ x.completed=o.completed
+ const done=new Set(batches.slice(0,x.completed).flat())
+ for(const id of all){
+   const r=x.stats[id]
+   require(Boolean(r?.done)===done.has(id))
+   if(!r)continue
+   require(number(r.stage)&&r.stage<=4&&number(r.due)&&number(r.seen)&&r.due<8640000000000000)
+   if(r.done)require(number(r.base)&&r.base<1000000&&!!r.due===(r.stage<4))
+ }
+ const round=o.round
+ if(round){
+   const batch=batches[x.completed]
+   require(batch&&[0,1,2].includes(round.phase)&&Array.isArray(round.order)&&round.order.length>=1&&round.order.length<=10&&unique(round.order).length===round.order.length&&round.order.every(i=>batch.includes(i)))
+   require(number(round.pos)&&round.pos<=round.order.length&&Array.isArray(round.misses)&&round.misses.every(i=>batch.includes(i))&&number(round.quiz)&&number(round.typed)&&round.quiz<=10&&round.typed<=10)
+   require(!round.options||Array.isArray(round.options)&&round.options.length===4&&round.options.every(validId)&&round.options.includes(round.order[round.pos]))
+   require(!round.answer||typeof round.answer.ok==='boolean'&&typeof round.answer.value==='string')
+   x.round=round
+ }
+ if(o.last&&[o.last.quiz,o.last.typed,o.last.date].every(number)&&x.completed)x.last=o.last
+ return x
+}
+let state=blank(),page='learn',query='',topic='all',filter='all',timer,review=null,explore=null,reading=null,chosenTopic=0
+try{
+ const raw=localStorage.getItem(key)
+ if(raw){const o=JSON.parse(raw);state=readState(o);if(!o.version){localStorage.setItem(key+'-archive',raw);save()}}
+}catch{toast('Could not load stored progress. Import a valid backup in Settings.')}
+const marked=id=>state.stars.includes(id)
+const stat=id=>state.stats[id]||{tries:0,correct:0,stage:0,due:0,seen:0}
+const status=id=>!state.stats[id]?'Unseen':!stat(id).done?'Learning':stat(id).stage===4?'Mastered':'Awaiting review'
+const due=()=>all.filter(i=>stat(i).done&&stat(i).due&&stat(i).due<=Date.now()).sort((i,j)=>stat(i).due-stat(j).due)
+const unlocked=()=>state.completed===batches.length
+const current=r=>r.order[r.pos]
+function active(){
+ if(page==='learn')return state.round
+ if(page==='reviews')return review
+ if(page==='explore'&&unlocked())return explore
+}
+function stamp(){if(!state.days.includes(dateNum()))state.days.push(dateNum())}
+function score(table,id,ok){
+ const row=table[id]??={tries:0,correct:0}
+ row.tries++;row.correct+=+ok
+}
+function startBatch(){
+ if(state.round||unlocked())return
+ if(due().length){page='reviews';return}
+ state.round={order:random(batches[state.completed]),phase:0,pos:0,misses:[],quiz:0,typed:0}
+}
+function advanceStage(){
+ let r=state.round
+ if(!r||current(r)!=null||r.phase>=2)return
+ r.phase++
+ const prev=r.order.join()
+ r.order=random(batches[state.completed])
+ if(r.order.join()===prev)r.order.push(r.order.shift())
+ r.pos=0;r.reveal=false
+}
+function finishBatch(r){
+ const base=dateNum()
+ for(let id of batches[state.completed]){
+  const row=state.stats[id]
+  row.done=true;row.base=base;row.recover=!!row.miss
+  row.due=midnight(base+(row.recover?1:3))
+ }
+ state.completed++
+ state.last={date:base,quiz:r.quiz,typed:r.typed}
+ state.round=null
+}
+function next(r){
+ if(!r||current(r)==null)return
+ const id=current(r)
+ if(r.phase===0){
+   if(!r.reveal)return
+   state.stats[id]={...stat(id),seen:Date.now()}
+   stamp()
+ }else if(!r.answer)return
+ r.pos++;r.reveal=false;r.options=null;r.answer=null
+ if(current(r)!=null)return
+ if(r===state.round&&r.phase===2){
+   if(r.misses.length){r.retry=true;r.order=random(r.misses);r.misses=[];r.pos=0}
+   else finishBatch(r)
+ }else if(r===explore&&r.mode==='free'){
+   r.order=random(all);r.pos=0
+ }
+}
+function answer(r,value){
+ if(!r||r.answer||!r.phase||current(r)==null)return
+ const id=current(r),w=words[id]
+ const ok=r.phase===1?Number(value)===id:check(w,String(value))
+ r.answer={ok,value:String(value).slice(0,140)}
+ if(r===explore){
+   score(state.explored,id,ok);r.total++;r.good+=+ok;return
+ }
+ const row=state.stats[id]
+ stamp();row.seen=Date.now()
+ if(!r.retry)score(state.stats,id,ok)
+ if(r===review){
+   if(ok){
+     if(!row.recover)row.stage++
+     row.recover=false;row.miss=false
+     row.due=row.stage===4?0:midnight(Math.max(dateNum()+1,row.base+offsets[row.stage]))
+     r.good++
+   }else{
+     row.miss=true;row.due=midnight(dateNum()+1)
+   }
+ }else{
+   if(!ok)row.miss=true
+   if(r.phase===1)r.quiz+=+ok
+   if(r.phase===2){if(!ok)r.misses.push(id);else if(!r.retry)r.typed++}
+ }
+ try{window.labTrack?.(id,ok)}catch{}
+}
+function startReview(){
+ const order=due().slice(0,10)
+ if(!order.length)return
+ review={phase:2,pos:0,order,good:0,contexts:order.map(i=>stat(i).recover?-1:3+stat(i).stage)}
+}
+const modeNames={free:'Free exploration',twenty:'Random 20',topic:'By topic',weak:'Weak words'}
+function startExplore(mode){
+ if(!unlocked()||!Object.hasOwn(modeNames,mode))return
+ let order=random(all)
+ if(mode==='topic')order=order.filter(i=>words[i].t===chosenTopic)
+ if(mode==='twenty')order=order.slice(0,20)
+ if(mode==='weak'){
+   const accuracy=i=>{let r=stat(i),e=state.explored[i];return (r.correct+(e?.correct||0))/(r.tries+(e?.tries||0)||1)}
+   order=random(order.sort((a,b)=>accuracy(a)-accuracy(b)).slice(0,20))
+ }
+ explore={mode,order,pos:0,phase:1,good:0,total:0}
+}
+function context(r){
+ if(r===review)return r.contexts[r.pos]
+ if(r===explore)return r.context??=Math.floor(Math.random()*7)
+ return r.phase
+}
+function options(r,w){
+ if(r.options)return r.options
+ const pool=random(all.filter(i=>i!==w.id&&(words[i].p===w.p||w.p==='adv')))
+ const local=pool.filter(i=>words[i].t===w.t)
+ const familiar=random(batches[Math.min(state.completed,49)].filter(i=>i!==w.id&&words[i].p===w.p))
+ return r.options=random([w.id,...unique([...local.slice(0,2),...familiar,...pool]).slice(0,3)])
+}
+const primary=(a,label)=>btn(a,label,'primary')
+const actions=(...a)=>'<div class="actions">'+a.join('')+'</div>'
+const tag=t=>'<div class="smallcap">'+t+'</div>'
+const note=t=>'<p class="note">'+t+'</p>'
+const panel=(title,copy,controls='',label='')=>'<section class="panel center">'+(label?tag(label):'')+'<h2>'+title+'</h2>'+note(copy)+controls+'</section>'
+const meter=(label,n,total)=>'<div class="meter"><span><strong>'+label+'</strong> of '+total+'</span><span class="track"><i style="width:'+100*n/total+'%"></i></span><span>'+Math.round(100*n/total)+'%</span></div>'
+const audio=w=>btn('play:'+w.id,icon('sound'),'icon sound','Hear '+w.name)
+const star=w=>btn('star:'+w.id,icon('save'),'icon save '+(marked(w.id)?'saved':''),marked(w.id)?'Remove bookmark':'Bookmark word','aria-pressed="'+marked(w.id)+'"')
+const part=w=>({n:'noun',a:'adjective',v:'verb',adv:'adverbial phrase'})[w.p]
+const phon=w=>'<div class="phon">/'+w.ipa+'/<span class="dot"></span><i>'+part(w)+'</i></div>'
+const line=(w,n=0,hide=false)=>w.s[n].replace('+',hide?'<span class="blank" aria-label="missing term"></span>':'<b>'+(w.proper||w.s[n][0]==='+'?w.name:w.name.toLowerCase())+'</b>')
+const example=w=>'<p class="example">“'+line(w)+'”</p>'
+function header(){
+ const n=due().length
+ const nav=[['learn','Learn'],['reviews','Reviews'+(n?' ('+n+')':'')],['bank','Word bank'],['explore','Exploration'],['progress','Progress']]
+ $('#head').innerHTML='<a class="brand" href="../vocab/" aria-label="Fieldnotes · Back to Vocabulary">'+icon('temple')+'Fieldnotes</a>'+
+ '<nav aria-label="Main">'+nav.map(([p,t])=>btn('nav:'+p,t,p===page?'on':'','',p===page?'aria-current="page"':'')).join('')+'</nav>'+
+ '<div class="tools"><span class="streak">'+icon('flame')+streak()+' day'+(streak()===1?'':'s')+'</span><span class="divider"></span>'+btn('settings',icon('settings'),'icon','Settings')+'</div>'
+ $('#sub').innerHTML=icon('book')+'500 terms <span class="dot"></span>14 topics <span class="dot"></span>50 batches'
+}
+const phaseBar=r=>'<div class="bar"><div class="mode">'+stages.map((t,i)=>'<span class="step '+(r.phase===i?'on':'')+'" '+(r.phase===i?'aria-current="step"':'')+'>'+(i<r.phase?icon('check'):['①','②','③'][i])+' '+t+'</span>').join('')+'</div>'+tag('Batch '+(state.completed+1)+' / 50')+'</div>'
+function flash(w,r){
+ return '<div class="wordline"><h2 class="term '+(w.name.length>12?'long':'')+'">'+w.name+'</h2>'+audio(w)+'</div>'+phon(w)+'<div class="orn"><span></span></div>'+
+ (r.reveal?'<p class="meaning">'+w.def+'</p>':'')+example(w)+actions(r.reveal?primary('next',r.pos===9?'Finish flashcards':'Next card '+icon('next')):primary('reveal',icon('eye')+'Reveal meaning'))
+}
+function question(w,r){
+ const a=r.answer,quiz=r.phase===1,n=context(r)
+ let out=n<0?tag('Recall the term'):'<p class="gap">'+line(w,n,!a)+'</p>'
+ if(!a)out+='<p class="low clue">'+part(w)+' · '+w.def+'</p>'
+ if(quiz)out+='<div class="grid">'+options(r,w).map((id,i)=>btn('choose:'+id,'<span>'+'ABCD'[i]+'</span>'+words[id].name,'option '+(a?(id===w.id?'right':+a.value===id?'wrong':''):''),'',a?'disabled':'')).join('')+'</div>'
+ else if(!a)out+='<form id="typeform"><input aria-label="Missing term" id="answer" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" required placeholder="Type the term"><button class="primary">Check answer</button></form>'+btn('pass','I don’t know','quiet')
+ if(!a)return out
+ const other=quiz&&!a.ok?words[+a.value]:null
+ let msg=''
+ if(!a.ok)msg=other?'<p><b>'+other.name+'</b> · '+other.def+'</p>':a.value?'<p>You typed “'+esc(a.value)+'”.</p>':''
+ if(r===review)msg+=note(!a.ok?'Try this word again tomorrow.':stat(w.id).stage===4?'Mastered · All four reviews complete.':'Next review on '+dateLabel(stat(w.id).due)+'.')
+ if(!a.ok&&r===state.round)msg+=note(quiz?'You’ll type this term in the next round and review it tomorrow.':'This word will return at the end of typing and again tomorrow.')
+ return out+'<div role="status" class="feedback '+(a.ok?'good':'bad')+'"><div class="flex"><b>'+(a.ok?'Correct':'Answer')+' · '+w.name+'</b>'+audio(w)+'</div><p>'+w.def+'</p>'+msg+'</div>'+actions(primary('next',r.pos===r.order.length-1&&r.mode!=='free'?'Continue':'Next word '+icon('next')))
+}
+function card(r){
+ const w=words[current(r)],n=r.pos+1,free=r.mode==='free'
+ let label=r.retry?'Correction':r.phase?'Question':'Card'
+ if(r===review)label=(context(r)===-1?'Recovery':'Day '+offsets[context(r)-3])+' · Review'
+ const help=r.answer?'Enter to continue':!r.phase?'Space to '+(r.reveal?'continue':'reveal'):r.phase===1?'A – D to answer':'Enter to check'
+ return (free?note('Question '+(r.total+(r.answer?0:1))+' · '+r.good+' correct'):meter(label+' '+n,n,r.order.length))+
+ '<section class="card '+(r.reveal?'back':'')+'"><div class="wrapline"><span class="badge">'+icon(w.t>=9?'pick':'temple')+topics[w.t]+'</span>'+star(w)+'</div>'+
+ (r.phase===0?flash(w,r):question(w,r))+'</section><div class="wrapline under"><span class="low">'+(r===state.round?'Progress saved after each answer':r===review?'Typed recall':'Exploration')+'</span><span class="cue">'+help+'</span></div>'
+}
+function completion(){
+ const last=state.last,ids=batches[state.completed-1],soon=Math.min(...ids.map(i=>stat(i).due).filter(Boolean))
+ return panel(unlocked()?'Exploration unlocked':'Batch '+state.completed+' complete',
+ 'Quiz '+last.quiz+'/10 · Typing '+last.typed+'/10 on the first attempt.<br>'+state.completed*10+' of 500 terms completed.'+(Number.isFinite(soon)?' Next review for this batch on '+dateLabel(soon)+'.':''),
+ actions(primary(unlocked()?'nav:explore':'begin',unlocked()?'Open Exploration':'Start next batch'),btn('finish','Finish for today','outline')),'All three rounds complete')
+}
+function learn(){
+ const r=state.round
+ if(r){
+   if(current(r)==null)return phaseBar(r)+panel(stages[r.phase]+' complete',r.phase===0?'Choose the right term for each of the same ten words in a new sentence.':r.quiz+' of 10 correct. Now type the same ten terms from memory in fresh sentences.',actions(primary('advance',r.phase===0?'Start quiz':'Start typing')))
+   return phaseBar(r)+card(r)
+ }
+ if(due().length)return panel('You have '+due().length+' reviews due','Complete your scheduled recall before adding new words.',actions(primary('nav:reviews','Open reviews')),'Today')
+ if(unlocked())return panel('All 500 terms completed','Your scheduled reviews will continue. Explore the full collection whenever you like.',actions(primary('nav:explore','Open Exploration')),'50 batches complete')
+ if(state.last?.date===dateNum()&&!state.last.finished)return completion()
+ const today=state.last?.date===dateNum(),n=state.completed
+ return '<div class="wrapline">'+tag('Batch '+(n+1)+' of 50')+'<span class="low">'+n*10+' / 500 terms</span></div>'+
+ '<section class="card welcome">'+tag(today?'Daily goal reached':'Today’s practice')+'<h2>'+(today?'You’re done for today':'Ten words, three rounds')+'</h2>'+
+ note(today?'Your next batch is ready whenever you are.':'Follow the same ten terms through three different sentences each.')+
+ '<div class="road">'+[['cards','Flashcards','Learn the meaning'],['quiz','Quiz','Choose the term'],['keyboard','Typing','Recall it unaided']].map(([i,t,s])=>'<div>'+icon(i)+'<b>'+t+'</b><small>'+s+'</small></div>').join('')+'</div>'+
+ actions(primary('begin',(n?'Start next batch':'Start batch 1')+icon('next')))+note('One batch a day · Reviews on days 3, 7, 14 and 30')+'</section>'
+}
+function reviews(){
+ if(review&&current(review)!=null)return tag('Scheduled review')+card(review)
+ let ids=due(),coming=all.filter(i=>stat(i).due>Date.now()),days=unique(coming.map(i=>stat(i).due)).sort((a,b)=>a-b)
+ return panel(ids.length?ids.length+' due today':'All caught up',review?review.good+' of '+review.order.length+' correct. '+(review.good<review.order.length?'Missed words return tomorrow.':''): 'Type each term from memory. A missed word returns the next day.',
+ actions(ids.length?primary('review','Start review · '+Math.min(10,ids.length)):primary('nav:learn','Return to Learn')),'Reviews')+
+ '<section class="panel"><h3>Coming up</h3>'+note('Reviews fall 3, 7, 14 and 30 days after a batch. A mistake adds a next-day check for that word. Pass the final review to earn mastery.')+
+ (days.length?days.slice(0,8).map(d=>'<div class="wrapline schedule"><span>'+dateLabel(d)+'</span><strong>'+coming.filter(i=>stat(i).due===d).length+' due</strong></div>').join(''):note('No upcoming reviews.'))+'</section>'
+}
+const topicChoices=()=>topics.map((t,i)=>[i,t])
+const labels=['Unseen','Learning','Awaiting review','Mastered']
+function bank(){
+ return '<h2>Word bank</h2>'+note('Search all 500 terms. Looking up a word leaves your practice schedule unchanged.')+
+ '<div class="bankbar"><input type="search" aria-label="Search terms" placeholder="Search words and definitions" id="search" value="'+esc(query)+'">'+
+ select('topic','Topic',[['all','All topics'],...topicChoices()],topic,'filter')+select('filter','Status',['all','Saved','Due',...labels].map(t=>[t,t==='all'?'All words':t]),filter,'layers')+'</div><div id="results"></div>'
+}
+function results(){
+ const list=words.filter(w=>(topic==='all'||w.t===+topic)&&(filter==='all'||filter===status(w.id)||filter==='Saved'&&marked(w.id)||filter==='Due'&&due().includes(w.id))&&norm(w.name+' '+w.def+' '+topics[w.t]).includes(norm(query))).sort((a,b)=>a.name.localeCompare(b.name))
+ $('#results').innerHTML=note(list.length+' matching terms')+list.map(w=>'<details data-word="'+w.id+'"><summary><b>'+w.name+'</b>'+(marked(w.id)?icon('save'):'')+'<span class="low">'+status(w.id)+'</span>'+icon('down')+'</summary><div class="entry">'+tag(topics[w.t])+'<div class="flex">'+audio(w)+phon(w)+'</div><p>'+w.def+'</p>'+example(w)+star(w)+'</div></details>').join('')
+}
+function totals(table){
+ const rows=Object.values(table),sum=f=>rows.reduce((n,r)=>n+r[f],0)
+ return sum('correct')+' / '+sum('tries')+' correct'
+}
+function progress(){
+ const n=state.completed*10
+ return '<h2>Your progress</h2>'+meter(n+' terms',n,500)+
+ '<div class="stats">'+labels.map(t=>'<div class="stat"><b>'+count(i=>status(i)===t)+'</b>'+t+'</div>').join('')+'</div>'+
+ '<section class="panel"><h3>'+state.completed+' of 50 batches complete</h3>'+note('Course · '+totals(state.stats)+' on first attempts and scheduled reviews.')+
+ note('Exploration · '+totals(state.explored)+' &nbsp;·&nbsp; Reading · '+totals(state.reading))+
+ (Object.keys(state.previous).length?note('Earlier practice · '+Object.keys(state.previous).length+' words · '+totals(state.previous)+'. Your bookmarks and streak carry over. Complete all three new stages for course credit.'):'')+
+ actions(primary('nav:reviews','Reviews · '+due().length+' due'),btn('saved',icon('save')+'Saved · '+state.stars.length,'outline'))+'</section>'+
+ '<section class="panel"><h3>Completed by topic</h3>'+topics.map((t,i)=>{
+ const ids=all.filter(id=>words[id].t===i),done=ids.filter(id=>stat(id).done).length
+ return '<div class="topicrow"><span>'+t+'</span><span class="track"><i style="width:'+100*done/ids.length+'%"></i></span><span>'+done+' / '+ids.length+'</span></div>'
+ }).join('')+'</section>'+note('Progress stays in this browser. Use Settings to transfer a backup.')
+}
+function passage(){
+ const r=reading,story=readings[r.id],q=story.qs[r.pos]
+ if(!q)return panel(story.title,r.good+' of '+story.qs.length+' correct.',actions(primary('exit','Back to Exploration')),'Reading complete')
+ const [prompt,items,correct,explanation]=q
+ return '<article class="panel prose">'+tag(story.kind)+'<h2>'+story.title+'</h2>'+story.text.map(p=>'<p>'+p+'</p>').join('')+'</article>'+
+ '<section class="panel">'+tag('Question '+(r.pos+1)+' of '+story.qs.length)+'<h3>'+prompt+'</h3>'+items.map((t,i)=>btn('readanswer:'+i,t,'option '+(r.answer==null?'':i===correct?'right':i===r.answer?'wrong':''),'',r.answer==null?'':'disabled')).join('')+
+ (r.answer==null?'':'<div class="feedback '+(correct===r.answer?'good':'bad')+'">'+explanation+'</div>'+actions(primary('readnext','Continue')))+'</section>'+actions(btn('exit','Exit passage','outline'))
+}
+function exploration(){
+ if(!unlocked())return panel('Exploration unlocks at 500','Finish all three rounds for every term to unlock free exploration, Random 20, topic practice, weak words and reading. You can keep doing scheduled reviews afterwards.',meter(state.completed*10+' terms',state.completed*10,500)+actions(primary('nav:learn','Continue learning')),'Exploration · Locked')
+ if(reading)return passage()
+ if(explore){
+   if(current(explore)==null)return panel('Set complete',explore.good+' of '+explore.total+' correct.',actions(primary('exit','Back to Exploration')))
+   return '<div class="wrapline">'+tag(modeNames[explore.mode])+btn('exit','End session','outline')+'</div>'+card(explore)
+ }
+ return panel('Free exploration','Keep going with shuffled questions from the full collection. Your scheduled reviews and mastery stay separate.',actions(primary('mix:free','Start exploring'),btn('mix:twenty','Random 20','outline')),'500 terms available')+
+ '<section class="panel"><h3>Focused practice</h3>'+note('Choose one topic or practise your 20 least accurate words in random order.')+
+ '<div class="focus">'+select('chosen','Practice topic',topicChoices(),chosenTopic)+btn('mix:topic','Practise topic','outline')+btn('mix:weak','Weak words','outline')+'</div></section>'+
+ '<section class="panel"><h3>Reading exploration</h3>'+note('Read each fictional account and answer three questions about language and evidence.')+readings.map((story,i)=>btn('read:'+i,story.title+icon('next'),'schedule')).join('')+'</section>'
+}
+function settings(){
+ popup.innerHTML='<div class="wrapline"><h2>Settings</h2>'+btn('close',icon('x'),'icon','Close')+'</div><label for="speed">Pronunciation speed</label>'+select('speed','Speech speed',[[.7,'Slow'],[.88,'Steady'],[1,'Normal']],state.speed)+note('Audio uses a voice installed on this device.')+
+ '<label for="theme">Appearance</label>'+select('theme','Appearance',[['light','Light'],['dark','Dark']],document.documentElement.hasAttribute('data-fn-dark')?'dark':'light')+
+ '<div class="backup"><h3>Transfer progress</h3>'+note('This browser saves your place. Export a backup before switching devices. Import keeps your furthest batch and combines bookmarks.')+
+ actions(btn('export','Export','outline'),btn('import','Import','outline'))+'<input hidden id="file" type="file" accept=".json"><p id="backupmsg" role="status"></p></div>'
+ popup.showModal()
+}
+function backup(){
+ const blob=new Blob([JSON.stringify({...state,format:key})],{type:'application/json'})
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob);a.download='Fieldnotes-progress.json';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ $('#backupmsg').textContent='Backup prepared. Keep the JSON file to import on another device.'
+}
+function mergeData(data){
+ if(data.format!==key)throw Error()
+ const x=readState(data)
+ const rank=s=>100*s.completed+(s.round?1+25*s.round.phase+(s.round.retry?12:0)+s.round.pos:0)
+ const [ahead,other]=rank(x)>rank(state)?[x,state]:[state,x]
+ for(const id of all){
+   const row=other.stats[id],old=ahead.stats[id]
+   if(row?.done&&old?.done&&(row.stage>old.stage||row.stage===old.stage&&row.seen>old.seen))ahead.stats[id]=row
+   for(let field of ['reading','previous','explored'])if((other[field][id]?.tries||0)>(ahead[field][id]?.tries||0))ahead[field][id]=other[field][id]
+ }
+ ahead.days=unique([...ahead.days,...other.days]);ahead.stars=unique([...ahead.stars,...other.stars])
+ state=ahead;explore=reading=review=null
+}
+async function restore(file){
+ if(!file)return
+ try{
+   if(file.size>2000000)throw Error()
+   mergeData(JSON.parse(await file.text()))
+   popup.close();save();page='learn';render();toast('Progress imported')
+ }catch{$('#backupmsg').textContent='Choose a valid Fieldnotes backup.'}
+}
 function render(){
  header()
- app.innerHTML=page==='practice'?practice():page==='bank'?bank():progress()
+ app.innerHTML=({learn,reviews,bank,progress,explore:exploration})[page]()
  if(page==='bank')results()
- if($('#answer')&&matchMedia('(pointer:fine)').matches)$('#answer').focus({preventScroll:true})
+ if($('#answer'))$('#answer').focus({preventScroll:true})
 }
-function action(command){
- let [op,arg]=command.split(':'),n=Number(arg),s=session(),w=current()
- if(op==='settings')return settings()
- if(op==='export')return backup()
- if(op==='import')return $('#backupfile').click()
- if(op==='close')return popup.close()
- if(op==='apply'){
-  let size=+$('#size').value;state.speed=+$('#speed').value;popup.close()
-  if(size!==state.size){state.size=size;start()}else save()
-  return toast('Settings saved')
+function act(action){
+ const [cmd,v]=action.split(':'),id=+v,r=active()
+ if(cmd==='play')return speak(id)
+ if(cmd==='settings')return settings()
+ if(cmd==='export')return backup()
+ if(cmd==='import')return $('#file').click()
+ if(cmd==='close')return popup.close()
+ if(cmd==='nav'){page=v;if(v==='reviews'&&review&&current(review)==null)review=null}
+ if(cmd==='saved'){filter='Saved';topic='all';query='';page='bank'}
+ if(cmd==='star'){
+   state.stars=marked(id)?state.stars.filter(i=>i!==id):state.stars.concat(id)
+   if(page==='bank'){
+     save();results();const row=$('[data-word="'+id+'"]');if(row)row.open=true
+     return
+   }
  }
- if(op==='play')return speak(n)
- if(op==='save'){
-  let saved=marked(n)
-  state.stars=saved?state.stars.filter(i=>i!==n):state.stars.concat(n);save()
-  let target=$('[data-do="save:'+n+'"]')
-  if(target){target.outerHTML=star(words[n])}
-  if(page==='bank'||s.done){
-   const el=$('[data-word="'+n+'"]')
-   if(el){el.outerHTML=entry(words[n],s.done?(s.answers[n]?.ok?'Known':s.answers[n]?'Review':'Skipped'):'');$('[data-word="'+n+'"]').open=true}
-   if(page==='bank'&&bankStatus==='saved')results()
-  }
-  for(let sel of document.querySelectorAll('#filter,#status')){let opt=sel.querySelector('option[value=saved]');if(opt)opt.textContent='Saved ('+state.stars.length+')'}
-  toast(saved?'Removed from saved words':'Saved to your word bank');return
+ if(popup.open)popup.close()
+ if(cmd==='begin')startBatch()
+ if(cmd==='advance')advanceStage()
+ if(cmd==='finish'){state.last.finished=true;page='learn'}
+ if(cmd==='review')startReview()
+ if(cmd==='reveal'&&r?.phase===0)r.reveal=true
+ if(cmd==='choose'&&r?.options?.includes(id))answer(r,id)
+ if(cmd==='pass'&&r?.phase===2)answer(r,'')
+ if(cmd==='next'&&r){next(r);r.context=null}
+ if(cmd==='mix')startExplore(v)
+ if(cmd==='exit')explore=reading=null
+ if(cmd==='read'&&unlocked())reading={id,pos:0,good:0}
+ if(cmd==='readanswer'&&reading&&reading.answer==null){
+   const ok=readings[reading.id].qs[reading.pos][2]===id
+   reading.answer=id;reading.good+=+ok;score(state.reading,reading.id,ok)
  }
- if(op==='saved'){bankFilter='all';query='';bankStatus='saved';page='bank'}
- if(op==='nav'){
-  if(arg==='bank'&&page==='bank'){bankFilter=bankStatus='all';query=''}
-  page=arg
-  if(page==='practice'&&s.ids.length===0)return start()
- }
- if(op==='topic'){start(arg);window.scrollTo(0,0);return}
- if(op==='study'||op==='bankstart'){
-  let ids=op==='study'?[n]:matching().map(w=>w.id).slice(0,state.size)
-  start(op==='study'?words[n].topic:bankFilter,ids);window.scrollTo(0,0);return
- }
- if(op==='mode'){
-  if(n===state.mode)return
-  state.mode=n;start(state.filter,s.ids.length?s.ids:null);return
- }
- if(op==='shuffle'){
-  const ids=random(s.ids)
-  if(ids.length<2)return toast('Choose a topic with more words to shuffle.')
-  if(ids[0]===w.id)ids.push(ids.shift())
-  start(state.filter,ids);toast('Round shuffled');return
- }
- if(op==='new')return start()
- if(op==='retry')return start(state.filter,s.ids.filter(i=>!s.answers[i]?.ok))
- if(op==='reveal')revealed=true
- if(op==='hint')hint=true
- if(op==='again'||op==='known')return record(op==='known')
- if(op==='choose')return record(n===w.id,n)
- if(op==='giveup')return record(false)
- if(op==='prev'||op==='next')return move(op==='next'?1:-1)
- render()
+ if(cmd==='readnext'&&reading?.answer!=null){reading.pos++;reading.answer=null}
+ render();save()
+ if(cmd==='next'&&r&&!state.round&&r.phase===2&&page==='learn'){popup.innerHTML=completion();popup.showModal()}
+ if(['nav','begin','advance','review','exit','mix','read'].includes(cmd)&&app.getBoundingClientRect().top<0)app.scrollIntoView({block:'start'})
 }
-document.addEventListener('click',e=>{const el=e.target.closest('[data-do]');if(el&&!el.disabled)action(el.dataset.do)})
-document.addEventListener('change',e=>{
- let el=e.target
- if(el.id==='backupfile')return restore(el.files[0])
- if(el.id==='filter')return start(el.value)
- if(el.id==='topic'){bankFilter=el.value;results()}
- if(el.id==='status'){bankStatus=el.value;results()}
-})
-document.addEventListener('input',e=>{
- if(e.target.id==='search'){query=e.target.value;results()}
- if(e.target.id==='answer')draft=e.target.value
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do]')
+ if(b&&!b.disabled)act(b.dataset.do)
 })
 document.addEventListener('submit',e=>{
+ if(e.target.id!=='typeform')return
  e.preventDefault()
- if(e.target.id==='typeform'){let t=$('#answer').value.trim();if(!t)return toast('Enter a term first.');record(check(current(),t),t,hint)}
+ const val=$('#answer').value.trim()
+ if(val){answer(active(),val);save();render()}
+})
+document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;results()}})
+document.addEventListener('change',e=>{
+ const el=e.target,v=el.value
+ if(el.id==='topic'){topic=v;results()}
+ if(el.id==='filter'){filter=v;results()}
+ if(el.id==='chosen')chosenTopic=+v
+ if(el.id==='speed'){state.speed=+v;save()}
+ if(el.id==='file')restore(el.files[0])
+ if(el.id==='theme'){
+   document.documentElement.dataset.theme=v
+   document.documentElement.toggleAttribute('data-fn-dark',v==='dark')
+   try{localStorage.setItem('english-lab-theme',v)}catch{}
+ }
 })
 document.addEventListener('keydown',e=>{
- if(popup.open||e.target.closest?.('summary,details,a')||page!=='practice'||session().done||!current()||e.repeat||e.metaKey||e.ctrlKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
- let k=e.key.toLowerCase(),a=session().answers[current().id],cmd=''
- if((k===' '||k==='enter')&&e.target.tagName==='BUTTON')return
- if(k==='arrowleft')cmd='prev'
- if(k==='arrowright'||(a&&k==='enter'))cmd='next'
- if(!a&&state.mode===0){
-  if(k===' '&&!revealed)cmd='reveal'
-  if(revealed&&['1','2'].includes(k))cmd=k==='1'?'again':'known'
- }
- if(!a&&state.mode===1&&/^[a-d]$/.test(k))cmd='choose:'+choices(current())[k.charCodeAt(0)-97]
- if(cmd){e.preventDefault();action(cmd)}
+ if(popup.open||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,button,summary,a,textarea'))return
+ const r=active()
+ if(!r||current(r)==null)return
+ const index='abcd'.indexOf(e.key.toLowerCase())
+ if(r.answer&&e.key==='Enter'){e.preventDefault();act('next')}
+ else if(!r.phase&&[' ','Enter'].includes(e.key)){e.preventDefault();act(r.reveal?'next':'reveal')}
+ else if(!r.answer&&r.phase===1&&index>=0){e.preventDefault();act('choose:'+r.options[index])}
 })
-$('#sub').innerHTML=icon('book')+words.length+' terms<span class="dot"></span>'+topics.length+' topics'
-if(!session())start();else render()
+window.addEventListener('storage',e=>{
+ if(e.key!==key||!e.newValue)return
+ try{state=readState(JSON.parse(e.newValue));explore=review=reading=null;render()}catch{}
+})
+window.addEventListener('focus',()=>{if(!state.round&&!active()&&!popup.open&&['learn','reviews'].includes(page))render()})
+render()

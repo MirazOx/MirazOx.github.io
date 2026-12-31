@@ -114,7 +114,7 @@ function status(n){
  const now=Date.now()
  if(n==='fieldnotes'){
    const rows=Object.values(saved.stats||{}).filter(s=>s.tries)
-   return {seen:rows.length,due:rows.filter(s=>s.due<=now).length,res}
+   return {seen:rows.length,due:rows.filter(s=>s.due&&s.due<=now).length,res}
  }
  if(n==='writing'){
    const today=Math.floor((now-new Date().getTimezoneOffset()*60000)/86400000)
@@ -146,7 +146,7 @@ function dashboard(){
   if(n==='vocabulary'){const s2=status('vocabulary-2'),s3=status('vocabulary-3'),si=status('ielts-vocabulary');s={seen:s.seen+s2.seen+s3.seen+si.seen,due:s.due+s2.due+s3.due+si.due,res:[...s.res,...s2.res,...s3.res,...si.res]};}
   due+=s.due;s.res.forEach(id=>err.add(n+'/'+id))
   let line=a.querySelector('.labMuted')||document.createElement('span')
-  line.className='labMuted';line.textContent=(s.seen?s.seen+' of '+(n==='fieldnotes'?200:n==='grammar'?'1,764':n==='speaking'?210:n==='writing'?300:n==='vocabulary'?'1,947':500)+' practised':'Ready to start')+(s.due?' · '+s.due+' due':'')+(s.res.length?' · '+s.res.length+' to fix':'')
+  line.className='labMuted';line.textContent=(s.seen?s.seen+' of '+(n==='fieldnotes'?500:n==='grammar'?'1,764':n==='speaking'?210:n==='writing'?300:n==='vocabulary'?'1,947':500)+' practised':'Ready to start')+(s.due?' · '+s.due+' due':'')+(s.res.length?' · '+s.res.length+' to fix':'')
   a.append(line)
  }
  let s=stats()

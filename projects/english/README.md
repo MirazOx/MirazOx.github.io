@@ -9,7 +9,7 @@ Progression: Correctness → Automaticity → Naturalness → Precision → Eloq
 | Trainer | Path | Content |
 |---|---|---|
 | Grammar practice | `projects/english/grammar/` | 70 rules and 1,764 exercises across four modules |
-| Fieldnotes · History & Archaeology | `projects/english/fieldnotes/` | 200 terms in 10 topics |
+| Fieldnotes · History & Archaeology | `projects/english/fieldnotes/` | 500 terms in 14 topics |
 | GRE Vocabulary | `projects/english/vocabulary/` | 500 words |
 | Prepositions | `projects/english/prepositions/` | 500 items |
 | Phrasal verbs | `projects/english/phrasal-verbs/` | 500 items |
@@ -22,7 +22,7 @@ Progression: Correctness → Automaticity → Naturalness → Precision → Eloq
 
 ## Fieldnotes
 
-The subject-specific collection uses `fieldnotes-history-v1`. Its record holds attempts, review dates, bookmarks, practice days and the current round. Keep the order of `fieldnotes/words.js` stable. Its indices identify saved terms. The dashboard counts Fieldnotes attempts and reviews separately from the three GRE decks. The Fieldnotes word bank handles its own mistakes and sits outside Mixed practice.
+Fieldnotes stores version 2 under the original localStorage key `fieldnotes-history-v1`. The old 200-term bank in `fieldnotes/words.js` is retained for ID checks. Keep the first 200 entries of `fieldnotes/course.js` in that order. Its batches array sets the teaching order independently of word IDs. The seven sentence slots correspond to cards, quiz, typing and four scheduled reviews. Reading passages are in `fieldnotes/readings.js`. The word bank is reference only. Exploration has independent scores and sits outside English Lab Mixed practice.
 
 ## Architecture
 

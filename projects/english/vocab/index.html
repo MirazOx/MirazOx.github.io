@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vocabulary · The English Lab</title>
-<meta name="description" content="Practise 1,407 GRE words, 540 zero-overlap IELTS words grounded in Cambridge Books 1–21 Reading, and 200 history and archaeology terms.">
+<meta name="description" content="Practise 1,407 GRE words, 540 zero-overlap IELTS words grounded in Cambridge Books 1–21 Reading, and 500 history and archaeology terms.">
 <link rel="canonical" href="https://mirazhossain.com/projects/english/vocab/">
-<link rel="stylesheet" href="../lab.css?v=9"><link rel="icon" href="../lab.svg">
+<link rel="stylesheet" href="../lab.css?v=11"><link rel="icon" href="../lab.svg">
 <script>try{const theme=localStorage.getItem('english-lab-theme')||localStorage.getItem('miraz-theme');if(theme)document.documentElement.dataset.theme=theme}catch{}</script>
 <style>
 *{box-sizing:border-box}
@@ -63,7 +63,7 @@ footer{padding:28px 0 38px;line-height:1.65}
 
 #by-subject,.upcoming{margin:32px 0 16px}
 #subject-title,.upcoming{font-size:clamp(1.6rem,3vw,2.1rem)}
-.field-entry{display:block;padding:clamp(20px,3vw,32px);border-radius:19px;text-decoration:none;color:#1b3d35;background:linear-gradient(90deg,#fff8eafc,#fff6e8ee 40%,#fff6e800 78%),url(../fieldnotes/forum.webp) 76% 50%/cover;border:1px solid #dbccb8;margin-top:16px}
+.field-entry{display:block;padding:clamp(20px,3vw,32px);border-radius:19px;text-decoration:none;color:#58351f;background:linear-gradient(90deg,#fff8eafc,#fff6e8ee 40%,#fff6e800 78%),url(../fieldnotes/forum.webp) 76% 50%/cover;border:1px solid #dbccb8;margin-top:16px}
 .field-entry:hover,.field-entry:focus-visible{outline:2px solid #a66d3d;outline-offset:3px}
 .field-entry>div{max-width:60%}
 .field-entry small{font-weight:bold;color:#914b24;letter-spacing:.16em}
@@ -78,7 +78,7 @@ footer{padding:28px 0 38px;line-height:1.65}
 <div class="intro">
   <div>
     <h1>Vocabulary</h1>
-    <p><strong>1,407 GRE words · 540 IELTS words · 200 history and archaeology terms</strong></p>
+    <p><strong>1,407 GRE words · 540 IELTS words · 500 history and archaeology terms</strong></p>
     <p>Start with IELTS Vocabulary (zero overlap with all 1,407 GRE words), move up through the three GRE decks, or explore <a href="#by-subject" style="color:var(--brand)">subject-specific vocabulary</a>. Each deck tracks progress separately.</p>
   </div>
   <div class="summary" id="summary" hidden>
@@ -134,8 +134,8 @@ footer{padding:28px 0 38px;line-height:1.65}
   <h2 id="subject-title">Subject-specific vocabulary</h2>
   <a class="field-entry" data-key="fieldnotes" href="/projects/english/fieldnotes/">
     <div><small>FIELDNOTES</small><h3>History &amp; Archaeology</h3>
-    <p>Flashcards, quizzes and typing practice across 10 topics.</p>
-    <strong id="field-count">200 terms</strong></div>
+    <p>Flashcards, quizzes and typing practice across 14 topics.</p>
+    <strong id="field-count">500 terms</strong></div>
   </a>
 </section>
 <h2 class="upcoming">Coming soon</h2>
@@ -170,11 +170,11 @@ try{localStorage.setItem('english-lab-last','vocabulary')}catch{}
 function refresh(){
   const now=Date.now();
   const count=document.getElementById('field-count');
-  count.textContent='200 terms';
+  count.textContent='500 terms';
   try{
     const rows=Object.values(JSON.parse(localStorage.getItem('fieldnotes-history-v1')||'{}').stats||{}).filter(r=>r.tries);
-    const due=rows.filter(r=>r.due<=now).length;
-    if(rows.length)count.textContent=rows.length+' / 200 practised · '+rows.filter(r=>r.stage>=3).length+' mastered'+(due?' · '+due+' due':'');
+    const due=rows.filter(r=>r.due&&r.due<=now).length;
+    if(rows.length)count.textContent=rows.length+' / 500 practised · '+rows.filter(r=>r.stage===4&&r.done).length+' mastered'+(due?' · '+due+' due':'');
   }catch{}
   let seenAll=0, masAll=0, dueAll=0;
   document.querySelectorAll('[data-deck]').forEach(el=>{
@@ -206,4 +206,4 @@ function refresh(){
 }
 refresh();addEventListener('pageshow',refresh);addEventListener('storage',refresh);addEventListener('focus',refresh);
 </script>
-<script src="../menu.js?v=15" data-subject="vocab"></script></body></html>
+<script src="../menu.js?v=16" data-subject="vocab"></script></body></html>
