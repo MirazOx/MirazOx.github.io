@@ -189,3 +189,23 @@ dialog .regNote.formal{background:#fff7e8;color:#6c4014}
 .libWhere{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:4px;line-height:1.4}
 .libWhere em{font-style:normal;color:#85490e}
 @media(max-width:480px){.workbench .hero .flex{flex-wrap:wrap}.regTag.onHero{font-size:10.5px;padding:2px 7px}.workbench .hero .regNote{font-size:12.5px}}
+
+/* Mediterranean watercolour behind the speaking prompt. */
+@media screen {
+  .study.workbench .hero {
+    background-color:#0f5058;
+    background-image:url(speaking.webp);
+    background-position:76% center;
+    background-size:cover;
+  }
+  .study.workbench .hero::before {
+    background:linear-gradient(100deg,#0b404dfc 0%,#0b4654ef 36%,#0b495aa8 71%,#0b344854);
+  }
+  .study.workbench .hero #frameText {max-width:74%}
+  .study.workbench .hero .pattern {max-width:100%}
+  .study.workbench .hero .toggleFrame {box-shadow:0 1px 4px #0029391a}
+  @media(max-width:700px){
+    .study.workbench .hero #frameText {max-width:100%}
+    .study.workbench .hero::before {background:linear-gradient(105deg,#0b3f50fc,#0b4556dd 68%,#0b3c50af)}
+  }
+}

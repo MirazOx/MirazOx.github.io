@@ -1,0 +1,45 @@
+/* The original illustration remains available in the standalone HTML download. */
+@media screen {
+  body[data-cover=tenses] {--scene:url(tenses.webp);--wash:#e7f6ed;--tone:#135e4a}
+  body[data-cover=causatives] {--scene:url(causatives.webp);--wash:#fff1e1;--tone:#874018}
+  body[data-cover=conditionals] {--scene:url(conditionals.webp);--wash:#eeecff;--tone:#4e4082}
+  body[data-cover=modifiers] {--scene:url(modifiers.webp);--wash:#fff0e9;--tone:#8e3723}
+  body[data-cover=voice] {--scene:url(voice.webp);--wash:#e5f3ff;--tone:#184c72;--primary:#175979;--primary-h:#124665}
+  body[data-cover] .hero {
+    display:block;margin:22px 0;padding:0;
+  }
+  body[data-cover] .hero .art {display:none}
+  body[data-cover] .hero h1,body[data-cover=voice] .home>.next h1 {
+    background:linear-gradient(94deg,var(--wash),color-mix(in srgb,var(--wash) 92%,transparent) 37%,transparent 73%),
+               var(--scene) 80% center/cover no-repeat var(--wash);
+    color:var(--tone);padding:20px 39% 20px 4%;min-height:clamp(146px,16vw,202px);
+    border-radius:18px;box-sizing:border-box;display:flex;align-items:center;
+    font-size:clamp(2.2rem,4vw,3.5rem);line-height:1.1;text-wrap:balance;overflow-wrap:anywhere
+  }
+  body[data-cover] .hero p {max-width:76ch;margin-top:14px}
+  body[data-cover=voice] .home>.next {padding:0;background:none;align-items:start;gap:1rem 2rem}
+  body[data-cover=voice] .home>.next>div:first-child {display:contents}
+  body[data-cover=voice] .home>.next h1 {
+    grid-column:1/-1;margin:0;font:400 clamp(1.7rem,3.4vw,2.75rem)/1.12 var(--text);
+  }
+  body[data-cover=voice] .home>.next .demo {background:var(--surface)}
+  body[data-cover=voice] .home>.next .row {margin-top:0;align-self:start}
+  @media(min-width:801px){
+    body[data-cover=voice] .home>.next {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    body[data-cover=voice] .home>.next .demo {grid-column:2;grid-row:2/4}
+    body[data-cover=voice] .home>.next>div:first-child>p {align-self:end}
+  }
+  @media(max-width:800px){
+    body[data-cover=voice] .home>.next {grid-template-columns:minmax(0,1fr)}
+    body[data-cover] .hero {margin:16px 0}
+    body[data-cover] .hero h1,body[data-cover=voice] .home>.next h1 {
+      min-height:126px;background-position:center,73% center;padding:18px 32% 18px 5%;
+      font-size:clamp(1.75rem,5.8vw,2.3rem);border-radius:14px;
+      background-image:linear-gradient(94deg,var(--wash),color-mix(in srgb,var(--wash) 95%,transparent) 47%,transparent 85%),var(--scene)
+    }
+    body[data-cover=voice] .home>.next h1 {font-size:clamp(1.45rem,4.5vw,1.95rem)}
+  }
+  @media(prefers-color-scheme:dark){
+    body[data-cover=voice] {--wash:#172a3a;--tone:#daeeff}
+  }
+}

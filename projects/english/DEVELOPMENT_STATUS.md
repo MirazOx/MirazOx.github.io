@@ -1,6 +1,10 @@
 # Development status
 
-Last updated: 31 December 2026
+Last updated: 1 January 2027
+
+## Illustrated covers
+
+The English Lab dashboard, Vocabulary and Grammar hubs, and 16 website trainers have subject-specific watercolour covers. Each page loads only its own WebP artwork. The GRE sequence keeps its emerald, indigo and plum identities. Responsive rules place the trainer controls below the illustration on narrow screens. The website Speaking Lab includes its own illustration in offline cache v10. No question banks, attempts or review schedules have changed.
 
 ## Working
 

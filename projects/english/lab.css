@@ -82,3 +82,91 @@ input.blank{max-width:95%}
 .labGuide p{font:400 16px/1.6 var(--sans);color:var(--ink);margin:10px 0;max-width:72ch}.labGuide li{max-width:70ch}
 .labGuide .guideWarn{border-left:4px solid #c26a39;padding-left:12px}
 @media print{.labGuide{display:none}}
+
+/* Watercolour covers. Match the existing page identifiers without touching lesson data. */
+@media screen {
+  body.hub { --scene:url(covers/english.webp); --wash:#edf8f0; --title:#114635 }
+  body:has(script[data-subject="vocab"]) { --scene:url(covers/vocab.webp); --wash:#e6f6f5; --title:#134c56 }
+  body:has(script[data-subject="grammar"]) { --scene:url(covers/grammar.webp); --wash:#ecf7ef; --title:#165345 }
+  body:has(script[data-subject="vocabulary"]) { --scene:url(covers/gre-1.webp); --wash:#e4f7ed; --title:#10583a }
+  body:has(script[data-subject="vocabulary-2"]) { --scene:url(covers/gre-2.webp); --wash:#eaefff; --title:#223f7c }
+  body:has(script[data-subject="vocabulary-3"]) { --scene:url(covers/gre-3.webp); --wash:#f9ebf6; --title:#762d56 }
+  body:has(script[data-subject="prepositions"]) { --scene:url(covers/prepositions.webp); --wash:#e4f6f4; --title:#0f5959; --night:#85e3de }
+  body:has(script[data-subject="phrasal-verbs"]) { --scene:url(covers/phrasal-verbs.webp); --wash:#e5f2ff; --title:#135489; --night:#9ccdff }
+  body:has(script[data-subject="idioms"]) { --scene:url(covers/idioms.webp); --wash:#fff0de; --title:#923d18; --night:#ffc996 }
+  body:has(script[data-subject="collocations"]) { --scene:url(covers/collocations.webp); --wash:#e2f5eb; --title:#18573e; --night:#94dfb4 }
+  body:has(script[data-subject="confusables"]) { --scene:url(covers/confusables.webp); --wash:#efedff; --title:#51408b; --night:#c6baff }
+  body:has(script[data-subject="articles"]) { --scene:url(covers/articles.webp); --wash:#fff6d9; --title:#775111; --night:#f6d288 }
+  body:has(script[data-subject="writing"]) { --scene:url(covers/writing.webp); --wash:#fcebf0; --title:#7a2845; --night:#ffb9cc }
+  /* Carry the cover colour into tabs and buttons. Keep answer feedback independent. */
+  body:has(script:is([data-subject="prepositions"],[data-subject="phrasal-verbs"],[data-subject="idioms"],[data-subject="collocations"],[data-subject="confusables"],[data-subject="articles"],[data-subject="writing"])) {
+    --brand:var(--title); --btn:var(--brand); --brand-bg:var(--wash);
+    --brand-border:color-mix(in srgb,var(--brand) 26%,var(--card));
+    --paper:color-mix(in srgb,var(--wash) 34%,#fff);
+  }
+  :root[data-theme=dark] body { --title:var(--night,#e3f0fa); --wash:var(--card); --veil:#07172540 }
+  @media (prefers-color-scheme:dark) {
+    :root:not([data-theme=light]) body { --title:var(--night,#e3f0fa); --wash:var(--card); --veil:#07172540 }
+  }
+  :root[data-theme=dark] body:has(script[data-subject]) {
+    --paper:inherit; --brand-bg:color-mix(in srgb,var(--brand) 16%,var(--card))
+  }
+  @media (prefers-color-scheme:dark) {
+    :root:not([data-theme=light]) body:has(script[data-subject]) {
+      --paper:inherit; --brand-bg:color-mix(in srgb,var(--brand) 16%,var(--card))
+    }
+  }
+  .hub .landscape, main.wrap>.intro>div:first-child>h1, #shell>header, .wrap>header.top {
+    color:var(--title);
+    background:linear-gradient(94deg,var(--wash) 2%,color-mix(in srgb,var(--wash) 94%,transparent) 36%,var(--veil,transparent) 71%),
+               var(--scene) 81% 50% / cover no-repeat var(--wash);
+    border-radius:18px;
+    box-shadow:inset 0 0 0 1px #122e3910;
+    box-sizing:border-box;
+  }
+  .hub .landscape {min-height:clamp(222px,21vw,278px);padding:clamp(26px,3vw,36px) 4%}
+  .hub .landscape h1 {font-size:clamp(38px,4vw,55px)}
+  /* Hubs keep the live progress summary and full description outside the art. */
+  main.wrap>.intro {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;padding:23px 0 28px}
+  main.wrap>.intro>div:first-child {display:contents}
+  main.wrap>.intro>div:first-child>h1 {
+    grid-column:1/-1;display:flex;align-items:center;padding:22px 4%;
+    font:400 clamp(36px,4.3vw,54px)/1.1 var(--serif);min-height:clamp(150px,17vw,197px);margin-bottom:8px
+  }
+  main.wrap>.intro p {grid-column:1;margin:0;max-width:72ch}
+  main.wrap>.intro .summary {grid-column:2;grid-row:2/4;align-self:center}
+  .wrap>header.top {
+    flex-flow:column nowrap;align-items:flex-start;justify-content:center;gap:12px;
+    padding:18px 3.4%;min-height:156px;margin:16px 0;
+  }
+  .wrap>header.top .hdrbtns {width:auto;max-width:100%;flex-wrap:wrap}
+  .wrap>header.top .eyebrow {color:var(--title)}
+  .wrap>header.top .lab-heading h1 {color:inherit;font-size:clamp(28px,3.4vw,37px)}
+  .wrap>header.top .motif,#shell>header>img {display:none}
+  #shell>header {min-height:clamp(160px,17vw,210px);padding:24px 4%;margin:0 0 16px}
+  #shell>header>div {width:56%}
+  #shell>header h1 {color:inherit;text-wrap:balance}
+  #shell>header p {color:inherit;margin-top:7px}
+  @media(max-width:760px) {
+    main.wrap>.intro {grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 0 20px}
+    main.wrap>.intro .summary {grid-column:1;grid-row:auto;width:100%;min-width:0}
+    main.wrap>.intro>div:first-child>h1 {font-size:clamp(30px,6.7vw,40px);min-height:126px;padding-right:38%}
+    #shell>header {min-height:140px;padding:18px 5%}
+    .wrap>header.top {padding:0;min-height:0;margin:12px 0;gap:10px;background:none;box-shadow:none}
+    .wrap>header.top .lab-heading {
+      box-sizing:border-box;width:100%;min-height:112px;padding:14px 32% 14px 5%;border-radius:14px;
+      background:linear-gradient(90deg,var(--wash) 0%,color-mix(in srgb,var(--wash) 96%,transparent) 45%,var(--veil,transparent) 81%),
+                 var(--scene) 73% center/cover no-repeat var(--wash)
+    }
+    .wrap>header.top .lab-heading h1 {font-size:clamp(23px,5.8vw,29px);overflow-wrap:anywhere}
+    .wrap>header.top .hdrbtns {width:100%}
+    .wrap>header.top .hdrbtns .ghost {min-width:0;flex:1 1 auto}
+    .hub .landscape,main.wrap>.intro>div:first-child>h1,#shell>header {
+      background-position:center,72% center;border-radius:15px;
+      background-image:linear-gradient(94deg,var(--wash) 4%,color-mix(in srgb,var(--wash) 95%,transparent) 44%,var(--veil,transparent) 83%),var(--scene)
+    }
+    .hub .landscape {min-height:212px;padding:23px 5%;background-position:center,69% center}
+    .hub .landscape h1 {font-size:clamp(29px,6vw,39px)}
+    .hub #resume {max-width:90%;text-wrap:balance}
+  }
+}

@@ -31,3 +31,7 @@ The Speaking Lab has its own `style.css` with matching colours under different n
 ## Layout
 
 Four card columns, two below 920px. Trainer content is at most 910px wide. Buttons are at least 40px high. Keep visible focus outlines, honour reduced motion and avoid sideways scrolling at 375px.
+
+## Illustrated page headers
+
+The dashboard, two hubs, writing page and nine practice pages use page-specific watercolours in `covers/`. In `lab.css`, match the existing `data-subject` on the menu script to set `--scene`, `--title` and `--wash`. Keep each image free of lettering and leave the left side quiet for live text. Use a different colour family for each topic. Preserve the GRE colour sequence. The five standalone grammar modules use `data-cover` with `covers/grammar.css`. Keep the embedded SVG fallback for standalone use. The website Speaking Lab keeps its own image and caches it in `../my200/sw.js`.
