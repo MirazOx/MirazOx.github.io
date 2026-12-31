@@ -1,6 +1,6 @@
 # Development status
 
-Last updated: 29 December 2026
+Last updated: 31 December 2026
 
 ## Working
 
@@ -13,6 +13,8 @@ Last updated: 29 December 2026
 ## GRE Vocabulary
 
 Each of the 500 headwords has two writing situations in `writingTopics`. The “Your turn” prompt alternates between them using the existing attempt count. Across six attempts learners write two sentences, two questions and two sentences of up to 15 words. A missed answer resets the streak but keeps the prompt rotation going.
+
+Each headword also carries four additional example sentences (five distinct sentences total including `W.ex`) and one tailored memory hook in `wordDepth`, choosing the strongest anchor from `Root`, `Origin`, `Antonym`, `Confusable with`, `Typical use` or `Purpose`. Learn displays all five sentences and the memory hook on reveal; Browse shows the primary sentence and hook with a collapsible “More examples (4)” panel and includes the extra sentences and hooks in search. Existing numeric progress records, `localStorage` keys and `W.links` remain unchanged.
 
 ## Grammar practice
 

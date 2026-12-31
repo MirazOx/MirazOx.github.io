@@ -27,6 +27,16 @@ for(const n of ['articles','prepositions','collocations','confusables','idioms',
       const prompts=Array.from({length:6},(_,i)=>yourTurn(word,i))
       return !duplicates(prompts)&&prompts.every((p,i)=>p.includes(word)&&p.includes(writingTopics[word][i%2]))
     })&&html.includes('esc(yourTurn(W.word,s.seen))'),'vocabulary: prompts rotate by attempts independently of the streak')
+    const dm=html.match(/const wordDepth\s*=\s*(\{[\s\S]*?\n\});\s*function loadNext\b/)
+    const wordDepth=dm?JSON.parse(dm[1]):null
+    const hookLabels=new Set(['Root','Origin','Antonym','Confusable with','Typical use','Purpose'])
+    check(!!wordDepth&&Object.keys(wordDepth).length===500&&bank.every(w=>wordDepth[w.word]),'vocabulary: wordDepth covers all 500 headwords')
+    if(wordDepth){
+      const allExtra=bank.flatMap(w=>wordDepth[w.word]?.ex||[])
+      const allOrig=bank.map(w=>w.ex)
+      check(bank.every(w=>Array.isArray(wordDepth[w.word]?.ex)&&wordDepth[w.word].ex.length===4&&wordDepth[w.word].ex.every(Boolean))&&!duplicates([...allOrig,...allExtra]),'vocabulary: 4 unique extra examples per word (2,500 distinct total)')
+      check(bank.every(w=>{const h=wordDepth[w.word]?.hook;return Array.isArray(h)&&h.length===2&&hookLabels.has(h[0])&&Boolean(h[1]?.trim())&&!h[1].includes('*')})&&allExtra.every(s=>!s.includes('*')),'vocabulary: valid tailored memory hook for every word')
+    }
   }
   guide(n,html)
 }
