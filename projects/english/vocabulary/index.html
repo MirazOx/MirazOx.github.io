@@ -633,7 +633,10 @@ function clearFocus() {
 // Logic
 const todayKey=()=>new Date().toLocaleDateString('sv-SE');
 const capCfg=()=>{
-  if(!STATE.dailyCap||typeof STATE.dailyCap!=='object')STATE.dailyCap={enabled:true,limit:60};
+  if(!STATE.dailyCap||typeof STATE.dailyCap!=='object'||STATE.dailyCap.v!==2){
+    const prevLim=Number(STATE.dailyCap?.limit)||60;
+    STATE.dailyCap={enabled:true,limit:prevLim,v:2};
+  }
   const limit=Number(STATE.dailyCap.limit)||60;
   return {enabled:!!STATE.dailyCap.enabled,limit};
 };
@@ -661,7 +664,7 @@ function syncCapUI(){
 }
 function setDailyCap(enabled,limit){
   const prev=capCfg();
-  STATE.dailyCap={enabled:!!enabled,limit:Number(limit)||prev.limit||60};
+  STATE.dailyCap={enabled:!!enabled,limit:Number(limit)||prev.limit||60,v:2};
   save();
   syncCapUI();
   updateProg();
@@ -1909,7 +1912,7 @@ function updateProg(){
   }
   const lastT = (STATE.log && STATE.log.length) ? STATE.log[0].t : 0;
   const c = capCfg(), tc = todayCount();
-  el('p-txt').innerHTML = mas+' / '+N+' MASTERED' + (c.enabled ? ' · <span style="font-weight:600;color:'+(tc>c.limit?'var(--red)':'var(--brand)')+'">'+tc+'/'+c.limit+' today</span>' : (lastT ? ' <span class="muted" style="font-weight:400">· last practised '+ago(lastT)+'</span>' : ''));
+  el('p-txt').innerHTML = mas+' / '+N+' MASTERED · <span style="font-weight:600;color:'+(c.enabled&&tc>c.limit?'var(--red)':'var(--brand)')+'">'+(c.enabled?tc+'/'+c.limit+' today':tc+' today')+'</span>' + (lastT ? ' <span class="muted" style="font-weight:400">· '+ago(lastT)+'</span>' : '');
   el('p-bar').style.width=(mas/N*100)+'%';
   renderCapBanner();
 
