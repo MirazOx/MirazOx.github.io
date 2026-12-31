@@ -22,7 +22,7 @@ Progression: Correctness → Automaticity → Naturalness → Precision → Eloq
 
 ## Fieldnotes
 
-Fieldnotes stores version 2 under the original localStorage key `fieldnotes-history-v1`. The old 200-term bank in `fieldnotes/words.js` is retained for ID checks. Keep the first 200 entries of `fieldnotes/course.js` in that order. Its batches array sets the teaching order independently of word IDs. The seven sentence slots correspond to cards, quiz, typing and four scheduled reviews. Reading passages are in `fieldnotes/readings.js`. The word bank is reference only. Exploration has independent scores and sits outside English Lab Mixed practice.
+Fieldnotes stores version 2 under the original localStorage key `fieldnotes-history-v1`. The old 200-term bank in `fieldnotes/words.js` is retained for ID checks. Keep the first 200 entries of `fieldnotes/course.js` in that order. Keep the batches array for legacy backups without saved groups or round IDs. New batches sample up to ten distinct remaining IDs at random and save the selection in round.ids. The seven sentence slots correspond to cards, quiz, typing and four scheduled reviews. Reading passages are in `fieldnotes/readings.js`. The word bank is reference only. Exploration has independent scores and sits outside English Lab Mixed practice.
 
 ## Shared vocabulary
 

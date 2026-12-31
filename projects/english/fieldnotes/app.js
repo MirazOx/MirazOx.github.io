@@ -107,7 +107,6 @@ let external=window.WordCredit?.forField()||new Map()
 const credited=id=>external.has(id)&&!stat(id).done
 const complete=id=>stat(id).done||credited(id)
 const totalDone=()=>count(complete)
-const upcoming=()=>batches.flat().filter(i=>!complete(i)).slice(0,10)
 const batchCount=()=>state.completed+(state.round?1:0)+Math.ceil((words.length-totalDone()-(state.round?.ids.length||0))/10)
 function reconcile(){
  const r=state.round
@@ -156,8 +155,9 @@ function score(table,id,ok){
 function startBatch(){
  if(state.round||unlocked())return
  if(due().length){page='reviews';return}
- const ids=upcoming()
- state.round={ids,order:random(ids),phase:0,pos:0,misses:[],quiz:0,typed:0}
+ // Draw once per new batch. Persist the selection across sessions and stages.
+ const ids=random(all.filter(i=>!complete(i))).slice(0,10)
+ state.round={ids,order:ids.slice(),phase:0,pos:0,misses:[],quiz:0,typed:0}
 }
 function advanceStage(){
  let r=state.round
@@ -355,7 +355,7 @@ function learn(){
  if(due().length)return panel('You have '+due().length+' reviews due','Complete your scheduled recall before adding new words.',actions(primary('nav:reviews','Open reviews')),'Today')
  if(unlocked())return panel('All 500 terms completed','Your scheduled reviews will continue. Explore the full collection whenever you like.',actions(primary('nav:explore','Open Exploration')),'Course complete')
  if(state.last?.date===dateNum()&&!state.last.finished)return completion()
- const today=state.last?.date===dateNum(),n=state.completed,size=upcoming().length
+ const today=state.last?.date===dateNum(),n=state.completed,size=Math.min(10,words.length-totalDone())
  return '<div class="wrapline">'+tag('Batch '+(n+1)+' of '+batchCount())+'<span class="low">'+totalDone()+' / 500 terms</span></div>'+
  '<section class="card welcome">'+tag(today?'Daily goal reached':'Today’s practice')+'<h2>'+(today?'You’re done for today':(size===10?'Ten words':size+' term'+(size===1?'':'s'))+', three rounds')+'</h2>'+
  note(today?'Your next batch is ready whenever you are.':'Follow the same terms through three different sentences each.')+creditLine()+

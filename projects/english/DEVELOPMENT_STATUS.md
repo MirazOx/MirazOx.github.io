@@ -2,6 +2,10 @@
 
 Last updated: 1 January 2027
 
+## Random Fieldnotes batches
+
+Each new batch draws up to ten distinct terms at random from the full remaining pool. Completed and credited terms stay out. Saved batches retain their words on reload and through all three stages. Word bank stays alphabetical for lookup.
+
 ## Known words and mixed reviews
 
 Fieldnotes requires the initial flashcards, quiz and typing. Reviews deal up to ten due terms across completed batches, one per batch per pass. The Known control starts on the day 3 review. Recovery and correction questions still require an answer. Marking a term Known draws another due term when available and preserves scores, completion and review stage. Restore via Word bank → Known. Exploration excludes Known and credited terms.
