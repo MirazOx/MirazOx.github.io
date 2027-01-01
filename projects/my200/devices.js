@@ -1,15 +1,31 @@
-const address='https://mirazhossain.com/projects/my200/'
-const onlineStudio='https://my200-speaking-studio-mh.realchord257.chatgpt.site/'
+const onlineStudio='https://speaking-lab.realchord257.chatgpt.site/'
 let installPrompt,pendingFile
 function devices(){
- modal('Get The Speaking Lab','<div class="deviceLink space"><img src="./qr.svg" width="146" height="146" alt="Scan to open The Speaking Lab on your phone"><div><b>Open on your phone</b><p class="small">Scan with your camera or copy the link.</p>'+btn('copyLink','Copy link')+'</div></div>'+(installPrompt?btn('install','Install The Speaking Lab','primary wide space'):'')+'<p><b>Mac</b><br>In Safari, choose File, then Add to Dock on macOS Sonoma or later. Start practising in the Dock app to keep your history there.</p><p><b>Android</b><br>Open in Chrome. Tap ⋮ and choose Install or Add to Home screen. It may be under Install and create shortcut.</p><p class="small">This link opens local practice. For automatic sync, open the <a href="'+onlineStudio+'">synced app</a> on both devices. Typed answers stay on the device where you made them.</p>')
+ modal('Use on both devices',
+  '<div class="deviceLink space"><img src="./qr.svg?v=2" width="164" height="164" alt="Scan to open synced practice on your phone"><div>'+
+  '<b>The Speaking Lab</b><p class="small">Use the same ChatGPT account on your phone and computer.</p>'+
+  '<a class="primary" href="'+onlineStudio+'">Open synced practice ↗</a>'+btn('copyLink','Copy link','plain')+'</div></div>'+
+  '<p class="small">Wait for <b>Synced</b> before switching devices. Your typed answers and corrections stay on this device.</p>'+
+  '<p class="small">Already practised here? Use '+btn('transfer','Transfer','sync')+' to take your progress with you.</p>'+
+  '<details class="deviceLocal"><summary>Install for local practice</summary><p class="small">Progress stays in this browser or installed app.</p>'+
+  (installPrompt?btn('install','Install locally','primary wide'):'')+
+  '<p><b>iPhone</b> · In Safari, tap Share, then Add to Home Screen.</p>'+
+  '<p><b>Android</b> · In Chrome, tap ⋮, then Add to Home screen.</p>'+
+  '<p><b>Mac</b> · In Safari, choose File, then Add to Dock.</p></details>')
 }
-async function copyLink(b){try{await navigator.clipboard.writeText(address);b.textContent='Copied'}catch{b.outerHTML='<input aria-label="App link" readonly value="'+address+'" style="width:100%">'}}
+async function copyLink(b){
+ try{await navigator.clipboard.writeText(onlineStudio);b.textContent='Copied'}
+ catch{b.outerHTML='<input aria-label="Synced practice link" readonly value="'+onlineStudio+'" style="width:100%">'}
+}
 async function installApp(){if(installPrompt){await installPrompt.prompt();installPrompt=null;$('modal').close()}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e})
 function transfer(){
  pendingFile=null
- modal('Move your progress','<p>This version saves progress in your browser. To use your phone and PC together, save a progress file and open the <a href="'+onlineStudio+'">synced Speaking Lab</a>. Sign in, wait for Synced, then choose Get app and Import website progress. Or load a backup locally below.</p>'+btn('export','Save progress file','primary wide')+btn('selectBackup','Load progress file','btn wide space')+'<input type="file" accept=".json,application/json" hidden id="backup"><div id="preview" role="status"></div><p class="small">Files include learned frames, ratings, review dates, bookmarks and your current session. Written answers stay private on this device.</p><hr><h3>Prefer automatic sync?</h3><p class="small">Use the <a href="'+onlineStudio+(topic===20?'?set=201':'')+'" target="_blank" rel="noopener noreferrer">synced Speaking Lab</a> on both devices with the same ChatGPT account. It has a separate progress history.</p>')
+ modal('Move your progress',
+  '<p>Save your progress here, then open the <a href="'+onlineStudio+'">synced Speaking Lab</a>. Sign in and wait for <b>Synced</b>. Under <b>Get app</b>, choose <b>Import website progress</b>.</p>'+
+  btn('export','Save progress file','primary wide')+btn('selectBackup','Load file in this browser','btn wide space')+
+  '<input type="file" accept=".json,application/json" hidden id="backup"><div id="preview" role="status"></div>'+
+  '<p class="small">The file includes learned frames, reviews, bookmarks and your current set. Written answers stay on this device. Continue in synced practice on both devices after import.</p>')
  $('backup').onchange=async e=>{
   let f=e.target.files[0];if(!f)return
   let stage=$('preview');pendingFile=null
@@ -23,7 +39,7 @@ function transfer(){
 }
 function exportFile(){
  let a=document.createElement('a')
- a.download='My200-'+new Date().toISOString().slice(0,10)+'.json'
+ a.download='Speaking-Lab-'+new Date().toISOString().slice(0,10)+'.json'
  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'my200-v1',state:db})],{type:'application/json'}))
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
@@ -34,11 +50,14 @@ function readFile(input){
  if(input.format!=='my200-v1'||![3,5,10].includes(d.len)||![0,15,30,45,60].includes(d.limit)||!['mix','due','saved','shuffle'].includes(d.mode))throw Error()
  let out={r:{},marks:{},saved:list(d.saved),len:d.len,mode:d.mode,limit:d.limit,log:[],s:{day:n(s.day,100000),list:list(s.list),finished:list(s.finished),at:s.at,again:list(s.again),steps:{},hints:{},extra:{}}}
  for(let i of ids){
+  const mark=d.marks?.[i]
+  if(mark&&typeof mark.on==='boolean'&&mark.on===out.saved.includes(i))out.marks[i]={time:n(mark.time),on:mark.on}
   const r=d.r[i]
   if(r)out.r[i]={tries:n(r.tries),level:n(r.level,4),due:n(r.due,100000),last:n(r.last,3),time:n(r.time||0)}
   if(s.steps[i]!=null)out.s.steps[i]=n(s.steps[i],3)
   if(s.hints[i])out.s.hints[i]=true
  }
+ if(d.stamp!=null)out.stamp=n(d.stamp)
  out.s.extra={daily:s.extra?.daily===true,refill:s.extra?.refill===true}
  if(s.list.length>10||s.day>date()+1||s.at!==null&&(!s.list.includes(s.at)||s.finished.includes(s.at))||s.at===null&&s.finished.length!==s.list.length||s.finished.some(i=>!out.r[i]||!s.list.includes(i))||s.again.some(i=>!s.list.includes(i)||s.finished.includes(i)))throw Error()
  out.log=d.log.slice(-1000).map(([day,i,r,t])=>[n(day,100000),n(i,ids.length-1),n(r,3),String(t).slice(0,80)])

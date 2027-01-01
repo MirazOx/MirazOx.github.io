@@ -209,3 +209,15 @@ dialog .regNote.formal{background:#fff7e8;color:#6c4014}
     .study.workbench .hero::before {background:linear-gradient(105deg,#0b3f50fc,#0b4556dd 68%,#0b3c50af)}
   }
 }
+
+/* Phone handoff */
+.deviceLink a.primary{display:block;color:white;text-decoration:none;text-align:center;padding:11px 12px;min-height:44px}
+.deviceLink img{width:164px;border-radius:4px}
+.deviceLink .plain{padding:8px;min-height:44px;width:100%;color:var(--p)}
+.deviceLink+.small{line-height:1.5}
+.deviceLocal summary{cursor:pointer;padding:12px 0;font-weight:bold;color:var(--p)}
+@media(max-width:500px){
+ .deviceLink img{display:none}
+ .deviceLink{padding:14px 14px 4px}
+ .deviceLink div{width:100%}
+}

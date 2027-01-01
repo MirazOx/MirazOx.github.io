@@ -2,6 +2,10 @@
 
 Last updated: 1 January 2027
 
+## Speaking on two devices
+
+The synced app is at <https://speaking-lab.realchord257.chatgpt.site/>. The dashboard, local trainer, phone QR and copy button point there. The local app still uses the existing browser keys. Use Transfer for a one-time move, then sign in to the synced app on both devices. Local backups preserve bookmark changes. Cache v13 refreshes the phone dialog.
+
 ## The English Lab navigation and logo
 
 The single English Lab listing in Projects leads to ten dashboard cards. The Speaking Lab is inside The English Lab. History & Archaeology is inside Vocabulary. Vocabulary includes all 2,337 distinct terms and their reviews. The TEL wordmark is shared by the hubs, trainers and grammar modules. Speaking Lab cache v12 includes it.
